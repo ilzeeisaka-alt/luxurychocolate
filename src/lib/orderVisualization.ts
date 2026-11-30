@@ -32,13 +32,21 @@ export function primaryProductPhoto(images: { url: string; is_primary: boolean; 
   return [...images].sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order)[0]?.url ?? null;
 }
 
-export function orderVisualizationFilename(prefix: string, number: string, company: string | null | undefined, items: { product_name: string }[]) {
+/** Brand (logo) name from the company website/email domain, e.g. hermetis.io → "Hermetis". */
+export function orderLogoBrand(notes?: string | null, email?: string | null) {
+  const site = orderWebsite(notes) ?? (email ? contactWebsite(email) : undefined);
+  const label = site?.replace(/^www\./i, "").split(/[./]/)[0];
+  return label ? label.charAt(0).toUpperCase() + label.slice(1) : undefined;
+}
+
+export function orderVisualizationFilename(prefix: string, number: string, company: string | null | undefined, items: { product_name: string }[], brand?: string | null) {
   const safePart = (value: string) => value.normalize("NFC")
     .replace(/[<>:"/\\|?*\u0000-\u001f\u007f]/g, "-")
     .replace(/\s+/g, " ").trim().replace(/[. ]+$/g, "");
   const products = [...new Set(items.map(item => safePart(item.product_name)).filter(Boolean))].join(" + ") || "Produkts";
   // Bound descriptive sections independently so neither company nor order number is lost.
-  return [safePart(prefix), Array.from(products).slice(0, 120).join(""), Array.from(safePart(company || "") || "Klients").slice(0, 60).join(""), safePart(number)].filter(Boolean).join("_");
+  return [safePart(prefix), Array.from(products).slice(0, 120).join(""), Array.from(safePart(company || "") || "Klients").slice(0, 60).join(""),
+    brand && !`${company ?? ""} ${products}`.toLowerCase().includes(brand.toLowerCase()) ? Array.from(safePart(brand)).slice(0, 40).join("") : "", safePart(number)].filter(Boolean).join("_");
 }
 
 /** Explicit company website saved in order notes ("Mājaslapa: ..." / "Website: ..."). */

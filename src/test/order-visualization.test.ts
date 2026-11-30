@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contactAddress, contactRegistrationNumber, contactWebsite, orderDesignLogos, orderHeaderLogo, orderVisualizationFilename, primaryProductPhoto, type OrderDesignItem } from "../lib/orderVisualization";
+import { contactAddress, contactRegistrationNumber, contactWebsite, orderDesignLogos, orderHeaderLogo, orderVisualizationFilename, orderLogoBrand, primaryProductPhoto, type OrderDesignItem } from "../lib/orderVisualization";
 
 const item: OrderDesignItem = { id: "line-1", product_name: "Trifeles", quantity: 12, logo_url: "/old.png", logos: null };
 describe("Order visualization data", () => {
@@ -8,6 +8,7 @@ describe("Order visualization data", () => {
   });
   it("keeps distinct purchased product names and makes names safe for saving", () => {
     expect(orderVisualizationFilename("Visualization", "VIS-124", 'A/B: "SIA"', [{ product_name: "Trifeles" }, { product_name: "Kapkeiki" }, { product_name: "Trifeles" }])).toBe("Visualization_Trifeles + Kapkeiki_A-B- -SIA-_VIS-124");
+    expect(orderVisualizationFilename("Vizualizacija", "VIS-127", "SIA AGroup", [{ product_name: "Laimes cepumi" }], orderLogoBrand(null, "sanita@hermetis.io"))).toBe("Vizualizacija_Laimes cepumi_SIA AGroup_Hermetis_VIS-127");
     expect(orderVisualizationFilename("Vizualizacija", "VIS-125", null, [])).toBe("Vizualizacija_Produkts_Klients_VIS-125");
     const longName = orderVisualizationFilename("Visualization", "VIS-126", "TalTap SIA", [{ product_name: "A".repeat(300) }]);
     expect(longName).toContain("_TalTap SIA_VIS-126");

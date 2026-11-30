@@ -14,7 +14,7 @@ import ContactPhotoControl from "@/components/admin/ContactPhotoControl";
 import ClientLogoControl from "@/components/admin/ClientLogoControl";
 import { Button } from "@/components/ui/button";
 import { ownsOrder, canReuseOrderContact } from "@/lib/orderDocumentAccess";
-import { orderVisualizationFilename, type OrderDesignItem } from "@/lib/orderVisualization";
+import { orderVisualizationFilename, orderLogoBrand, type OrderDesignItem } from "@/lib/orderVisualization";
 import { toast } from "sonner";
 
 // Inserts a zero-width space after the first character so iOS cannot auto-detect
@@ -223,7 +223,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
 
   const filePrefix = halfMode === "prepay" ? "Prieksapmaksa50" : halfMode === "postpay" ? "Pecapmaksa50" : docMeta.filePrefix;
   const documentFilename = docType === "visualization"
-    ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, order?.order_items ?? [])
+    ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, order?.order_items ?? [], orderLogoBrand(order?.notes, order?.customer_email))
     : `${filePrefix}_${invoiceNumber}`;
 
   // Always show the invoice file name as the page title, so browser print (Ctrl+P)
