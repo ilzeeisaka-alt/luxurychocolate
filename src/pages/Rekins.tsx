@@ -25,8 +25,10 @@ interface CartLine {
   logo_url: string | null;
   logo_filename: string | null;
   logos: LogoRef[] | null;
+  notes?: string | null;
   product: {
     id: string;
+    slug?: string;
     name: string;
     name_i18n: Record<string, unknown> | null;
     price_cents: number;
@@ -559,7 +561,7 @@ const Rekins = () => {
     setLoading(true);
     const { data } = await supabase
       .from("cart_items")
-      .select("id, quantity, logo_url, logo_filename, logos, product:products(id, name, name_i18n, price_cents, currency, weight_grams)")
+      .select("id, quantity, logo_url, logo_filename, logos, notes, product:products(id, slug, name, name_i18n, price_cents, currency, weight_grams)")
       .eq("user_id", user.id);
     setItems((data ?? []) as unknown as CartLine[]);
     // Prefill from profile
@@ -797,6 +799,9 @@ const Rekins = () => {
         logo_url: i.logo_url,
         logo_filename: i.logo_filename,
         logos: i.logos ?? [],
+        // Client comments from the cart must reach the order and its documents.
+        notes: i.notes ?? null,
+        product_slug: i.product?.slug ?? null,
       }));
       const { error: itemsErr } = await supabase.from("order_items").insert(orderItems as never);
       if (itemsErr) throw itemsErr;

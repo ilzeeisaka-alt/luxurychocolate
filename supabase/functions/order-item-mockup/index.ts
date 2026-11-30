@@ -2,6 +2,17 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { editImage, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.11'
 import { z } from 'npm:zod@3'
+import { initWasm, Resvg } from 'npm:@resvg/resvg-wasm@2.6.2'
+
+let wasmReady: Promise<void> | null = null
+async function svgToPng(svg: string): Promise<Blob | null> {
+  try {
+    wasmReady ??= initWasm(fetch('https://unpkg.com/@resvg/resvg-wasm@2.6.2/index_bg.wasm'))
+    await wasmReady
+    const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1024 }, background: 'white' }).render().asPng()
+    return new Blob([png], { type: 'image/png' })
+  } catch { return null }
+}
 
 const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 const BUCKET = 'customer-logos'
@@ -16,7 +27,7 @@ Deno.serve(async (req) => {
     const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '')
     const { data: auth } = token ? await db.auth.getUser(token) : { data: null }
     if (!auth?.user) return json({ error: 'Unauthorized' }, 401)
-    const { data: item } = await db.from('order_items').select('id, order_id, product_id, product_slug, product_name, logos, logo_url').eq('id', parsed.data.orderItemId).maybeSingle()
+    const { data: item } = await db.from('order_items').select('id, order_id, product_id, product_slug, product_name, logos, logo_url, notes, custom_text').eq('id', parsed.data.orderItemId).maybeSingle()
     if (!item) return json({ error: 'Not found' }, 404)
     const { data: order } = await db.from('orders').select('user_id').eq('id', item.order_id).maybeSingle()
     const { data: roles } = await db.from('user_roles').select('role').eq('user_id', auth.user.id)
@@ -33,24 +44,32 @@ Deno.serve(async (req) => {
     const photoUrl = [...(imgs ?? [])].sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order)[0]?.url
     if (!photoUrl) return json({ found: false, reason: 'no_photo' })
 
-    let logo: Blob | null = null
+    // Every file the client attached is used (SVG rasterized), together with the saved client logo.
+    const logos: { blob: Blob; label: string }[] = []
     const { data: saved } = await db.from('order_client_logos').select('storage_path').eq('order_id', item.order_id).maybeSingle()
-    if (saved) logo = (await db.storage.from(BUCKET).download(saved.storage_path)).data
-    if (!logo) {
-      const urls = [...(Array.isArray(item.logos) ? item.logos.map((l: { url?: string }) => l?.url) : []), item.logo_url].filter(Boolean) as string[]
-      for (const u of urls) {
-        const m = u.match(/\/storage\/v1\/object\/(?:public|sign)\/customer-logos\/([^?]+)/)
-        logo = m ? (await db.storage.from(BUCKET).download(decodeURIComponent(m[1]))).data : await fetch(u).then(r => r.ok ? r.blob() : null).catch(() => null)
-        if (logo && logo.type.startsWith('image/') && !logo.type.includes('svg')) break
-        logo = null
-      }
+    const savedLogo = saved ? (await db.storage.from(BUCKET).download(saved.storage_path)).data : null
+    const refs = [...(Array.isArray(item.logos) ? item.logos : []), ...(item.logo_url && !(item.logos ?? []).some((l: { url?: string }) => l?.url === item.logo_url) ? [{ url: item.logo_url, filename: 'logo' }] : [])] as { url?: string; filename?: string; quantity?: number }[]
+    for (const r of refs) {
+      if (!r?.url) continue
+      const m = r.url.match(/\/storage\/v1\/object\/(?:public|sign)\/customer-logos\/([^?]+)/)
+      let blob = m ? (await db.storage.from(BUCKET).download(decodeURIComponent(m[1]))).data : await fetch(r.url).then(x => x.ok ? x.blob() : null).catch(() => null)
+      if (!blob) continue
+      const name = r.filename ?? ''
+      if (blob.type.includes('svg') || /\.svg$/i.test(name)) blob = await svgToPng(await blob.text())
+      else if (!blob.type.startsWith('image/')) blob = null // PDF etc: covered by the saved client logo
+      const label = `client file "${name}"${r.quantity ? ` (client quantity ${r.quantity})` : ''}`
+      if (blob) logos.push({ blob, label })
+      else if (savedLogo && !logos.some(l => l.blob === savedLogo)) logos.push({ blob: savedLogo, label })
     }
+    if (savedLogo && !logos.some(l => l.blob === savedLogo)) logos.push({ blob: savedLogo, label: "client's main logo" })
+    const logo = logos[0]?.blob ?? null
     if (!logo) return json({ found: false, reason: 'no_logo' })
     const photo = await fetch(photoUrl).then(r => r.ok ? r.blob() : null)
     if (!photo) return json({ found: false, reason: 'no_photo' })
 
-    const result = await editImage({ model: 'openai/gpt-image-2.5-sunburst', image: [photo, logo], n: 1, size: 'auto', quality: 'high', output_format: 'png',
-      prompt: `Image 1 is our Luxury Chocolate catalog product photo (${item.product_name}). Image 2 is the client's logo. Print the client's logo from image 2 onto the surface of the chocolates in image 1, reproducing its lettering, colors and symbols faithfully, as a natural print/engraving on the chocolate. If a chocolate in image 1 already shows another logo or text (e.g. a white chocolate oval), completely replace that old logo with the client's logo on the same chocolate. CRITICAL: keep every chocolate piece exactly as in image 1 — same chocolate color (brown stays brown, white stays white), same shapes, same sizes, same quantity. Do NOT turn any chocolate piece into a solid black or colored circle/badge/sticker; the logo must be a print on the existing chocolate, not a replacement of it. Keep the product, packaging, background and composition exactly the same. Photorealistic, no extra text, no watermark.` })
+    const comments = [item.custom_text, item.notes].filter(Boolean).join(' | ')
+    const result = await editImage({ model: 'openai/gpt-image-2.5-sunburst', image: [photo, ...logos.map(l => l.blob)], n: 1, size: 'auto', quality: 'high', output_format: 'png',
+      prompt: `Image 1 is our Luxury Chocolate catalog product photo (${item.product_name}). ${logos.map((l, i) => `Image ${i + 2} is the ${l.label}.`).join(' ')}${comments ? ` CLIENT INSTRUCTIONS (must be followed exactly, they decide which logo goes where, e.g. on ribbons, bags, stickers or chocolates): ${comments}.` : ''} Apply the client's logos onto the product in image 1 — where the client instructions name a place (ribbon, bag, sticker, box) put that logo exactly there, otherwise onto the surface of the chocolates, reproducing its lettering, colors and symbols faithfully, as a natural print/engraving on the chocolate. If a chocolate in image 1 already shows another logo or text (e.g. a white chocolate oval), completely replace that old logo with the client's logo on the same chocolate. CRITICAL: keep every chocolate piece exactly as in image 1 — same chocolate color (brown stays brown, white stays white), same shapes, same sizes, same quantity. Do NOT turn any chocolate piece into a solid black or colored circle/badge/sticker; the logo must be a print on the existing chocolate, not a replacement of it. Keep the product, packaging, background and composition exactly the same. Photorealistic, no extra text, no watermark.` })
     const b64 = result.data?.[0]?.b64_json
     if (!b64) throw new Error('No image returned')
     const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0))
