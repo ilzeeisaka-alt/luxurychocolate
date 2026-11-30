@@ -164,8 +164,8 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
       </div>
       <div><h2 className="order-sheet-product-title">{item.product_name}</h2><p className="order-sheet-product-meta">{tx.quantity}: {item.quantity} {tx.pieces}{(item.width_mm || item.height_mm) ? ` · ${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
       {photos[item.id] ? <DocumentImage unavailable={tx.imageUnavailable} src={photos[item.id]} alt={item.product_name} className="order-sheet-product-image" /> : !loading && <p className="text-sm text-muted-foreground">{tx.imageUnavailable}</p>}
-      {orderDesignLogos(item).length > 0 && <section><h3 className="text-center text-sm mb-3">{tx.clientMedia}</h3><div className="order-sheet-uploads">{orderDesignLogos(item).map((logo, index) => <div key={`${logo.url}-${index}`} className="order-sheet-upload">{logoUrls[logo.url] && <DocumentImage unavailable={tx.imageUnavailable} src={logoUrls[logo.url]} alt={logo.filename || tx.clientMedia} className="object-contain" />}<p>{logo.filename}{logo.quantity ? ` · ${logo.quantity} ${tx.pieces}` : ""}</p></div>)}</div></section>}
-      {(eventName || item.custom_text || item.notes) && <div className="order-sheet-notes">{eventName && <p><b>{tx.event}:</b> {eventName}</p>}{item.custom_text && <p><b>{tx.inscription}:</b> {item.custom_text}</p>}{item.notes && <p>{item.notes}</p>}</div>}
+      {/* Client files and comments steer the mockup only; they are not printed on the Order Sheet. */}
+      {eventName && <div className="order-sheet-notes"><p><b>{tx.event}:</b> {eventName}</p></div>}
       <footer className="order-sheet-footer"><DocumentImage unavailable={tx.imageUnavailable} src={brandFooter.url} alt="It's Choco Time · Royal Luxury Chocolate · Handmade from Belgian chocolate · Luxury Chocolate.lv" className="object-contain" /></footer>
     </article>)}
   </div>;
