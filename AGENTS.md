@@ -34,4 +34,4 @@
 - Keep supplemental Christmas gift photos in a shared gallery within MagnetBoxSection, using CDN pointers and ProductImageViewer; both homepages and the Christmas landing page then show the same collection.
 - Load AI chat context newest-first with a bounded query, then reverse for chronological model input; long chats must retain the latest customer question.- Auto-fill missing Order Sheet contact portraits only through the admin-verified find-contact-photo function, which searches the company website derived from a non-mailbox email for name-matched images; social networks are not scraped.
 - Order Sheet main photo prefers a private per-item client-logo mockup (order-item-mockup, stored once); catalog photos unchanged.
-- Order items keep cart comments; order-item-mockup uses all attached logos (SVG rasterized) and comments decide placement.
+- Order items keep cart comments; order-item-mockup uses all attached logos (SVG rasterized), client site colours for packaging, and comments decide placement.
