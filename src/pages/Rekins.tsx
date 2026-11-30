@@ -442,7 +442,8 @@ const Rekins = () => {
   );
   const [agencyDiscountOn, setAgencyDiscountOn] = useState<boolean>(saved.agencyOn ?? false);
   const [agencyDiscountPct, setAgencyDiscountPct] = useState<number>(typeof saved.agencyPct === "number" ? saved.agencyPct : 20);
-  const [halfMode, setHalfMode] = useState<"none" | "prepay" | "postpay">("none");
+  const [halfModeRaw, setHalfMode] = useState<"none" | "prepay" | "postpay">("none");
+  const halfMode = isAdmin ? halfModeRaw : "none";
   const halfBtn = (m: "prepay" | "postpay") =>
     m === "prepay"
       ? (lang === "ru" ? "Счёт на 50% предоплату" : lang === "et" ? "50% ettemaksu arve" : lang === "lv" ? "50% priekšapmaksas rēķins" : "50% prepayment invoice")
@@ -865,6 +866,7 @@ const Rekins = () => {
             <ChevronLeft className="w-4 h-4" /> {tx.backToCart}
           </button>
           <div className="flex flex-wrap gap-2">
+            {isAdmin && (<>
             <button
               onClick={() => setHalfMode((m) => (m === "prepay" ? "none" : "prepay"))}
               className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium ${halfMode === "prepay" ? "border-primary bg-primary/15 text-primary" : "border-border bg-card text-foreground hover:bg-muted"}`}
@@ -877,6 +879,7 @@ const Rekins = () => {
             >
               {halfMode === "postpay" ? "✓ " : ""}{halfBtn("postpay")}
             </button>
+            </>)}
 
             <button
               onClick={handlePrint}
@@ -1234,6 +1237,7 @@ const Rekins = () => {
 
         {validItems.length > 0 && (
           <div className="no-print mt-8 flex flex-wrap gap-3 justify-end">
+            {isAdmin && (<>
             <button
               onClick={() => setHalfMode((m) => (m === "prepay" ? "none" : "prepay"))}
               className={`flex items-center gap-2 rounded-lg border px-5 py-3 text-sm font-medium ${halfMode === "prepay" ? "border-primary bg-primary/15 text-primary" : "border-border bg-card text-foreground hover:bg-muted"}`}
@@ -1246,6 +1250,7 @@ const Rekins = () => {
             >
               {halfMode === "postpay" ? "✓ " : ""}{halfBtn("postpay")}
             </button>
+            </>)}
 
             <button
               onClick={handlePrint}

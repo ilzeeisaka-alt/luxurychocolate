@@ -63,7 +63,10 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const { orderId } = useParams<{ orderId: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const docType = (searchParams.get("type") as DocType) || "proforma";
-  const halfMode = (searchParams.get("half") as "none" | "prepay" | "postpay") || "none";
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const halfParam = (searchParams.get("half") as "none" | "prepay" | "postpay") || "none";
+  // 50% split invoices are an administrator-only tool.
+  const halfMode = isAdmin ? halfParam : "none";
   const halfLabels = useMemo(() => {
     if (halfMode === "prepay")
       return { due: "Priekšapmaksa 50% (pirms izpildes) apmaksai", other: "Atlikušie 50% (pēc izpildes)", tag: "50prieksapmaksa" };
@@ -75,7 +78,6 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const navigate = useNavigate();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [regNr, setRegNr] = useState("");
   const [navHeight, setNavHeight] = useState(160);
   const [contactPhoto, setContactPhoto] = useState("");
@@ -400,7 +402,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
               {t.l}
             </Button>
           ))}
-          {docType !== "visualization" && ([
+          {isAdmin && docType !== "visualization" && ([
             { v: "prepay", l: "50% priekšapmaksas rēķins" },
             { v: "postpay", l: "50% pēcapmaksa rēķins" },
           ] as { v: "prepay" | "postpay"; l: string }[]).map((t) => (
