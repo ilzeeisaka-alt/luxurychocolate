@@ -160,9 +160,10 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
       </header>
       <div className="order-sheet-title-row">
         {itemIndex === 0 ? <h1 className="order-sheet-title">{tx.visualization}</h1> : <h2 className="order-sheet-title">{tx.visualization}</h2>}
+        <p className="order-sheet-quantity">{tx.quantity}: {item.quantity} {tx.pieces}</p>
         <div className="order-sheet-dates"><p>{order.order_number}</p><p>{tx.prepared}: <span>{date}</span></p>{eventDate && <p>{tx.eventDate}: <span>{eventDate}</span></p>}</div>
       </div>
-      <div><h2 className="order-sheet-product-title">{item.product_name}</h2><p className="order-sheet-product-meta">{tx.quantity}: {item.quantity} {tx.pieces}{(item.width_mm || item.height_mm) ? ` · ${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
+      <div><h2 className="order-sheet-product-title">{item.product_name}</h2><p className="order-sheet-product-meta">{(item.width_mm || item.height_mm) ? `${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
       {photos[item.id] ? <DocumentImage unavailable={tx.imageUnavailable} src={photos[item.id]} alt={item.product_name} className="order-sheet-product-image" /> : !loading && <p className="text-sm text-muted-foreground">{tx.imageUnavailable}</p>}
       {/* Client files and comments steer the mockup only; they are not printed on the Order Sheet. */}
       {eventName && <div className="order-sheet-notes"><p><b>{tx.event}:</b> {eventName}</p></div>}
