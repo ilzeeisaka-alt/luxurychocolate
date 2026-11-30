@@ -134,7 +134,8 @@ serve(async (req) => {
       : 0;
     const rawAgencyPct = Number(agencyDiscountPct);
     const agencyPct = Math.max(0, Math.min(100, Number.isFinite(rawAgencyPct) ? rawAgencyPct : 0));
-    const agencyDiscountCents = agencyDiscountOn ? Math.round(subtotalCents * (agencyPct / 100)) : 0;
+    const { data: isAdminRole } = await supabaseAdmin.rpc("has_role", { _user_id: user.id, _role: "admin" });
+    const agencyDiscountCents = agencyDiscountOn && isAdminRole === true ? Math.round(subtotalCents * (agencyPct / 100)) : 0;
     const totalCents = subtotalCents - affDiscountCents - agencyDiscountCents + shipping.cents;
     if (totalCents < 50) {
       return new Response(

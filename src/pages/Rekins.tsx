@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { useNavigate } from "react-router-dom";
 import { Printer, ChevronLeft, Loader2, Download, CreditCard, Eye, Upload } from "lucide-react";
 import jsPDF from "jspdf";
@@ -405,6 +406,7 @@ const formatEventDateTime = (value: string, locale: string) => {
 
 const Rekins = () => {
   const { user, loading: authLoading } = useAuth();
+  const isAdmin = useIsAdmin(user?.id);
   const navigate = useNavigate();
   const lang = useCurrentLang();
   const t = tUI(lang);
@@ -603,7 +605,7 @@ const Rekins = () => {
   const shippingLabel = String(t[shipping.labelKey] ?? shipping.lvLabel);
   // Agency discount (applied to products subtotal, VAT-inclusive)
   const agencyPctClamped = Math.max(0, Math.min(100, Number.isFinite(agencyDiscountPct) ? agencyDiscountPct : 0));
-  const agencyDiscountCents = agencyDiscountOn ? Math.round(subtotal * (agencyPctClamped / 100)) : 0;
+  const agencyDiscountCents = agencyDiscountOn && isAdmin ? Math.round(subtotal * (agencyPctClamped / 100)) : 0;
   const subtotalAfterDiscount = subtotal - agencyDiscountCents;
   // VAT included (21%) — show breakdown
   const vatRate = 0.21;
@@ -957,6 +959,7 @@ const Rekins = () => {
               ))}
             </select>
           </div>
+          {isAdmin && (
           <div className="mt-4 flex items-center gap-3 flex-wrap">
             <label className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
               <input
@@ -981,6 +984,7 @@ const Rekins = () => {
               <span className="text-sm text-muted-foreground">%</span>
             </div>
           </div>
+          )}
         </section>
 
         {/* Client logo for the order visualization */}
@@ -1174,7 +1178,7 @@ const Rekins = () => {
 
             <div className="flex justify-end mt-6">
               <div className="w-80 text-sm">
-                {agencyDiscountOn && agencyDiscountCents > 0 && (
+                {agencyDiscountCents > 0 && (
                   <div className="flex justify-between py-1 text-green-700">
                     <span>{tx.agencyDiscount} ({agencyPctClamped}%):</span>
                     <span>−{fmt(agencyDiscountCents, currency, lang)}</span>

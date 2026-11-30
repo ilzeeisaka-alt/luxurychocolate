@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { Link, useNavigate } from "react-router-dom";
 import { Minus, Plus, Trash2, ShoppingBag, ChevronLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -68,6 +69,7 @@ const SHIPPING_OPTIONS = [
 
 const Grozs = () => {
   const { user, loading: authLoading } = useAuth();
+  const isAdmin = useIsAdmin(user?.id);
   const navigate = useNavigate();
   const { toast } = useToast();
   const lang = useCurrentLang();
@@ -214,7 +216,7 @@ const Grozs = () => {
   const currency = items[0]?.product.currency ?? "EUR";
   const affDiscount = affRef ? Math.round(subtotal * (affRef.discountRate / 100)) : 0;
   const agencyPctClamped = Math.max(0, Math.min(100, Number.isFinite(agencyDiscountPct) ? agencyDiscountPct : 0));
-  const agencyDiscountCents = agencyDiscountOn ? Math.round(subtotal * (agencyPctClamped / 100)) : 0;
+  const agencyDiscountCents = agencyDiscountOn && isAdmin ? Math.round(subtotal * (agencyPctClamped / 100)) : 0;
   const total = subtotal - affDiscount - agencyDiscountCents + shipping.cents;
   const isBelowPaymentMinimum = total > 0 && total < 50;
   const totalWeightGrams = items.reduce((s, i) => s + (i.product.weight_grams ?? 0) * i.quantity, 0);
@@ -422,6 +424,7 @@ const Grozs = () => {
                 <AffiliateCodeInput onChange={setAffRef} />
               </div>
 
+              {isAdmin && (
               <div className="mb-4 border border-border rounded-lg p-3 bg-background/50">
                 <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
                   <input
@@ -449,6 +452,7 @@ const Grozs = () => {
                   </div>
                 )}
               </div>
+              )}
 
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between text-muted-foreground">
