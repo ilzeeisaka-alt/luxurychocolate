@@ -100,9 +100,9 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
           if (data?.signedUrl) nextPhotos[m.order_item_id] = data.signedUrl;
         }
         if (active) { setPhotos(nextPhotos); setLogoUrls(nextLogos); }
-        const missing = itemIds.filter(id => !(mockups ?? []).some(m => m.order_item_id === id) && nextPhotos[id] && !mockupAttempts.has(id));
+        const missing = itemIds.filter(id => !(mockups ?? []).some(m => m.order_item_id === id) && nextPhotos[id] && !mockupAttempts.has(`${id}:${clientLogo ? 1 : 0}`));
         for (const id of missing) {
-          mockupAttempts.add(id);
+          mockupAttempts.add(`${id}:${clientLogo ? 1 : 0}`);
           if (active) setGenerating(true);
           const { data: res } = await supabase.functions.invoke("order-item-mockup", { body: { orderItemId: id } });
           if (res?.storage_path) {
@@ -116,7 +116,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
     }
     void load();
     return () => { active = false; };
-  }, [order, onLanguageChange]);
+  }, [order, onLanguageChange, clientLogo]);
 
   const contact = splitContactName(order.customer_name);
   const contactName = contact.name || normalCase(order.company_name) || "—";

@@ -3,6 +3,7 @@ import { Upload, Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { prepareContactPhoto } from "@/lib/contactPhoto";
+import { prepareLogo } from "@/lib/logoFiles";
 import { toast } from "sonner";
 
 export default function ClientLogoControl({ orderId, onChange }: { orderId: string; onChange: (url: string) => void }) {
@@ -21,6 +22,8 @@ export default function ClientLogoControl({ orderId, onChange }: { orderId: stri
           const { data: signed, error: signError } = await supabase.storage.from("customer-logos").createSignedUrl(data.storage_path, 3600);
           if (signError) throw signError;
           if (active) { setPath(data.storage_path); onChange(signed.signedUrl); }
+        } else if (await saveOrderUploadedLogo()) {
+          // The client's own uploaded logo wins over anything found on their website.
         } else {
           const { data: found } = await supabase.functions.invoke("find-contact-photo", { body: { orderId, kind: "logo" } });
           if (found?.found && found.storage_path && active) {
@@ -35,11 +38,26 @@ export default function ClientLogoControl({ orderId, onChange }: { orderId: stri
     return () => { active = false; };
   }, [orderId, onChange]);
 
-  async function upload(file: File) {
+  // Saves the logo the client attached to the order (PDF/SVG rasterized to PNG).
+  async function saveOrderUploadedLogo() {
+    const { data: items } = await supabase.from("order_items").select("logos,logo_url").eq("order_id", orderId);
+    const urls = (items ?? []).flatMap(item => [...(Array.isArray(item.logos) ? (item.logos as { url?: string; filename?: string }[]) : []).map(l => ({ url: l?.url, name: l?.filename })), { url: item.logo_url, name: undefined }]).filter(l => typeof l.url === "string" && l.url) as { url: string; name?: string }[];
+    for (const logo of urls) {
+      try {
+        const res = await fetch(logo.url); if (!res.ok) continue;
+        const blob = await res.blob();
+        const name = logo.name || logo.url.split("?")[0].split("/").pop() || "logo.png";
+        if (await upload(new File([blob], name, { type: blob.type }), true)) return true;
+      } catch { /* try next file */ }
+    }
+    return false;
+  }
+
+  async function upload(file: File, silent = false) {
     setBusy(true);
     let uploadedPath = "";
     try {
-      const blob = await prepareContactPhoto(file);
+      const blob = /\.(pdf|svg|tiff?)$/i.test(file.name) ? await prepareLogo(file) : await prepareContactPhoto(file);
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Lūdzu, pieslēdzieties vēlreiz.");
       uploadedPath = `${user.id}/order-client-logos/${orderId}/${crypto.randomUUID()}.png`;
@@ -52,10 +70,12 @@ export default function ClientLogoControl({ orderId, onChange }: { orderId: stri
       const previousPath = path;
       setPath(uploadedPath); onChange(signed.signedUrl); uploadedPath = "";
       if (previousPath) await supabase.storage.from("customer-logos").remove([previousPath]);
-      toast.success("Klienta logo saglabāts.");
+      if (!silent) toast.success("Klienta logo saglabāts.");
+      return true;
     } catch (error) {
       if (uploadedPath) await supabase.storage.from("customer-logos").remove([uploadedPath]);
-      toast.error(error instanceof Error ? error.message : "Neizdevās saglabāt logo.");
+      if (!silent) toast.error(error instanceof Error ? error.message : "Neizdevās saglabāt logo.");
+      return false;
     } finally { setBusy(false); if (input.current) input.current.value = ""; }
   }
   async function remove() {
@@ -69,7 +89,7 @@ export default function ClientLogoControl({ orderId, onChange }: { orderId: stri
     finally { setBusy(false); }
   }
   return <div className="no-print mb-5 flex flex-wrap items-center gap-2">
-    <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Klienta logo" className="hidden" onChange={event => { const file = event.target.files?.[0]; if (file) void upload(file); }} />
+    <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml,application/pdf" aria-label="Klienta logo" className="hidden" onChange={event => { const file = event.target.files?.[0]; if (file) void upload(file); }} />
     <Button variant="outline" disabled={busy || failed} onClick={() => input.current?.click()}>{busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}{path ? "Mainīt klienta logo" : "Pievienot klienta logo"}</Button>
     {path && <Button variant="outline" disabled={busy} onClick={() => void remove()}><Trash2 className="mr-2 h-4 w-4" />Noņemt logo</Button>}
   </div>;
