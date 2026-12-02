@@ -270,6 +270,10 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
               clonedSheet.style.width = "746px";
               clonedSheet.style.margin = "0";
               clonedSheet.style.border = "none";
+              // Wider manufacturer column moves the logos right so website/email stay on one line.
+              const header = clonedSheet.querySelector<HTMLElement>(".order-sheet-header");
+              if (header) header.style.gridTemplateColumns = "minmax(0, 1.3fr) minmax(0, 0.95fr) minmax(0, 1.15fr)";
+              clonedSheet.querySelectorAll<HTMLElement>('.order-sheet-header [data-contact-field="website"], .order-sheet-header [data-contact-field="email"]').forEach((el) => { el.style.whiteSpace = "nowrap"; });
               // html2canvas ignores object-fit, so size contained images to their natural ratio to avoid squeezed logos.
               const originals = Array.from(sheet.querySelectorAll("img"));
               const clones = Array.from(clonedSheet.querySelectorAll("img"));
