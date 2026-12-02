@@ -28,11 +28,11 @@
 - Compose the homepage gingerbread gallery as a sibling of the shop band in shared ShopSection so all language homepages have the same navigation target without duplicating page wiring.
 - Use the shared ProductImageViewer for shop and product-page image enlargement, keeping image previews separate from product navigation and reusing accessible dialog controls.
 - Keep legacy SEO URL aliases in `src/lib/seoPaths.ts` and route them to real pages; this prevents editorial links from landing on noindex pages.
-- Keep `public/sitemap.xml` and `public/katalogs.html` synchronized with published product/blog URLs when the catalog changes; the HTML directory supplies crawlable links without a database query per crawler visit.
+- Keep `public/sitemap.xml` and `public/katalogs.html` in sync with published product/blog URLs; they give crawlable links without DB queries.
 - Keep route metadata and HTML language in `useSeo`, using `useCurrentLang` for the selected language, and article JSON-LD in the article page; static HTML remains a fallback, not proof of server-rendered metadata.
 - Editorial pages using the shared SEO landing layout explicitly opt into Article metadata; commercial pages do not, and organization references reuse the sitewide entity to avoid incomplete duplicates.
 - Keep supplemental Christmas gift photos in a shared gallery within MagnetBoxSection, using CDN pointers and ProductImageViewer; both homepages and the Christmas landing page then show the same collection.
-- Load AI chat context newest-first with a bounded query, then reverse for chronological model input; long chats must retain the latest customer question.- Auto-fill missing Order Sheet contact portraits only through the admin-verified find-contact-photo function, which searches the company website derived from a non-mailbox email for name-matched images; social networks are not scraped.
+- Load AI chat context newest-first (bounded), then reverse; long chats keep the latest question.- Auto-fill missing Order Sheet contact portraits only through the admin-verified find-contact-photo function, which searches the company website derived from a non-mailbox email for name-matched images; social networks are not scraped.
 - Order Sheet main photo prefers a private per-item client-logo mockup (order-item-mockup, stored once); catalog photos unchanged.
 - Order items keep cart comments; order-item-mockup uses all logos (SVG rasterized) and site colours; comments decide placement.
-- PDF export of Order Sheets resizes object-fit:contain images to their natural ratio in the html2canvas clone; html2canvas ignores object-fit and would squeeze logos.
+- Order Sheet PDF: size object-fit:contain images to natural ratio in the html2canvas clone (it ignores object-fit).
