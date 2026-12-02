@@ -35,3 +35,4 @@
 - Load AI chat context newest-first with a bounded query, then reverse for chronological model input; long chats must retain the latest customer question.- Auto-fill missing Order Sheet contact portraits only through the admin-verified find-contact-photo function, which searches the company website derived from a non-mailbox email for name-matched images; social networks are not scraped.
 - Order Sheet main photo prefers a private per-item client-logo mockup (order-item-mockup, stored once); catalog photos unchanged.
 - Order items keep cart comments; order-item-mockup uses all logos (SVG rasterized) and site colours; comments decide placement.
+- PDF export of Order Sheets resizes object-fit:contain images to their natural ratio in the html2canvas clone; html2canvas ignores object-fit and would squeeze logos.

@@ -270,6 +270,20 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
               clonedSheet.style.width = "746px";
               clonedSheet.style.margin = "0";
               clonedSheet.style.border = "none";
+              // html2canvas ignores object-fit, so size contained images to their natural ratio to avoid squeezed logos.
+              const originals = Array.from(sheet.querySelectorAll("img"));
+              const clones = Array.from(clonedSheet.querySelectorAll("img"));
+              const boxes = clones.map((img) => img.getBoundingClientRect());
+              clones.forEach((img, i) => {
+                const src = originals[i];
+                if (!src || !src.naturalWidth || getComputedStyle(src).objectFit !== "contain") return;
+                const box = boxes[i];
+                const ratio = src.naturalWidth / src.naturalHeight;
+                const w = Math.min(box.width, box.height * ratio), h = w / ratio;
+                img.style.objectFit = "fill"; img.style.width = `${w}px`; img.style.height = `${h}px`;
+                img.style.flex = "0 0 auto"; img.style.maxWidth = "none"; img.style.minHeight = "0";
+                img.style.margin = `${(box.height - h) / 2}px ${(box.width - w) / 2}px`;
+              });
             },
           });
           if (index > 0) pdf.addPage();
