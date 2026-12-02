@@ -161,6 +161,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
       <div className="order-sheet-title-row">
         {itemIndex === 0 ? <h1 className="order-sheet-title">{tx.visualization}</h1> : <h2 className="order-sheet-title">{tx.visualization}</h2>}
         <p className="order-sheet-quantity">{tx.quantity}: {item.quantity} {tx.pieces}</p>
+        {(item.notes ?? "").split("\n").filter(l => /^(Sadalījums|Breakdown):/i.test(l.trim())).map(l => <p key={l} className="order-sheet-quantity-breakdown">{l.trim().replace(/^(Sadalījums|Breakdown):\s*/i, "")}</p>)}
         <div className="order-sheet-dates"><p>{order.order_number}</p><p>{tx.prepared}: <span>{date}</span></p>{eventDate && <p>{tx.eventDate}: <span>{eventDate}</span></p>}</div>
       </div>
       <div><h2 className="order-sheet-product-title">{item.product_name}</h2><p className="order-sheet-product-meta">{(item.width_mm || item.height_mm) ? `${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
