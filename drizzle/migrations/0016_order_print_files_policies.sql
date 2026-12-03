@@ -1,0 +1,3 @@
+CREATE POLICY "Admins read order print files" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'order-print-files' AND public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins upload order print files" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'order-print-files' AND public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins delete order print files" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'order-print-files' AND public.has_role(auth.uid(), 'admin'));

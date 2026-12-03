@@ -11,6 +11,7 @@ import logoUrl from "@/assets/luxury-chocolate-logo.jpg";
 import chocoTimeUrl from "@/assets/its-choco-time.png";
 import OrderVisualizationDocument from "@/components/admin/OrderVisualizationDocument";
 import ContactPhotoControl from "@/components/admin/ContactPhotoControl";
+import PrintFilesControl from "@/components/admin/PrintFilesControl";
 import ClientLogoControl from "@/components/admin/ClientLogoControl";
 import { Button } from "@/components/ui/button";
 import { ownsOrder, canReuseOrderContact } from "@/lib/orderDocumentAccess";
@@ -439,6 +440,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
         </div>
 
         {(isAdmin || customerView) && docType === "visualization" && <ContactPhotoControl orderId={order.id} onChange={setContactPhoto} autoFind={!customerView} />}
+        {isAdmin && docType === "visualization" && <PrintFilesControl orderId={order.id} />}
         {isAdmin && docType === "visualization" && <ClientLogoControl orderId={order.id} onChange={setClientLogo} />}
         <div ref={invoiceRef} className={`print-area bg-card text-card-foreground ${docType === "visualization" ? "" : "rounded-lg border border-border p-4 sm:p-10 shadow-sm"}`}>
           {docType === "visualization" ? <OrderVisualizationDocument order={order} date={dateStr} registrationNumber={regNr} eventName={eventNameStr} eventDate={eventDateStr} contactPhoto={contactPhoto} clientLogo={clientLogo} onLanguageChange={setVisualizationLanguage} /> : <>
