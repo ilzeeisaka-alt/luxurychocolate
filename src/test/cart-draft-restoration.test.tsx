@@ -5,6 +5,7 @@ import { buyerDraftKey } from "../lib/repeatCustomer";
 
 const auth = vi.hoisted(() => ({ user: null as { id: string } | null, loading: true }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => auth }));
+vi.mock("@/hooks/useIsAdmin", () => ({ useIsAdmin: () => false }));
 vi.mock("@/hooks/useSeo", () => ({ useSeo: () => {} }));
 vi.mock("@/hooks/use-toast", () => {
   const toast = () => {};

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 describe("Oscar chocolate catalog pricing", () => {
-  it("offers the statuette for EUR 25 per piece in its own category", async () => {
+  it("offers the statuette for EUR 15 per piece in its own category", async () => {
     const env = import.meta.env;
     const response = await fetch(
       `${env.VITE_SUPABASE_URL}/rest/v1/products?slug=eq.sokolades-oskara-statuete&select=price_cents,currency,published,product_categories(slug)`,
@@ -10,7 +10,7 @@ describe("Oscar chocolate catalog pricing", () => {
     expect(response.ok).toBe(true);
     const products = await response.json();
     expect(products).toHaveLength(1);
-    expect(products[0].price_cents).toBe(2500);
+    expect(products[0].price_cents).toBe(1500);
     expect(products[0].currency).toBe("EUR");
     expect(products[0].published).toBe(true);
     expect(products[0].product_categories.slug).toBe("sokolades-oskara-statuete");

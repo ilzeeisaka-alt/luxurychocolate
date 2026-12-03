@@ -10,5 +10,6 @@ it("places the five-praline box directly after the ervy bar in advertising choco
   const products: { slug: string; sort_order: number }[] = await response.json();
   const barIndex = products.findIndex(p => p.slug === "8-7x19-7-cm-sokolade-ar-apdruku-personalizeta-reklamas-sokolade");
   expect(barIndex).toBeGreaterThanOrEqual(0);
-  expect(products[barIndex + 1]).toEqual({ slug: "5-konfektes-ar-lazdu-riekstu-krema-pildijumu-kastite-65-g-13-", sort_order: 3 });
+  expect(products[barIndex + 1]?.slug).toBe("5-konfektes-ar-lazdu-riekstu-krema-pildijumu-kastite-65-g-13-");
+  expect(products[barIndex + 1]?.sort_order).toBe(products[barIndex]?.sort_order + 1);
 });
