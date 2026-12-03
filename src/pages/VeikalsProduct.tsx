@@ -18,6 +18,8 @@ import { useCurrentLang, pickI18n } from "@/i18n/useCurrentLang";
 import { tUI } from "@/i18n/uiStrings";
 import { ensurePrepFeeForPrintedProduct } from "@/lib/prepFee";
 import { ensureSessionUser } from "@/lib/ensureSession";
+import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
+import { isFortuneCookieProduct } from "@/lib/fortuneCookies";
 
 
 const formatPrice = (cents: number, currency = "EUR") =>
@@ -280,6 +282,12 @@ const VeikalsProduct = () => {
             {localizedShort && (
               <p className="text-muted-foreground mb-6 leading-relaxed">{localizedShort}</p>
             )}
+
+            {isFortuneCookieProduct({
+              slug: product.slug,
+              name: product.name,
+              categorySlug: product.product_categories?.slug ?? null,
+            }) && <FortuneCookieTextNote lang={lang} />}
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
               <Check className="w-4 h-4 text-primary" />

@@ -4,6 +4,8 @@ import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Lightbox from "@/components/Lightbox";
+import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
+import { useCurrentLang } from "@/i18n/useCurrentLang";
 import fortuneBagged from "@/assets/fortune-cookies/fortune-cookies-bagged.jpg";
 
 const images = [fortuneBagged];
@@ -17,6 +19,7 @@ const items = [
 
 const FortuneCookieSection = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lang = useCurrentLang();
 
   return (
     <>
@@ -118,6 +121,10 @@ const FortuneCookieSection = () => {
                 <p className="text-sm text-muted-foreground">{f.desc}</p>
               </div>
             ))}
+          </div>
+
+          <div className="max-w-3xl mx-auto mt-10">
+            <FortuneCookieTextNote lang={lang} />
           </div>
         </div>
       </motion.section>

@@ -13,6 +13,8 @@ import { useSeo } from "@/hooks/useSeo";
 import { cn } from "@/lib/utils";
 import { useCurrentLang, pickI18n } from "@/i18n/useCurrentLang";
 import { tUI } from "@/i18n/uiStrings";
+import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
+import { FORTUNE_COOKIE_CATEGORY_SLUGS } from "@/lib/fortuneCookies";
 
 const PAGE_SIZE = 24;
 
@@ -294,6 +296,11 @@ const Veikals = () => {
 
           {/* Grid */}
           <section id="veikals-produkti" className="flex-1 min-w-0 scroll-mt-48">
+            {FORTUNE_COOKIE_CATEGORY_SLUGS.includes(category) && (
+              <div className="mb-6">
+                <FortuneCookieTextNote lang={lang} />
+              </div>
+            )}
             {/* Active filters + sort */}
             <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
               <div className="flex items-center gap-2 flex-wrap">

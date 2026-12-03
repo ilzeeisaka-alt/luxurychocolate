@@ -27,6 +27,7 @@ Key facts:
 - Chocolate: premium Belgian chocolate (Belcolade, Callebaut) — dark, milk, white.
 - Ordering: minimum order from 1 piece. Free design sketch within 24 hours. Fast production in 3 days.
 - Prices on the website include 21% VAT. Custom shapes/moulds creation costs 302.50 €.
+- Fortune cookies (laimes cepumi): customers can have completely any custom text inside every cookie — wishes, greetings, quotes or company messages. Tell them to send their texts by email to info@luxurychocolate.lv and we will place them in every cookie.
 - Shop: luxurychocolate.lv/veikals — hundreds of products in many categories.
 - Company: Luxury Chocolate SIA, VAT LV40103921954, Kandavas iela 29a, Rīga, LV-1083, Latvia.
 - Contact: Ilze Eisaka, phone +371 26177853, email ilze.eisaka@gmail.com.

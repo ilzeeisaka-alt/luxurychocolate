@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FooterSection from "@/components/FooterSection";
 import OfferModal from "@/components/OfferModal";
+import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
 import { useSeo } from "@/hooks/useSeo";
 import fortuneBagged from "@/assets/fortune-cookies/fortune-cookies-bagged.jpg";
 
@@ -52,6 +53,7 @@ const LaimesCepumi = () => {
         <section className="container mx-auto max-w-5xl px-4 py-12 sm:py-16">
           <h1 className="text-3xl sm:text-4xl text-foreground mb-6">{title}</h1>
           <p className="text-muted-foreground text-lg max-w-3xl mb-8">Laimes cepumi (fortune cookies) ar Jūsu izvēlētu tekstu iekšpusē — neliela dāvana ar personīgu pārsteigumu. Izvēlieties vēlējumu kāzu viesiem, apsveikumu svētkos vai uzņēmuma vēstījumu klientiem un partneriem.</p>
+          <FortuneCookieTextNote lang="lv" />
           <div className="flex flex-wrap gap-3 mb-10">
             <Button asChild><Link to="/veikals?category=laimes-cepumi">Apskatīt laimes cepumus <ArrowRight /></Link></Button>
             <Button variant="outline" onClick={() => setOfferOpen(true)}>Pieprasīt piedāvājumu</Button>
