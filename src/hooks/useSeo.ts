@@ -9,6 +9,8 @@ interface SeoProps {
   path: string;
   ogImage?: string;
   keywords?: string;
+  exact?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
 const BASE_URL = "https://luxurychocolate.lv";
@@ -147,18 +149,19 @@ const descriptionContext: Record<string, string> = {
   et: "Tutvuge Luxury Chocolate valiku ja tooteinfoga. Võtke meiega ühendust, et saada oma tellimusele personaalne pakkumine.",
 };
 
-export function useSeo({ title, description, path, ogImage, keywords }: SeoProps) {
+export function useSeo({ title, description, path, ogImage, keywords, exact, structuredData }: SeoProps) {
   const pageLang = useCurrentLang();
+  const schemaJson = structuredData ? JSON.stringify(structuredData) : null;
   useEffect(() => {
-    const fullTitle = searchTitle(title);
+    const fullTitle = exact ? title : searchTitle(title);
     // Canonical must never carry query params (?lang, ?page, ?category, ?q).
     const cleanPath = canonicalPath(path);
     const url = `${BASE_URL}${cleanPath}`;
     let base = description.replace(/\s+/g, " ").trim();
-    if (base.length < 110) {
+    if (!exact && base.length < 110) {
       base = `${base.replace(/[.\s]+$/, "")}. ${descriptionContext[pageLang] ?? descriptionContext.en}`;
     }
-    const desc = clampDescription(base);
+    const desc = exact ? description : clampDescription(base);
 
     document.title = fullTitle;
     document.documentElement.lang = pageLang;
@@ -183,6 +186,15 @@ export function useSeo({ title, description, path, ogImage, keywords }: SeoProps
     setMeta("twitter:description", desc);
     if (ogImage) setMeta("twitter:image", ogImage);
 
+    document.getElementById("product-schema")?.remove();
+    if (schemaJson) {
+      const script = document.createElement("script");
+      script.id = "product-schema";
+      script.type = "application/ld+json";
+      script.textContent = schemaJson;
+      document.head.appendChild(script);
+    }
+
     // Hreflang alternate links
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
     const alternatives = hreflangMap[cleanPath];
@@ -196,7 +208,8 @@ export function useSeo({ title, description, path, ogImage, keywords }: SeoProps
     }
 
     return () => {
+      document.getElementById("product-schema")?.remove();
       document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
     };
-  }, [title, description, path, ogImage, keywords, pageLang]);
+  }, [title, description, path, ogImage, keywords, pageLang, exact, schemaJson]);
 }

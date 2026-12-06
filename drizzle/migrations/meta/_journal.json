@@ -120,6 +120,13 @@
       "when": 1796283591629,
       "tag": "0016_order_print_files_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796544826926,
+      "tag": "0017_product_seo_fields",
+      "breakpoints": true
     }
   ]
 }

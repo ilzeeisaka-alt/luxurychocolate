@@ -1,0 +1,2 @@
+- Generate bounded published-product HTML from the public catalog during builds, preserving the compiled app shell; Google and non-JavaScript AI crawlers can read product metadata and content without exposing private data.
+- Product HTML snapshots refresh on publish; editable metadata and live page schema share productSeo so automatic defaults and administrator overrides agree.

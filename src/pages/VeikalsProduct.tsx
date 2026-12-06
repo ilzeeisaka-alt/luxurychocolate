@@ -20,6 +20,7 @@ import { ensurePrepFeeForPrintedProduct } from "@/lib/prepFee";
 import { ensureSessionUser } from "@/lib/ensureSession";
 import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
 import { isFortuneCookieProduct } from "@/lib/fortuneCookies";
+import { productSeo, productStructuredData } from "@/lib/productSeo";
 
 
 const formatPrice = (cents: number, currency = "EUR") =>
@@ -45,10 +46,11 @@ const VeikalsProduct = () => {
     queryKey: ["product-detail", slug],
     enabled: !!slug,
     queryFn: async () => {
+      if (!slug) return null;
       const { data: product, error } = await supabase
         .from("products")
         .select("*, product_categories(slug, name, name_i18n)")
-        .eq("slug", slug!)
+        .eq("slug", slug)
         .eq("published", true)
         .maybeSingle();
       if (error) throw error;
@@ -68,12 +70,13 @@ const VeikalsProduct = () => {
     queryKey: ["product-variants", variantGroup, data?.product?.id],
     enabled: !!variantGroup && !!data?.product?.id,
     queryFn: async () => {
+      if (!data?.product || !variantGroup) return [];
       const { data: rows, error } = await supabase
         .from("products")
         .select("id, slug, name, name_i18n, price_cents, currency, weight_grams")
         .eq("published", true)
         .contains("metadata", { variant_group: variantGroup })
-        .neq("id", data!.product.id)
+        .neq("id", data.product.id)
         .order("weight_grams", { ascending: true });
       if (error) throw error;
       const ids = (rows ?? []).map((r) => r.id);
@@ -98,27 +101,27 @@ const VeikalsProduct = () => {
     queryKey: ["product-related", categoryId, data?.product?.id],
     enabled: !!categoryId && !!data?.product?.id,
     queryFn: async () => {
+      if (!data?.product || !categoryId) return [];
       const { data: rows, error } = await supabase
         .from("products")
         .select("id, slug, name, name_i18n")
         .eq("published", true)
-        .eq("category_id", categoryId!)
-        .neq("id", data!.product.id)
+        .eq("category_id", categoryId)
+        .neq("id", data.product.id)
         .limit(12);
       if (error) throw error;
       return rows ?? [];
     },
   });
 
-  const seoTitle = data?.product
-    ? pickI18n(data.product.name_i18n as Record<string, unknown> | null, lang, data.product.name)
-    : "Produkts";
-  const seoDesc = data?.product
-    ? (pickI18n(data.product.short_description_i18n as Record<string, unknown> | null, lang, data.product.short_description ?? "") ||
-       (pickI18n(data.product.description_i18n as Record<string, unknown> | null, lang, data.product.description ?? "") || "").slice(0, 160) ||
-       "Premium šokolāde ar Jūsu logo.")
-    : "Premium šokolāde ar Jūsu logo.";
-  useSeo({ title: seoTitle, description: seoDesc, path: `/veikals/${slug ?? ""}` });
+  const seo = data?.product ? productSeo(data.product, lang) : null;
+  useSeo({
+    title: seo?.title ?? "Produkts — Luxury Chocolate",
+    description: seo?.description ?? "Luxury Chocolate produktu katalogs.",
+    path: `/veikals/${slug ?? ""}`,
+    exact: true,
+    structuredData: data?.product ? productStructuredData(data.product, lang, data.images.map(image => image.url)) : undefined,
+  });
 
   if (isLoading) {
     return (

@@ -1086,6 +1086,10 @@ export type Database = {
           price_cents: number
           prices_include_vat: boolean
           published: boolean
+          seo_description: string | null
+          seo_description_i18n: NonNullable<Json>
+          seo_title: string | null
+          seo_title_i18n: NonNullable<Json>
           short_description: string | null
           short_description_i18n: NonNullable<Json>
           slug: string
@@ -1118,6 +1122,10 @@ export type Database = {
           price_cents?: number
           prices_include_vat?: boolean
           published?: boolean
+          seo_description?: string | null
+          seo_description_i18n?: NonNullable<Json>
+          seo_title?: string | null
+          seo_title_i18n?: NonNullable<Json>
           short_description?: string | null
           short_description_i18n?: NonNullable<Json>
           slug: string
@@ -1149,6 +1157,10 @@ export type Database = {
           price_cents?: number
           prices_include_vat?: boolean
           published?: boolean
+          seo_description?: string | null
+          seo_description_i18n?: NonNullable<Json>
+          seo_title?: string | null
+          seo_title_i18n?: NonNullable<Json>
           short_description?: string | null
           short_description_i18n?: NonNullable<Json>
           slug?: string

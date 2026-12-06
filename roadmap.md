@@ -1,3 +1,8 @@
+# Product SEO fields
+- [x] Added separate TITLE/META editors in all 55 languages with automatic defaults for every product; existing catalog access rules preserved.
+- [x] Generate bounded public product HTML with real Product/Offer data on publish; verified generation for all 964 published products and added two missing sitemap URLs and three catalog links. Existing lastmod sources are unknown, so preserved.
+- [x] Passed 16 SEO tests; verified save/reopen and product metadata through a temporary test administrator, removed test values and role, checked mobile and generated HTML with JavaScript disabled. Live snapshots and routing require publishing; Google/AI indexing is not guaranteed or verified.
+
 # Homepage speed and contact review
 - [x] Verified an existing H1 and five direct contact links; contacts and heading were below the first screen. The quoted live PageSpeed result has not been reproduced.
 - [x] Reduced hero artwork from roughly 3.2 MB to 227 KB, added a 47 KB video poster, delayed video start, served Satoshi locally and deferred heavy below-fold galleries. Initial preview media elements dropped from 133 to 43.

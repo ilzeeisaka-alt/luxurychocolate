@@ -1,1 +1,2 @@
 - Admin-only per-order print files: private bucket order-print-files/{orderId}/, listed by PrintFilesControl.
+- Product SEO editors store nullable base fields and language maps on products; blank overrides fall back to the shared productSeo defaults, preserving administrator wording and existing product access policies.

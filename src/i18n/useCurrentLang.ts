@@ -1,6 +1,6 @@
 import { useLocation } from "react-router-dom";
 
-const langPrefixes = [
+export const langPrefixes = [
   "nl","pl","cs","pt","el","tr","hu","ro","bg","hr","sk","sl","uk","sr","bs","mk","sq","is",
   "de","fr","it","es","ar","sv","no","fi","da","et","lt","ru","en",
   "zh","ja","ko","hi","bn","ur","fa","he","th","vi","id","ms","tl","sw","am","ka","az","kk","hy","be",

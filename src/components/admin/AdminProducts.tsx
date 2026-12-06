@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Loader2, Pencil, Search, Eye, EyeOff, Star, StarOff } from "lucide-react";
+import { productSeo, localizedSeoValue } from "@/lib/productSeo";
+import { langPrefixes } from "@/i18n/useCurrentLang";
 
 interface Category {
   id: string;
@@ -46,6 +48,13 @@ interface Product {
   published: boolean;
   featured: boolean;
   stock_quantity: number | null;
+  name_i18n?: unknown;
+  short_description_i18n?: unknown;
+  description_i18n?: unknown;
+  seo_title: string | null;
+  seo_description: string | null;
+  seo_title_i18n: unknown;
+  seo_description_i18n: unknown;
   image_url?: string | null;
 }
 
@@ -65,13 +74,27 @@ const AdminProducts = () => {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [editing, setEditing] = useState<Product | null>(null);
   const [saving, setSaving] = useState(false);
+  const [seoLang, setSeoLang] = useState("lv");
+  const languageNames = new Intl.DisplayNames(["lv"], { type: "language" });
+  const seoPreview = editing ? productSeo(editing, seoLang) : null;
+  const seoValue = (field: "seo_title" | "seo_description") => editing
+    ? seoLang === "lv" ? editing[field] ?? "" : localizedSeoValue(editing[`${field}_i18n`], seoLang)
+    : "";
+  const changeSeo = (field: "seo_title" | "seo_description", value: string) => {
+    if (!editing) return;
+    if (seoLang === "lv") setEditing({ ...editing, [field]: value || null });
+    else {
+      const map = editing[`${field}_i18n`];
+      setEditing({ ...editing, [`${field}_i18n`]: { ...(map && typeof map === "object" ? map : {}), [seoLang]: value } });
+    }
+  };
 
   const load = async () => {
     setLoading(true);
     let q = supabase
       .from("products")
       .select(
-        "id, slug, name, price_cents, currency, short_description, description, ingredients, weight_grams, preparation_days, delivery_days, category_id, in_stock, published, featured, stock_quantity",
+        "id, slug, name, name_i18n, price_cents, currency, short_description, short_description_i18n, description, description_i18n, ingredients, weight_grams, preparation_days, delivery_days, category_id, in_stock, published, featured, stock_quantity, seo_title, seo_description, seo_title_i18n, seo_description_i18n",
         { count: "exact" },
       )
       .order("updated_at", { ascending: false });
@@ -165,6 +188,10 @@ const AdminProducts = () => {
         published: editing.published,
         featured: editing.featured,
         stock_quantity: editing.stock_quantity,
+        seo_title: editing.seo_title?.trim() || null,
+        seo_description: editing.seo_description?.trim() || null,
+        seo_title_i18n: editing.seo_title_i18n as Record<string, string>,
+        seo_description_i18n: editing.seo_description_i18n as Record<string, string>,
       })
       .eq("id", editing.id);
     setSaving(false);
@@ -243,7 +270,7 @@ const AdminProducts = () => {
               <Button size="sm" variant="ghost" onClick={() => togglePublished(p)} title={p.published ? "Publicēts" : "Paslēpts"}>
                 {p.published ? <Eye className="w-4 h-4 text-green-600" /> : <EyeOff className="w-4 h-4 text-muted-foreground" />}
               </Button>
-              <Button size="sm" variant="outline" onClick={() => setEditing(p)}>
+              <Button size="sm" variant="outline" onClick={() => { setSeoLang("lv"); setEditing(p); }}>
                 <Pencil className="w-4 h-4 mr-1" /> Rediģēt
               </Button>
             </div>
@@ -270,7 +297,7 @@ const AdminProducts = () => {
                   <Input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} />
                 </div>
                 <div>
-                  <Label>Slug</Label>
+                  <Label>Produkta lapas saite (SEO)</Label>
                   <Input value={editing.slug} onChange={(e) => setEditing({ ...editing, slug: e.target.value })} />
                 </div>
                 <div>
@@ -317,6 +344,30 @@ const AdminProducts = () => {
                 <Label>Sastāvs</Label>
                 <Textarea rows={2} value={editing.ingredients ?? ""} onChange={(e) => setEditing({ ...editing, ingredients: e.target.value })} />
               </div>
+              <section className="border-t border-border pt-4 space-y-3" aria-labelledby="product-seo-heading">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 id="product-seo-heading" className="font-medium">SEO</h3>
+                  <Select value={seoLang} onValueChange={setSeoLang}>
+                    <SelectTrigger className="w-44" aria-label="SEO valoda"><SelectValue /></SelectTrigger>
+                    <SelectContent>{["lv", ...langPrefixes].map(lang => <SelectItem key={lang} value={lang}>{languageNames.of(lang) || lang}</SelectItem>)}</SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="product-seo-title">TITLE marķieris</Label>
+                  <Input id="product-seo-title" value={seoValue("seo_title")} placeholder={seoPreview?.title} onChange={e => changeSeo("seo_title", e.target.value)} />
+                  <p className="text-xs text-muted-foreground mt-1">{seoPreview?.title.length} rakstzīmes · Ieteicams līdz 70</p>
+                </div>
+                <div>
+                  <Label htmlFor="product-seo-description">META apraksts</Label>
+                  <Textarea id="product-seo-description" rows={3} value={seoValue("seo_description")} placeholder={seoPreview?.description} onChange={e => changeSeo("seo_description", e.target.value)} />
+                  <p className="text-xs text-muted-foreground mt-1">{seoPreview?.description.length} rakstzīmes · Ieteicams līdz 155</p>
+                </div>
+                <div className="border-l-2 border-primary pl-3 break-words space-y-1">
+                  <p className="text-sm text-primary">{seoPreview?.title}</p>
+                  <p className="text-xs text-muted-foreground">{seoPreview?.url}</p>
+                  <p className="text-sm text-foreground">{seoPreview?.description}</p>
+                </div>
+              </section>
               <div className="flex gap-6">
                 <div className="flex items-center gap-2">
                   <Switch checked={editing.published} onCheckedChange={(v) => setEditing({ ...editing, published: v })} />
