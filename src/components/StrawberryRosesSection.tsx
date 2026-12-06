@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 import strawberryImg from "@/assets/strawberries/zemenes-sokolade.jpg";
 import videoAsset from "@/assets/strawberries/strawberries-roses-loop.mp4.asset.json";
 import videoPoster from "@/assets/strawberries/strawberries-roses-poster.jpg.asset.json";
@@ -17,7 +16,6 @@ const items = [
 ];
 
 const StrawberryRosesSection = () => {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [videoWrapRef, videoInView] = useInViewOnce<HTMLDivElement>();
 
   return (
@@ -79,10 +77,10 @@ const StrawberryRosesSection = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group h-full"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group h-full"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -97,7 +95,7 @@ const StrawberryRosesSection = () => {
                     <h3 className="text-lg font-bold text-foreground mb-1">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -295,15 +293,6 @@ const StrawberryRosesSection = () => {
           </div>
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 import lmtMacaroons from "@/assets/macaroons/lmt-logo-macaroons.jpg";
 import kyberxTray from "@/assets/macaroons/kyberx-glass-tray.jpg";
@@ -27,7 +26,6 @@ const videos = [
 ];
 
 const MacaroonsSection = () => {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -94,10 +92,10 @@ const MacaroonsSection = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group h-full"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group h-full"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -112,7 +110,7 @@ const MacaroonsSection = () => {
                     <h3 className="text-lg font-bold text-foreground mb-1">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -132,15 +130,6 @@ const MacaroonsSection = () => {
           </div>
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

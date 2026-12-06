@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Lang } from "@/i18n/types";
 import { cakeChocolateContent } from "@/i18n/content";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 import cupcakesKings from "@/assets/cakes/cupcakes-kings-college.webp";
 import cupcakeSofie from "@/assets/cakes/cupcake-sofie.webp";
@@ -35,7 +34,6 @@ interface CakeChocolateSectionProps {
 
 const CakeChocolateSection = ({ lang = "lv" }: CakeChocolateSectionProps) => {
   const t = cakeChocolateContent[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -58,10 +56,10 @@ const CakeChocolateSection = ({ lang = "lv" }: CakeChocolateSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.12, ease: "easeOut" }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-square overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -80,7 +78,7 @@ const CakeChocolateSection = ({ lang = "lv" }: CakeChocolateSectionProps) => {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -95,10 +93,10 @@ const CakeChocolateSection = ({ lang = "lv" }: CakeChocolateSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: (i + 3) * 0.08, ease: "easeOut" }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i + 3)}
+                  image={images[i + 3]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette">
                     <img
@@ -114,21 +112,12 @@ const CakeChocolateSection = ({ lang = "lv" }: CakeChocolateSectionProps) => {
                       {item.title}
                     </h3>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? t.items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? t.items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

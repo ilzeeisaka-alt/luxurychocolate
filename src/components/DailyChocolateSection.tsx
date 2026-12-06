@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 import img1 from "@/assets/daily-chocolate-1.jpg";
 import img2 from "@/assets/daily-chocolate-2.jpg";
 import img3 from "@/assets/daily-chocolate-3.jpg";
@@ -322,7 +321,6 @@ interface DailyChocolateSectionProps {
 
 const DailyChocolateSection = ({ lang = "lv" }: DailyChocolateSectionProps) => {
   const t = content[lang];
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   return (
     <section id="ikdienas" className="py-16 sm:py-24 bg-secondary/50" aria-labelledby="daily-choc-heading">
@@ -352,13 +350,12 @@ const DailyChocolateSection = ({ lang = "lv" }: DailyChocolateSectionProps) => {
             <h3 className="text-xl font-semibold text-foreground mb-3">{t.coffeeTitle}</h3>
             <p className="text-muted-foreground leading-relaxed">{t.coffeeDesc}</p>
             <div className="mt-6">
-              <img
+              <HomepageProductLink image={coffeeHero} className="block min-w-0"><img
                 src={coffeeHero}
                 alt={t.coffeeAlt}
                 className="rounded-xl w-full h-56 object-cover cursor-pointer hover:scale-[1.02] transition-transform"
-                onClick={() => setLightboxIdx(0)}
                 loading="lazy"
-              />
+              /></HomepageProductLink>
             </div>
             {lang === "lv" && (
               <Link
@@ -381,14 +378,12 @@ const DailyChocolateSection = ({ lang = "lv" }: DailyChocolateSectionProps) => {
             <p className="text-muted-foreground leading-relaxed">{t.cardDesc}</p>
             <div className="mt-6 grid grid-cols-3 gap-2">
               {[cardHero, cardImg2, cardImg3].map((src, i) => (
-                <img
-                  key={i}
+                <HomepageProductLink image={src} key={i} className="block min-w-0"><img
                   src={src}
                   alt={t.cardAlts[i]}
                   className="rounded-xl w-full h-40 object-cover cursor-pointer hover:scale-[1.02] transition-transform"
-                  onClick={() => setLightboxIdx(i + 1)}
                   loading="lazy"
-                />
+                /></HomepageProductLink>
               ))}
             </div>
             {lang === "lv" && (
@@ -445,27 +440,16 @@ const DailyChocolateSection = ({ lang = "lv" }: DailyChocolateSectionProps) => {
           <h3 className="text-2xl font-semibold text-foreground mb-6 text-center">{t.galleryTitle}</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {images.map((src, i) => (
-              <img
-                key={i}
+              <HomepageProductLink image={src} key={i} className="block min-w-0"><img
                 src={src}
                 alt={t.galleryAlts[i] || `Daily chocolate example ${i + 1}`}
                 className="rounded-xl w-full h-48 object-cover cursor-pointer hover:scale-105 transition-transform border border-border"
-                onClick={() => setLightboxIdx(i)}
                 loading="lazy"
-              />
+              /></HomepageProductLink>
             ))}
           </div>
         </motion.div>
       </div>
-
-      {lightboxIdx !== null && (
-        <Lightbox
-          images={images}
-          index={lightboxIdx}
-          onClose={() => setLightboxIdx(null)}
-          onChangeIndex={setLightboxIdx}
-        />
-      )}
     </section>
   );
 };

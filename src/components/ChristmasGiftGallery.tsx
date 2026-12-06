@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import ProductImageViewer, { imageViewerLabels } from "@/components/ProductImageViewer";
+import HomepageProductLink from "@/components/HomepageProductLink";
 import type { Lang } from "@/i18n/types";
 import gift01 from "@/assets/christmas-gallery/gift-01.webp.asset.json";
 import gift02 from "@/assets/christmas-gallery/gift-02.webp.asset.json";
@@ -58,33 +56,29 @@ const mixMediaCaptions = {
 };
 
 export default function ChristmasGiftGallery({ lang = "lv" }: { lang?: Lang }) {
-  const [index, setIndex] = useState<number | null>(null);
   const titles = [
     ...(captions[lang as keyof typeof captions] ?? captions.en),
     ...(additionalCaptions[lang as keyof typeof additionalCaptions] ?? additionalCaptions.en),
     ...(latestCaptions[lang as keyof typeof latestCaptions] ?? latestCaptions.en),
     ...(mixMediaCaptions[lang as keyof typeof mixMediaCaptions] ?? mixMediaCaptions.en),
   ];
-  const labels = imageViewerLabels(lang);
 
   return (
     <>
       <div data-christmas-gallery className="grid grid-cols-1 gap-x-6 gap-y-8 mb-16 sm:grid-cols-2 lg:grid-cols-4">
         {images.map((image, i) => (
           <figure key={image} className="min-w-0">
-            <Button
-              variant="ghost"
+            <HomepageProductLink image={image}
               className="group block h-auto w-full overflow-hidden rounded-lg p-0 hover:bg-transparent"
-              aria-label={`${labels.open}: ${titles[i]}`}
-              onClick={() => setIndex(i)}
+
+
             >
               <img src={image} alt={titles[i]} loading="lazy" className="aspect-[4/3] w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-105" />
-            </Button>
+            </HomepageProductLink>
             <figcaption className="mt-3 text-base font-medium leading-snug text-foreground">{titles[i]}</figcaption>
           </figure>
         ))}
       </div>
-      <ProductImageViewer images={images} index={index} title={titles[index ?? 0]} onClose={() => setIndex(null)} onChangeIndex={setIndex} />
     </>
   );
 }

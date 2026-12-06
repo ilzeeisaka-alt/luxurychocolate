@@ -3,7 +3,7 @@ import { Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 import type { Lang } from "@/i18n/types";
 import { bookBoxContent } from "@/i18n/content";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
 
 import heroImg from "@/assets/sokolades-gramata-hero.jpg";
@@ -27,7 +27,6 @@ interface BookBoxSectionProps {
 
 const BookBoxSection = ({ lang = "lv" }: BookBoxSectionProps) => {
   const t = bookBoxContent[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const [wrapRef, videoInView] = useInViewOnce<HTMLDivElement>();
   const [isMuted, setIsMuted] = useState(true);
@@ -84,10 +83,10 @@ const BookBoxSection = ({ lang = "lv" }: BookBoxSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
               >
-                <div
+                <HomepageProductLink
                   className="photo-card relative block bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-square overflow-hidden relative photo-vignette">
                     <img
@@ -106,21 +105,12 @@ const BookBoxSection = ({ lang = "lv" }: BookBoxSectionProps) => {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? t.items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? t.items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

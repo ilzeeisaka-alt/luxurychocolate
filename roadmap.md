@@ -1,3 +1,7 @@
+# Homepage photo product links
+- [x] Matched 118 photo assets to published catalog products; all 121 displayed homepage product photos now have direct product links, preserving language. Decorative brand images and contact portrait remain unchanged.
+- [x] Eight focused tests passed, all destinations checked against published products; actual photo-to-product clicks verified at 880px/390px and English at 1280px with no runtime errors. Live changes require publishing.
+
 # Product SEO fields
 - [x] Added separate TITLE/META editors in all 55 languages with automatic defaults for every product; existing catalog access rules preserved.
 - [x] Generate bounded public product HTML with real Product/Offer data on publish; verified generation for all 964 published products and added two missing sitemap URLs and three catalog links. Existing lastmod sources are unknown, so preserved.

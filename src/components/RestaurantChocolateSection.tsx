@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Lang } from "@/i18n/types";
 import { restaurantChocolateContent } from "@/i18n/content";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 import cakeLogo from "@/assets/restaurant/cake-logo-chocolate.jpg";
 import chopard from "@/assets/restaurant/chopard-chocolate.jpg";
@@ -26,7 +25,6 @@ interface RestaurantChocolateSectionProps {
 
 const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionProps) => {
   const t = restaurantChocolateContent[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -72,10 +70,10 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                 viewport={vp}
                 transition={{ duration: 0.6, delay: i * 0.12 }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -90,7 +88,7 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                     <h3 className="text-lg font-bold text-foreground mb-1">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -105,10 +103,10 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                 viewport={vp}
                 transition={{ duration: 0.5, delay: (i + 3) * 0.08 }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i + 3)}
+                  image={images[i + 3]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette">
                     <img
@@ -123,7 +121,7 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                     <h3 className="text-sm font-bold text-foreground mb-1">{item.title}</h3>
                     <p className="text-xs text-muted-foreground">{item.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -150,10 +148,10 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                 viewport={vp}
                 transition={{ duration: 0.6, delay: i * 0.12 }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i + 6)}
+                  image={images[i + 6]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -168,7 +166,7 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                     <h3 className="text-lg font-bold text-foreground mb-1">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -183,10 +181,10 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                 viewport={vp}
                 transition={{ duration: 0.5, delay: (i + 9) * 0.08 }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i + 9)}
+                  image={images[i + 9]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -201,7 +199,7 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
                     <h3 className="text-sm font-bold text-foreground mb-1">{item.title}</h3>
                     <p className="text-xs text-muted-foreground">{item.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -218,15 +216,6 @@ const RestaurantChocolateSection = ({ lang = "lv" }: RestaurantChocolateSectionP
           </motion.p>
         </div>
       </section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? t.items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? t.items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

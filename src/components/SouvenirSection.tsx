@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { Gift } from "lucide-react";
 import type { Lang } from "@/i18n/types";
 import { expandLangs } from "@/i18n/expandLangs";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 import img1 from "@/assets/souvenir-1.jpg";
 import img2 from "@/assets/souvenir-2.jpg";
@@ -144,7 +143,6 @@ interface SouvenirSectionProps {
 
 const SouvenirSection = ({ lang = "lv", onCtaClick }: SouvenirSectionProps) => {
   const t = content[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -179,10 +177,10 @@ const SouvenirSection = ({ lang = "lv", onCtaClick }: SouvenirSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
               >
-                <div
+                <HomepageProductLink
                   className="photo-card relative block bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette">
                     <img
@@ -203,7 +201,7 @@ const SouvenirSection = ({ lang = "lv", onCtaClick }: SouvenirSectionProps) => {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -221,15 +219,6 @@ const SouvenirSection = ({ lang = "lv", onCtaClick }: SouvenirSectionProps) => {
           )}
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? t.items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? t.items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

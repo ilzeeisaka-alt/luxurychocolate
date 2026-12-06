@@ -1,9 +1,8 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
 import { useCurrentLang } from "@/i18n/useCurrentLang";
 import fortuneBagged from "@/assets/fortune-cookies/fortune-cookies-bagged.jpg";
@@ -18,7 +17,6 @@ const items = [
 ];
 
 const FortuneCookieSection = () => {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lang = useCurrentLang();
 
   return (
@@ -82,10 +80,10 @@ const FortuneCookieSection = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group h-full"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden cursor-pointer group h-full"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -100,7 +98,7 @@ const FortuneCookieSection = () => {
                     <h3 className="text-lg font-bold text-foreground mb-1">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -128,15 +126,6 @@ const FortuneCookieSection = () => {
           </div>
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { Heart } from "lucide-react";
 import type { Lang } from "@/i18n/types";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 import img1Asset from "@/assets/kazu-1.jpg.asset.json";
 import img2Asset from "@/assets/kazu-2.jpg.asset.json";
@@ -133,7 +132,6 @@ interface WeddingChocolateSectionProps {
 
 const WeddingChocolateSection = ({ lang = "lv", onCtaClick }: WeddingChocolateSectionProps) => {
   const t = content[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -168,10 +166,10 @@ const WeddingChocolateSection = ({ lang = "lv", onCtaClick }: WeddingChocolateSe
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
               >
-                <div
+                <HomepageProductLink
                   className="photo-card relative block bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette">
                     <img
@@ -190,7 +188,7 @@ const WeddingChocolateSection = ({ lang = "lv", onCtaClick }: WeddingChocolateSe
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -208,15 +206,6 @@ const WeddingChocolateSection = ({ lang = "lv", onCtaClick }: WeddingChocolateSe
           )}
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? t.items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? t.items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

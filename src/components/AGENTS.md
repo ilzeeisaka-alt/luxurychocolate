@@ -1,0 +1,2 @@
+# Homepage photo navigation
+- Use HomepageProductLink with the reviewed homepagePhotoProducts mapping for homepage catalog photos; this provides direct, language-preserving product navigation without changing shop or private-document image enlargement.

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import giftBoxCorporate from "@/assets/gift-box-corporate.webp";
 import pralinePhoto from "@/assets/ziemassvetku-sokolades-davanas.webp";
@@ -6,7 +5,7 @@ import heroChocolate from "@/assets/logo-chocolate-cookie.webp";
 import bookBoxPhoto from "@/assets/sokolades-gramata-hero.jpg";
 import type { Lang } from "@/i18n/types";
 import { products as productsContent } from "@/i18n/content";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 const images = [heroChocolate, giftBoxCorporate, pralinePhoto, bookBoxPhoto];
 
@@ -21,7 +20,6 @@ interface ProductsSectionProps { lang?: Lang; }
 
 const ProductsSection = ({ lang = "lv" }: ProductsSectionProps) => {
   const t = productsContent[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -38,10 +36,10 @@ const ProductsSection = ({ lang = "lv" }: ProductsSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.12, ease: "easeOut" }}
               >
-                <div
-                  className="photo-card relative bg-card rounded-xl overflow-hidden h-full cursor-pointer group"
+                <HomepageProductLink
+                  className="block photo-card relative bg-card rounded-xl overflow-hidden h-full cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-square overflow-hidden relative photo-vignette photo-gradient-gold">
                     <img
@@ -56,21 +54,12 @@ const ProductsSection = ({ lang = "lv" }: ProductsSectionProps) => {
                     <h3 className="text-lg font-bold text-foreground mb-1">{product.title}</h3>
                     <p className="text-sm text-muted-foreground">{product.description}</p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? t.items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? t.items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

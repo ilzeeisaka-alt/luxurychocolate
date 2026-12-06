@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import mastercard from "@/assets/clients/mastercard.webp";
 import bosch from "@/assets/clients/bosch.webp";
@@ -8,7 +7,7 @@ import vodafone from "@/assets/clients/vodafone.webp";
 import volkswagen from "@/assets/clients/volkswagen.webp";
 import type { Lang } from "@/i18n/types";
 import { clientExamples } from "@/i18n/content";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 const clients = [
   { src: mastercard, alt: "MasterCard logo chocolate", brand: "MasterCard" },
@@ -27,7 +26,6 @@ interface ClientExamplesSectionProps { lang?: Lang; }
 
 const ClientExamplesSection = ({ lang = "lv" }: ClientExamplesSectionProps) => {
   const t = clientExamples[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   return (
     <>
     <section className="py-20 bg-background" aria-labelledby="client-examples-heading">
@@ -47,8 +45,8 @@ const ClientExamplesSection = ({ lang = "lv" }: ClientExamplesSectionProps) => {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={vp}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                onClick={() => setLightboxIndex(i)}
             >
+              <HomepageProductLink image={client.src} className="block h-full w-full">
               <div className="relative w-full h-full photo-vignette photo-gradient-gold">
                 <img
                   src={client.src}
@@ -64,20 +62,13 @@ const ClientExamplesSection = ({ lang = "lv" }: ClientExamplesSectionProps) => {
                 <span className="text-sm font-bold text-white drop-shadow-lg tracking-wide">{client.brand}</span>
                 <div className="w-8 h-0.5 bg-primary mt-1 rounded-full" />
               </figcaption>
+              </HomepageProductLink>
             </motion.figure>
           ))}
         </div>
         <p className="sr-only">{t.srOnly}</p>
       </div>
     </section>
-
-    <Lightbox
-      images={images}
-      index={lightboxIndex}
-      onClose={() => setLightboxIndex(null)}
-      onChangeIndex={setLightboxIndex}
-      title={lightboxIndex !== null ? clients[lightboxIndex]?.brand : undefined}
-    />
     </>
   );
 };

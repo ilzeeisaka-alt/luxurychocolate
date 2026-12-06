@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { GlassWater } from "lucide-react";
 import type { Lang } from "@/i18n/types";
 import { expandLangs } from "@/i18n/expandLangs";
-import Lightbox from "@/components/Lightbox";
+import HomepageProductLink from "@/components/HomepageProductLink";
 
 import img1 from "@/assets/cienasts-1.jpg";
 import img2 from "@/assets/cienasts-2.jpg";
@@ -124,7 +123,6 @@ interface CienastsSectionProps {
 
 const CienastsSection = ({ lang = "lv", onCtaClick }: CienastsSectionProps) => {
   const t = content[lang];
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
@@ -159,10 +157,10 @@ const CienastsSection = ({ lang = "lv", onCtaClick }: CienastsSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
               >
-                <div
+                <HomepageProductLink
                   className="photo-card relative block bg-card rounded-xl overflow-hidden cursor-pointer group"
                   style={{ boxShadow: "var(--shadow-card)" }}
-                  onClick={() => setLightboxIndex(i)}
+                  image={images[i]}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative photo-vignette">
                     <img
@@ -183,7 +181,7 @@ const CienastsSection = ({ lang = "lv", onCtaClick }: CienastsSectionProps) => {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </HomepageProductLink>
               </motion.div>
             ))}
           </div>
@@ -201,15 +199,6 @@ const CienastsSection = ({ lang = "lv", onCtaClick }: CienastsSectionProps) => {
           )}
         </div>
       </motion.section>
-
-      <Lightbox
-        images={images}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        title={lightboxIndex !== null ? t.items[lightboxIndex]?.title : undefined}
-        description={lightboxIndex !== null ? t.items[lightboxIndex]?.description : undefined}
-      />
     </>
   );
 };

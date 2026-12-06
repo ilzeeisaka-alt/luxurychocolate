@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ZoomIn } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ProductImageViewer, { imageViewerLabels } from "@/components/ProductImageViewer";
+import HomepageProductLink from "@/components/HomepageProductLink";
 import mixMediaPhoto from "@/assets/christmas-gallery/gift-26.webp.asset.json";
 import solanoPhoto from "@/assets/christmas-gallery/gift-27.webp.asset.json";
 import sweetProspectusPhoto from "@/assets/christmas-gallery/gift-28.webp.asset.json";
@@ -53,9 +52,7 @@ const content = {
 };
 
 export default function PrintedPaperChocolatesSection({ lang = "lv" }: { lang?: string }) {
-  const [imageIndex, setImageIndex] = useState<number | null>(null);
   const t = content[lang as keyof typeof content] ?? content.lv;
-  const labels = imageViewerLabels(lang);
   const shopUrl = `/veikals?category=reklamas-sokolades${lang === "lv" ? "" : `&lang=${lang}`}`;
 
   return (
@@ -68,16 +65,14 @@ export default function PrintedPaperChocolatesSection({ lang = "lv" }: { lang?: 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {images.map((image, index) => (
             <figure key={image} className="min-w-0">
-              <Button
-                variant="ghost"
+              <HomepageProductLink image={image}
                 className="group relative block aspect-[4/3] h-auto w-full overflow-hidden rounded-none p-0 hover:bg-transparent focus-visible:ring-primary"
-                onClick={() => setImageIndex(index)}
-                aria-label={`${labels.open}: ${t.captions[index]?.title}`}
-                title={labels.open}
+
+
+
               >
                 <img src={image} alt={t.captions[index]?.description} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
-                <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-background/90 text-primary transition-transform motion-safe:group-hover:scale-110"><ZoomIn size={17} /></span>
-              </Button>
+              </HomepageProductLink>
               <figcaption className="pt-3">
                 <h3 className="mb-1 text-lg font-bold leading-snug text-foreground">{t.captions[index]?.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{t.captions[index]?.description}</p>
@@ -91,7 +86,6 @@ export default function PrintedPaperChocolatesSection({ lang = "lv" }: { lang?: 
           </Button>
         </div>
       </div>
-      <ProductImageViewer images={images} index={imageIndex} title={imageIndex === null ? t.title : t.captions[imageIndex]?.title ?? t.title} onClose={() => setImageIndex(null)} onChangeIndex={setImageIndex} />
     </section>
   );
 }
