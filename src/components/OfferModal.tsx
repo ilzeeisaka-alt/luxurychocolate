@@ -1,3 +1,4 @@
+import { ensureSessionUser } from "@/lib/ensureSession";
 import { useState, useRef, useEffect } from "react";
 import { format } from "date-fns";
 import { CalendarIcon, FileIcon, X, Upload } from "lucide-react";
@@ -150,6 +151,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
 
       // Upload logo if provided
       if (logoFile) {
+        await ensureSessionUser();
         const fileExt = logoFile.name.split('.').pop();
         const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
 

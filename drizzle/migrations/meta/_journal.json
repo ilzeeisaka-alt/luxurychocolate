@@ -127,6 +127,13 @@
       "when": 1796544826926,
       "tag": "0017_product_seo_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796662315616,
+      "tag": "0018_tighten_public_submissions",
+      "breakpoints": true
     }
   ]
 }
