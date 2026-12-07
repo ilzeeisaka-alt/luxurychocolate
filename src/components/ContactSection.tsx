@@ -114,6 +114,17 @@ const ContactSection = ({ lang = "lv", onCtaClick }: ContactSectionProps) => {
                 </a>
               </li>
               <li className="flex items-center gap-3 justify-center sm:justify-start">
+                <Linkedin size={18} className="text-primary shrink-0" />
+                <a
+                  href="https://www.linkedin.com/in/ilze-eisaka/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  linkedin.com/in/ilze-eisaka
+                </a>
+              </li>
+              <li className="flex items-center gap-3 justify-center sm:justify-start">
                 <Youtube size={18} className="text-primary shrink-0" />
                 <a
                   href="https://www.youtube.com/@LuxuryChocolateLV"

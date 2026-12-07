@@ -85,6 +85,18 @@ const FooterSection = () => {
                     linkedin.com/in/ilze-eisaka-luxury-chocolate
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/ilze-eisaka/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-primary transition-colors duration-200"
+                    aria-label="LinkedIn — Ilze Eisaka"
+                  >
+                    <Linkedin size={16} className="text-primary" />
+                    linkedin.com/in/ilze-eisaka
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
