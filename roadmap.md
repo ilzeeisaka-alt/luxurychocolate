@@ -1,7 +1,7 @@
 # Homepage photo product links
 ## Strawberry heart-box video revision
-- [ ] Render all five original clips and four photos with the supplied strawberry-letter logo, readable decorative Latvian captions/emoji, vivid effects and retained music; first render used substitutes and must not replace the published video.
-- [ ] Add the verified final video and poster to the homepage and linked heart-box product, preserve the product link, and verify playback on desktop/mobile.
+- [x] Rendered a 40-second 1920×1080 v4 using all five original clips, four photos and the supplied strawberry-letter logo with Latvian captions/emoji, vivid effects and retained stereo music; substituted v3 was not installed.
+- [x] Uploaded v4/poster, updated the linked product and homepage with uncropped 16:9 playback; actual playback and product navigation verified at 1280px/390px with no runtime errors. Homepage update requires publishing; product media already saved.
 
 - [x] Matched 118 photo assets to published catalog products; all 121 displayed homepage product photos now have direct product links, preserving language. Decorative brand images and contact portrait remain unchanged.
 - [x] Eight focused tests passed, all destinations checked against published products; actual photo-to-product clicks verified at 880px/390px and English at 1280px with no runtime errors. Live changes require publishing.
