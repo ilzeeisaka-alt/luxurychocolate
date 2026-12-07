@@ -62,7 +62,7 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
     .eq("stripe_session_id", sessionId)
     .maybeSingle();
   if (existing) {
-    await sendOrderDocuments(supabase, existing.id, undefined, "paid");
+    await sendOrderDocuments(supabase, existing.id, undefined, "paid").catch((e) => console.error("order documents email failed", e));
     console.log("Order already exists for session:", sessionId);
     return;
   }
@@ -146,7 +146,7 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
 
   if (itemErr) throw new Error(`Failed to insert order item: ${itemErr.message}`);
 
-  await sendOrderDocuments(supabase, order.id, undefined, "paid");
+  await sendOrderDocuments(supabase, order.id, undefined, "paid").catch((e) => console.error("order documents email failed", e));
   console.log("Order created:", order.order_number, "id:", order.id);
 
   // Send confirmation emails (non-blocking — log errors but don't fail webhook)
@@ -200,7 +200,7 @@ async function handleShopOrderCompleted(session: any, env: StripeEnv) {
     return;
   }
   if (existing.status === "paid") {
-    await sendOrderDocuments(supabase, orderId, undefined, "paid");
+    await sendOrderDocuments(supabase, orderId, undefined, "paid").catch((e) => console.error("order documents email failed", e));
     console.log("Order already paid:", orderId);
     return;
   }
@@ -260,7 +260,7 @@ async function handleShopOrderCompleted(session: any, env: StripeEnv) {
     .select("product_name, quantity, unit_price_cents, total_price_cents")
     .eq("order_id", order.id);
 
-  await sendOrderDocuments(supabase, order.id, undefined, "paid");
+  await sendOrderDocuments(supabase, order.id, undefined, "paid").catch((e) => console.error("order documents email failed", e));
   console.log("Shop order paid:", order.order_number);
 
   // Email (reuse existing helper format — simplified for shop orders)

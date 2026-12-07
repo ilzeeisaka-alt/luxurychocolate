@@ -8,6 +8,8 @@ export default function DeferredSection({ children, anchor }: { children: ReactN
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+    const mountAll = () => setVisible(true);
+    window.addEventListener("deferred:mount-all", mountAll);
     if (!("IntersectionObserver" in window)) {
       setVisible(true);
       return;
@@ -19,7 +21,7 @@ export default function DeferredSection({ children, anchor }: { children: ReactN
       }
     }, { rootMargin: "600px" });
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); window.removeEventListener("deferred:mount-all", mountAll); };
   }, []);
 
   return <div ref={ref} id={visible ? undefined : anchor} className={visible ? undefined : "min-h-[400px] scroll-mt-32"}>{visible ? children : null}</div>;

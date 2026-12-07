@@ -912,20 +912,26 @@ const Navbar = ({ lang: langProp }: NavbarProps) => {
 
   // Anchor links (e.g. #kontakti) only exist on the homepage — if the target
   // is missing on the current page, navigate home and scroll there instead.
+  // Mount every deferred homepage section first so the target's position is final, then scroll (and correct once more after images settle).
+  const scrollToAnchor = (id: string) => {
+    window.dispatchEvent(new Event("deferred:mount-all"));
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    setTimeout(go, 900);
+  };
+
   const handleAnchorClick = (e: ReactMouseEvent<HTMLAnchorElement>, hash: string) => {
     setMobileOpen(false);
     const id = hash.slice(1);
     const target = document.getElementById(id);
     if (target) {
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToAnchor(id);
       return;
     }
     e.preventDefault();
     navigate(`${homePath}#${id}`);
-    setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 300);
+    setTimeout(() => scrollToAnchor(id), 300);
   };
 
   useEffect(() => {
