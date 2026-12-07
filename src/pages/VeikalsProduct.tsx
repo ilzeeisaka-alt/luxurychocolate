@@ -261,7 +261,7 @@ const VeikalsProduct = () => {
             {(() => {
               const meta = product.metadata as { video_url?: string; video_poster?: string } | null;
               return meta?.video_url ? (
-                <video className="mt-4 w-full max-h-[80vh] rounded-xl bg-black object-contain" src={meta.video_url} poster={meta.video_poster} controls muted playsInline preload="none" aria-label={localizedName} />
+                <video className="mt-4 w-full max-h-[80vh] rounded-xl bg-black object-contain" src={meta.video_url} poster={meta.video_poster} controls playsInline preload="none" aria-label={localizedName} />
               ) : null;
             })()}
           </div>
