@@ -4,6 +4,9 @@ import HomepageProductLink from "@/components/HomepageProductLink";
 import strawberryImg from "@/assets/strawberries/zemenes-sokolade.jpg";
 import videoAsset from "@/assets/strawberries/strawberries-roses-loop.mp4.asset.json";
 import videoPoster from "@/assets/strawberries/strawberries-roses-poster.jpg.asset.json";
+import heartVideo from "@/assets/strawberries/zemenes-sirds-kaste-video.mp4.asset.json";
+import heartPoster from "@/assets/strawberries/zemenes-sirds-kaste-video-poster.jpg.asset.json";
+import { Link } from "react-router-dom";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
 
 const images = [strawberryImg];
@@ -98,6 +101,14 @@ const StrawberryRosesSection = () => {
                 </HomepageProductLink>
               </motion.div>
             ))}
+          </div>
+
+          <div className="max-w-md mx-auto mb-12 rounded-xl overflow-hidden bg-card" style={{ boxShadow: "var(--shadow-card)" }}>
+            <video className="w-full aspect-[9/16] object-cover bg-muted" src={heartVideo.url} poster={heartPoster.url} controls muted loop playsInline preload="none" aria-label="Zemenes šokolādē sirds formas kastē — video" />
+            <div className="p-4">
+              <h3 className="text-lg font-bold text-foreground mb-1">Zemenes šokolādē sirds formas kastē — video</h3>
+              <Link to="/veikals/zsr-7-zemenes-sirds-kaste-videja" className="text-sm font-medium text-primary underline underline-offset-4">Skatīt produktu veikalā →</Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">

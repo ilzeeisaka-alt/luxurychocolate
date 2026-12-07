@@ -113,10 +113,11 @@ describe("Truffles catalog", () => {
     });
   });
 
-  it("places chocolate medals second and truffles fourth among top-level categories", async () => {
-    const categories = await catalogRead("product_categories?parent_id=is.null&select=slug&order=sort_order.asc,name.asc&limit=4");
-    expect(categories[1]?.slug).toBe("lc-chocolate-medals");
-    expect(categories[3]?.slug).toBe("trifeles");
+  it("places strawberries second, chocolate medals third and truffles fifth among top-level categories", async () => {
+    const categories = await catalogRead("product_categories?parent_id=is.null&select=slug&order=sort_order.asc,name.asc&limit=6");
+    expect(categories[1]?.slug).toBe("zemenes-sokolade-un-rozes");
+    expect(categories[2]?.slug).toBe("lc-chocolate-medals");
+    expect(categories[4]?.slug).toBe("trifeles");
   });
 
   it("prices gingerbread cream truffles at EUR 1 per piece", async () => {
