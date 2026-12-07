@@ -4,7 +4,7 @@ import HomepageProductLink from "@/components/HomepageProductLink";
 import strawberryImg from "@/assets/strawberries/zemenes-sokolade.jpg";
 import videoAsset from "@/assets/strawberries/strawberries-roses-loop.mp4.asset.json";
 import videoPoster from "@/assets/strawberries/strawberries-roses-poster.jpg.asset.json";
-import heartVideo from "@/assets/strawberries/zemenes-sirds-kaste-video-muzika.mp4.asset.json";
+import heartVideo from "@/assets/strawberries/zemenes-sirds-kaste-video-koss.mp4.asset.json";
 import heartPoster from "@/assets/strawberries/zemenes-sirds-kaste-video-poster.jpg.asset.json";
 import { Link } from "react-router-dom";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
