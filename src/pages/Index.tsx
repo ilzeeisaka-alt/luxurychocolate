@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { scrollToAnchor } from "@/lib/scrollToAnchor";
 import DeferredSection from "@/components/DeferredSection";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -41,6 +42,11 @@ import { heroContent } from "@/i18n/content";
 
 const Index = () => {
   const [modalOpen, setModalOpen] = useState(false);
+  // Links like /#kontakti from emails or other sites must land on the section, not a placeholder before it.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) scrollToAnchor(id);
+  }, []);
   const t = heroContent.lv;
 
   useSeo({
