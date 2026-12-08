@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import HomepageProductLink from "@/components/HomepageProductLink";
 import { Medal } from "lucide-react";
 import { useCurrentLang } from "@/i18n/useCurrentLang";
-import videoLv from "@/assets/medals/sokolades-medala-video-lv-v2.mp4.asset.json";
-import videoEn from "@/assets/medals/sokolades-medala-video-en-v2.mp4.asset.json";
+import videoLv from "@/assets/medals/sokolades-medala-video-lv-v3.mp4.asset.json";
+import videoEn from "@/assets/medals/sokolades-medala-video-en-v3.mp4.asset.json";
 import posterLv from "@/assets/medals/sokolades-medala-poster-lv.jpg.asset.json";
 import posterEn from "@/assets/medals/sokolades-medala-poster-en.jpg.asset.json";
 import photoSet from "@/assets/medals/medalas-5-10-15-gadi.webp.asset.json";
@@ -11,6 +11,7 @@ import photoDress from "@/assets/medals/medala-15-uz-kleitas.webp.asset.json";
 import photoRibbon from "@/assets/medals/medalas-ar-lentitem.webp.asset.json";
 import photoPacked from "@/assets/medals/medalas-kaste-iepakotas.webp.asset.json";
 import photoBox from "@/assets/medals/medalu-kaste-ar-dizainu.webp.asset.json";
+import photoBoxClose from "@/assets/medals/medalu-kaste-tuvplans.webp.asset.json";
 import photoClose from "@/assets/medals/medala-15-tuvplans.webp.asset.json";
 
 const PRODUCT = "/veikals/sokolades-medala";
@@ -25,6 +26,7 @@ const MedalShowcaseSection = () => {
     { src: photoRibbon.url, alt: lv ? "Šokolādes medaļas ar zilām lentītēm" : "Chocolate medals with blue ribbons" },
     { src: photoPacked.url, alt: lv ? "Šokolādes medaļas iepakotas kastē" : "Chocolate medals packed in a box" },
     { src: photoBox.url, alt: lv ? "Medaļu kaste ar apdrukātu dizainu" : "Medal box with printed design" },
+    { src: photoBoxClose.url, alt: lv ? "Medaļu kastes vāks tuvplānā" : "Medal box lid close-up" },
   ];
   return (
     <section id="sokolades-medalas" className="py-24 bg-background">
@@ -56,7 +58,7 @@ const MedalShowcaseSection = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {photos.map((p, i) => (
-              <HomepageProductLink key={p.src} image={p.src} className={`block rounded-xl overflow-hidden bg-card group ${i === 0 || i === photos.length - 1 ? "col-span-2" : ""}`} style={{ boxShadow: "var(--shadow-card)" }}>
+              <HomepageProductLink key={p.src} image={p.src} className={`block rounded-xl overflow-hidden bg-card group ${i === 0 ? "col-span-2" : ""}`} style={{ boxShadow: "var(--shadow-card)" }}>
                 <img src={p.src} alt={p.alt} loading="lazy" className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105" />
               </HomepageProductLink>
             ))}
