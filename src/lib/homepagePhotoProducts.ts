@@ -1,3 +1,6 @@
+import medalRibbon from "@/assets/medals/medalas-ar-lentitem.webp.asset.json";
+import medalPacked from "@/assets/medals/medalas-kaste-iepakotas.webp.asset.json";
+import medalBox from "@/assets/medals/medalu-kaste-ar-dizainu.webp.asset.json";
 import medalSet from "@/assets/medals/medalas-5-10-15-gadi.webp.asset.json";
 import medalDress from "@/assets/medals/medala-15-uz-kleitas.webp.asset.json";
 import medalClose from "@/assets/medals/medala-15-tuvplans.webp.asset.json";
@@ -242,6 +245,9 @@ export const homepagePhotoProducts: ReadonlyArray<readonly [string, string]> = [
   [medalSet.url, "sokolades-medala"],
   [medalDress.url, "sokolades-medala"],
   [medalClose.url, "sokolades-medala"],
+  [medalRibbon.url, "sokolades-medala"],
+  [medalPacked.url, "sokolades-medala"],
+  [medalBox.url, "sokolades-medala"],
   [photo120, "lc-praline-with-hazel-nut-cream-filling-in-bag-with-ribbon-13-g"],
 ];
 

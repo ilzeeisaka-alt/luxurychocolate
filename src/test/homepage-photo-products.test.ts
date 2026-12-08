@@ -3,7 +3,7 @@ import { homepagePhotoProducts, homepageProductHref } from "@/lib/homepagePhotoP
 
 describe("homepage photo product destinations", () => {
   it("every mapped photo opens a specific product, not a category", () => {
-    expect(homepagePhotoProducts.length).toBe(121);
+    expect(homepagePhotoProducts.length).toBe(124);
     for (const [image, slug] of homepagePhotoProducts) {
       expect(homepageProductHref(image)).toBe(`/veikals/${slug}`);
       expect(slug).not.toContain("?");
