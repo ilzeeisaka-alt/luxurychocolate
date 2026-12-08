@@ -1,5 +1,6 @@
 # Homepage photo product links
 ## Strawberry heart-box video revision
+- [x] Replaced the heart-box video poster on the product and homepage with a vivid 9:16 chocolate-strawberry close-up based on the original product photo; verified the loaded 1008×1792 image on both pages at 880px/390px. Video unchanged; homepage update requires publishing.
 - [x] Replaced landscape cut with 720×1280 portrait 9:16 video preserving the full 21.33-second original clip, complete gift bag, logo, captions and orchestra; verified 31.33-second playback and natural portrait proportions on both pages at 894px/390px. Four related tests passed; homepage update requires publishing.
 - [x] Rendered a 40-second 1920×1080 v4 using all five original clips, four photos and the supplied strawberry-letter logo with Latvian captions/emoji, vivid effects and retained stereo music; substituted v3 was not installed.
 - [x] Uploaded v4/poster, updated the linked product and homepage with uncropped 16:9 playback; actual playback and product navigation verified at 1280px/390px with no runtime errors. Homepage update requires publishing; product media already saved.
