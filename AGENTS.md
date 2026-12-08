@@ -37,4 +37,3 @@
 - Order items keep cart comments; order-item-mockup uses all logos (SVG rasterized) and site colours; comments decide placement.
 - Order Sheet PDF: size object-fit:contain images to natural ratio in the html2canvas clone (it ignores object-fit).
 
-- Non-LV languages use product metadata video_url_en/video_poster_en when set.
