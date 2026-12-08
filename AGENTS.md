@@ -36,3 +36,5 @@
 - Order Sheet main photo prefers a private per-item client-logo mockup (order-item-mockup, stored once); catalog photos unchanged.
 - Order items keep cart comments; order-item-mockup uses all logos (SVG rasterized) and site colours; comments decide placement.
 - Order Sheet PDF: size object-fit:contain images to natural ratio in the html2canvas clone (it ignores object-fit).
+
+- Homepage product showcases with per-language videos pick the EN asset for every non-LV language; product metadata uses video_url_en/video_poster_en for the same fallback.

@@ -259,9 +259,11 @@ const VeikalsProduct = () => {
               </div>
             )}
             {(() => {
-              const meta = product.metadata as { video_url?: string; video_poster?: string; video_orientation?: string } | null;
-              return meta?.video_url ? (
-                <video className={cn("mt-4 mx-auto max-h-[80vh] rounded-xl bg-muted object-contain", meta.video_orientation === "portrait" ? "w-auto max-w-full aspect-[9/16]" : "w-full")} src={meta.video_url} poster={meta.video_poster} controls playsInline preload="none" aria-label={localizedName} />
+              const meta = product.metadata as { video_url?: string; video_poster?: string; video_url_en?: string; video_poster_en?: string; video_orientation?: string } | null;
+              const videoUrl = lang !== "lv" && meta?.video_url_en ? meta.video_url_en : meta?.video_url;
+              const videoPoster = lang !== "lv" && meta?.video_poster_en ? meta.video_poster_en : meta?.video_poster;
+              return videoUrl ? (
+                <video className={cn("mt-4 mx-auto max-h-[80vh] rounded-xl bg-muted object-contain", meta.video_orientation === "portrait" ? "w-auto max-w-full aspect-[9/16]" : "w-full")} src={videoUrl} poster={videoPoster} controls playsInline preload="none" aria-label={localizedName} />
               ) : null;
             })()}
           </div>

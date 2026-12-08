@@ -13,6 +13,7 @@ const CakeChocolateSection = lazy(() => import("@/components/CakeChocolateSectio
 const MacaroonsSection = lazy(() => import("@/components/MacaroonsSection"));
 const FortuneCookieSection = lazy(() => import("@/components/FortuneCookieSection"));
 const StrawberryRosesSection = lazy(() => import("@/components/StrawberryRosesSection"));
+const MedalShowcaseSection = lazy(() => import("@/components/MedalShowcaseSection"));
 const RestaurantChocolateSection = lazy(() => import("@/components/RestaurantChocolateSection"));
 const DailyChocolateSection = lazy(() => import("@/components/DailyChocolateSection"));
 const BookBoxSection = lazy(() => import("@/components/BookBoxSection"));
@@ -73,6 +74,7 @@ const Index = () => {
       <DeferredSection anchor="makaruni"><Suspense fallback={<div className="min-h-[400px]" />}><MacaroonsSection /></Suspense></DeferredSection>
       <DeferredSection anchor="laimes-cepumi"><Suspense fallback={<div className="min-h-[400px]" />}><FortuneCookieSection /></Suspense></DeferredSection>
       <DeferredSection anchor="zemenes-sokolade"><Suspense fallback={<div className="min-h-[400px]" />}><StrawberryRosesSection /></Suspense></DeferredSection>
+      <DeferredSection anchor="sokolades-medalas"><Suspense fallback={<div className="min-h-[400px]" />}><MedalShowcaseSection /></Suspense></DeferredSection>
       <DeferredSection anchor="vip"><Suspense fallback={<div className="min-h-[400px]" />}><VipGiftSection lang="lv" onCtaClick={() => setModalOpen(true)} /></Suspense></DeferredSection>
       <DeferredSection anchor="suveniri"><Suspense fallback={<div className="min-h-[400px]" />}><SouvenirSection lang="lv" onCtaClick={() => setModalOpen(true)} /></Suspense></DeferredSection>
       <DeferredSection anchor="cienasts"><Suspense fallback={<div className="min-h-[400px]" />}><CienastsSection lang="lv" onCtaClick={() => setModalOpen(true)} /></Suspense></DeferredSection>

@@ -1,3 +1,6 @@
+import medalSet from "@/assets/medals/medalas-5-10-15-gadi.webp.asset.json";
+import medalDress from "@/assets/medals/medala-15-uz-kleitas.webp.asset.json";
+import medalClose from "@/assets/medals/medala-15-tuvplans.webp.asset.json";
 import photo0 from "@/assets/bookbox-1.jpg";
 import photo1 from "@/assets/bookbox-2.jpg";
 import photo2 from "@/assets/bookbox-3.jpg";
@@ -236,6 +239,9 @@ export const homepagePhotoProducts: ReadonlyArray<readonly [string, string]> = [
   [photo117, "sokolades-plaksnites-5-gab-14x20x0-8-cm-caurspidiga-kastite-24-5-x-24-5-x-5-5-cm-sokolade"],
   [photo118, "sokolades-plaksnites-5-gab-14x20x0-8-cm-caurspidiga-kastite-24-5-x-24-5-x-5-5-cm-sokolade"],
   [photo119, "6-zemenes-sokolade-ar-sirsninam-un-avenem-caurspidiga-organiska-stikla-kastite-6-zemene"],
+  [medalSet.url, "sokolades-medala"],
+  [medalDress.url, "sokolades-medala"],
+  [medalClose.url, "sokolades-medala"],
   [photo120, "lc-praline-with-hazel-nut-cream-filling-in-bag-with-ribbon-13-g"],
 ];
 
