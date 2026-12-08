@@ -2,12 +2,14 @@ import { Link } from "react-router-dom";
 import HomepageProductLink from "@/components/HomepageProductLink";
 import { Sparkles } from "lucide-react";
 import { useCurrentLang } from "@/i18n/useCurrentLang";
-import videoLv from "@/assets/fortune/laimes-cepumi-video-lv.mp4.asset.json";
-import videoEn from "@/assets/fortune/laimes-cepumi-video-en.mp4.asset.json";
+import videoLv from "@/assets/fortune/laimes-cepumi-video-lv-v2.mp4.asset.json";
+import videoEn from "@/assets/fortune/laimes-cepumi-video-en-v2.mp4.asset.json";
 import posterLv from "@/assets/fortune/laimes-cepumi-vaks-lv.jpg.asset.json";
 import posterEn from "@/assets/fortune/laimes-cepumi-vaks-en.jpg.asset.json";
 import photoLogo from "@/assets/fortune/laimes-cepums-ar-logo.webp.asset.json";
 import photoBags from "@/assets/fortune/laimes-cepumi-maisinos-lentites.webp.asset.json";
+import photoClose from "@/assets/fortune/laimes-cepums-maisina-tuvplans.webp.asset.json";
+import photoRibbon from "@/assets/fortune/laimes-cepums-ar-lentiti.webp.asset.json";
 import photoBox from "@/assets/fortune/laimes-cepumi-davanu-kaste.webp.asset.json";
 
 const PRODUCT = "/veikals/laimes-cepumi-maisinos-ar-apdrukatam-lentitem-un-logo-uzlimem-uz-maisina-laimes-c";
@@ -19,6 +21,8 @@ const FortuneCookieShowcaseSection = () => {
     { src: photoLogo.url, alt: lv ? "Laimes cepums ar logo maisiņā ar apdrukātu lentīti" : "Fortune cookie with logo in a bag with printed ribbon" },
     { src: photoBags.url, alt: lv ? "Laimes cepumi maisiņos ar apdrukātām lentītēm" : "Fortune cookies in bags with printed ribbons" },
     { src: photoBox.url, alt: lv ? "Laimes cepumi dāvanu kastē ar uzlīmi" : "Fortune cookies in a gift box with label" },
+    { src: photoRibbon.url, alt: lv ? "Laimes cepums ar logo un apdrukātu lentīti" : "Fortune cookie with logo and printed ribbon" },
+    { src: photoClose.url, alt: lv ? "Laimes cepums maisiņā tuvplānā" : "Fortune cookie in a bag close-up" },
   ];
   return (
     <section id="laimes-cepumi-video" className="py-24 bg-background">
