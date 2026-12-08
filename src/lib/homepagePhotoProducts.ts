@@ -1,3 +1,6 @@
+import fcLogo from "@/assets/fortune/laimes-cepums-ar-logo.webp.asset.json";
+import fcBags from "@/assets/fortune/laimes-cepumi-maisinos-lentites.webp.asset.json";
+import fcBox from "@/assets/fortune/laimes-cepumi-davanu-kaste.webp.asset.json";
 import medalBoxClose from "@/assets/medals/medalu-kaste-tuvplans.webp.asset.json";
 import medalRibbon from "@/assets/medals/medalas-ar-lentitem.webp.asset.json";
 import medalPacked from "@/assets/medals/medalas-kaste-iepakotas.webp.asset.json";
@@ -250,6 +253,9 @@ export const homepagePhotoProducts: ReadonlyArray<readonly [string, string]> = [
   [medalPacked.url, "sokolades-medala"],
   [medalBox.url, "sokolades-medala"],
   [medalBoxClose.url, "sokolades-medala"],
+  [fcLogo.url, "laimes-cepumi-maisinos-ar-apdrukatam-lentitem-un-logo-uzlimem-uz-maisina-laimes-c"],
+  [fcBags.url, "laimes-cepumi-maisinos-ar-apdrukatam-lentitem-un-logo-uzlimem-uz-maisina-laimes-c"],
+  [fcBox.url, "laimes-cepumi-maisinos-ar-apdrukatam-lentitem-un-logo-uzlimem-uz-maisina-laimes-c"],
   [photo120, "lc-praline-with-hazel-nut-cream-filling-in-bag-with-ribbon-13-g"],
 ];
 
