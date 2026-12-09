@@ -68,13 +68,6 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const halfParam = (searchParams.get("half") as "none" | "prepay" | "postpay") || "none";
   // 50% split invoices are an administrator-only tool.
   const halfMode = isAdmin ? halfParam : "none";
-  const halfLabels = useMemo(() => {
-    if (halfMode === "prepay")
-      return { due: "Priekšapmaksa 50% (pirms izpildes) apmaksai", other: "Atlikušie 50% (pēc izpildes)", tag: "50prieksapmaksa" };
-    if (halfMode === "postpay")
-      return { due: "Pēcapmaksa 50% (pēc izpildes) apmaksai", other: "Priekšapmaksa 50% (pirms izpildes)", tag: "50pecapmaksa" };
-    return null;
-  }, [halfMode]);
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [order, setOrder] = useState<Order | null>(null);
@@ -85,7 +78,32 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const [clientLogo, setClientLogo] = useState("");
   const [visualizationLanguage, setVisualizationLanguage] = useState("lv");
   const [visualizationNames, setVisualizationNames] = useState<Record<string, string>>({});
-  const dateLocale = docType === "visualization" ? visualizationLanguage : "lv-LV";
+  // Invoices for buyers with a non-Latvian VAT number are issued in English.
+  const invoiceVat = (order?.vat_number ?? "").replace(/\s+/g, "").toUpperCase();
+  const en = docType !== "visualization" && /^[A-Z]{2}/.test(invoiceVat) && !invoiceVat.startsWith("LV");
+  const L = (lv: string, enText: string) => (en ? enText : lv);
+  const [invoiceNames, setInvoiceNames] = useState<Record<string, string>>({});
+  useEffect(() => {
+    if (!en || !order) return;
+    const ids = [...new Set(order.order_items.flatMap(i => i.product_id ? [i.product_id] : []))];
+    if (!ids.length) return;
+    void supabase.from("products").select("id,name_i18n").in("id", ids).then(({ data }) => {
+      const next: Record<string, string> = {};
+      for (const i of order.order_items) {
+        const t = (data?.find(p => p.id === i.product_id)?.name_i18n as Record<string, unknown> | null)?.en;
+        if (typeof t === "string" && t.trim()) next[i.id] = t.trim();
+      }
+      setInvoiceNames(next);
+    });
+  }, [en, order]);
+  const dateLocale = docType === "visualization" ? visualizationLanguage : en ? "en-GB" : "lv-LV";
+  const halfLabels = useMemo(() => {
+    if (halfMode === "prepay")
+      return { due: L("Priekšapmaksa 50% (pirms izpildes) apmaksai", "Prepayment 50% (before fulfilment) due"), other: L("Atlikušie 50% (pēc izpildes)", "Remaining 50% (after fulfilment)"), tag: "50prieksapmaksa" };
+    if (halfMode === "postpay")
+      return { due: L("Pēcapmaksa 50% (pēc izpildes) apmaksai", "Post-payment 50% (after fulfilment) due"), other: L("Priekšapmaksa 50% (pirms izpildes)", "Prepayment 50% (before fulfilment)"), tag: "50pecapmaksa" };
+    return null;
+  }, [halfMode, en]);
 
   useEffect(() => {
     const nav = document.getElementById("luxury-navigation");
@@ -452,58 +470,58 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
               <div>
                 <h1 className="text-2xl font-bold">
                   {halfMode === "postpay"
-                    ? "Pēcapmaksas rēķins 50%"
+                    ? L("Pēcapmaksas rēķins 50%", "Post-payment invoice 50%")
                     : halfMode === "prepay"
-                      ? "Priekšapmaksas rēķins 50%"
-                      : docMeta.title}
+                      ? L("Priekšapmaksas rēķins 50%", "Prepayment invoice 50%")
+                      : L(docMeta.title, docType === "invoice" ? "Invoice / Delivery note" : "Prepayment invoice")}
                 </h1>
                 <p className="text-sm mt-1">Nr. {invoiceNumber}</p>
-                <p className="text-sm">Pasūtījums: {order.order_number}</p>
-                <p className="text-sm">Izrakstīts: {dateStr}</p>
-                {docType === "proforma" && <p className="text-sm">Apmaksas termiņš: {dueDate}</p>}
-                {eventNameStr && <p className="text-sm font-medium">Pasākuma nosaukums: {eventNameStr}</p>}
-                {eventDateStr && <p className="text-sm font-medium">Pasākuma datums / laiks: {eventDateStr}</p>}
+                <p className="text-sm">{L("Pasūtījums", "Order")}: {order.order_number}</p>
+                <p className="text-sm">{L("Izrakstīts", "Issued")}: {dateStr}</p>
+                {docType === "proforma" && <p className="text-sm">{L("Apmaksas termiņš", "Payment due")}: {dueDate}</p>}
+                {eventNameStr && <p className="text-sm font-medium">{L("Pasākuma nosaukums", "Event name")}: {eventNameStr}</p>}
+                {eventDateStr && <p className="text-sm font-medium">{L("Pasākuma datums / laiks", "Event date / time")}: {eventDateStr}</p>}
               </div>
             </div>
             <div className="text-right text-sm">
               <p className="font-bold text-base">Luxury Chocolate SIA</p>
-              <p>PVN Reģ.nr. LV40103921954</p>
-              <p>Jur. adrese: Vircavas iela 9-8, Rīga, LV-1083</p>
-              <p>Fakt. adrese: Kandavas iela 29a-85, Rīga, LV-1083</p>
+              <p>{L("PVN Reģ.nr.", "VAT reg. no.")} LV40103921954</p>
+              <p>{L("Jur. adrese", "Legal address")}: Vircavas iela 9-8, Rīga, LV-1083</p>
+              <p>{L("Fakt. adrese", "Actual address")}: Kandavas iela 29a-85, Rīga, LV-1083</p>
               <p>{undetectable("info@luxurychocolate.lv · +371 26 177 853")}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 mb-8 text-sm">
             <div>
-              <p className="font-bold mb-1 text-xs uppercase text-gray-500">Pārdevējs</p>
+              <p className="font-bold mb-1 text-xs uppercase text-gray-500">{L("Pārdevējs", "Seller")}</p>
               <p className="font-medium">Luxury Chocolate SIA</p>
-              <p>Jur. adrese: Vircavas iela 9-8, Rīga, LV-1083</p>
-              <p>Fakt. adrese: Kandavas iela 29a-85, Rīga, LV-1083</p>
-              <p>PVN Reģ.nr. LV40103921954</p>
-              <p>Valdes locekle: Ilze Eisaka</p>
+              <p>{L("Jur. adrese", "Legal address")}: Vircavas iela 9-8, Rīga, LV-1083</p>
+              <p>{L("Fakt. adrese", "Actual address")}: Kandavas iela 29a-85, Rīga, LV-1083</p>
+              <p>{L("PVN Reģ.nr.", "VAT reg. no.")} LV40103921954</p>
+              <p>{L("Valdes locekle", "Board member")}: Ilze Eisaka</p>
             </div>
             <div>
-              <p className="font-bold mb-1 text-xs uppercase text-gray-500">Pircējs</p>
+              <p className="font-bold mb-1 text-xs uppercase text-gray-500">{L("Pircējs", "Buyer")}</p>
               <p className="font-medium">{order.company_name || order.customer_name || "—"}</p>
-              {regNr && <p>Reģ. Nr. {regNr}</p>}
-              {order.vat_number && <p>PVN: {order.vat_number}</p>}
+              {regNr && <p>{L("Reģ. Nr.", "Reg. no.")} {regNr}</p>}
+              {order.vat_number && <p>{L("PVN", "VAT")}: {order.vat_number}</p>}
               
               {order.customer_email && <p>{undetectable(order.customer_email)}</p>}
               {order.customer_phone && <p>{undetectable(order.customer_phone)}</p>}
-              {order.shipping_address && <p className="mt-1"><span className="font-medium">Piegādes adrese:</span> {order.shipping_address}</p>}
-              {eventNameStr && <p className="mt-1"><span className="font-medium">Pasākuma nosaukums:</span> {eventNameStr}</p>}
-              {eventDateStr && <p className="mt-1"><span className="font-medium">Pasākuma datums / laiks:</span> {eventDateStr}</p>}
+              {order.shipping_address && <p className="mt-1"><span className="font-medium">{L("Piegādes adrese", "Delivery address")}:</span> {order.shipping_address}</p>}
+              {eventNameStr && <p className="mt-1"><span className="font-medium">{L("Pasākuma nosaukums", "Event name")}:</span> {eventNameStr}</p>}
+              {eventDateStr && <p className="mt-1"><span className="font-medium">{L("Pasākuma datums / laiks", "Event date / time")}:</span> {eventDateStr}</p>}
             </div>
           </div>
 
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr className="border-b-2 border-black">
-                <th className="text-left py-2">Nosaukums</th>
-                <th className="text-right py-2">Daudz.</th>
-                <th className="text-right py-2">Cena</th>
-                <th className="text-right py-2">Summa</th>
+                <th className="text-left py-2">{L("Nosaukums", "Description")}</th>
+                <th className="text-right py-2">{L("Daudz.", "Qty")}</th>
+                <th className="text-right py-2">{L("Cena", "Price")}</th>
+                <th className="text-right py-2">{L("Summa", "Amount")}</th>
               </tr>
             </thead>
             <tbody>
@@ -514,12 +532,12 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
                 return (
                   <tr key={i.id} className="border-b border-gray-200">
                     <td className="py-2">
-                      {i.product_name}
+                      {(en && invoiceNames[i.id]) || i.product_name}
                       {logos.length > 0 && (
                         <div className="text-xs text-gray-500 mt-1">
                           {logos.length === 1
-                            ? `ar Jūsu logo${logos[0].filename ? `: ${logos[0].filename}` : ""}`
-                            : `ar ${logos.length} logo: ${logos.map((l) => l.filename || "—").join(", ")}`}
+                            ? `${L("ar Jūsu logo", "with your logo")}${logos[0].filename ? `: ${logos[0].filename}` : ""}`
+                            : `${L("ar", "with")} ${logos.length} logo: ${logos.map((l) => l.filename || "—").join(", ")}`}
                         </div>
                       )}
                     </td>
@@ -531,7 +549,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
               })}
               {order.shipping_cents > 0 && (
                 <tr className="border-b border-gray-200">
-                  <td className="py-2">Piegāde: {order.shipping_method || "—"}</td>
+                  <td className="py-2">{L("Piegāde", "Delivery")}: {order.shipping_method || "—"}</td>
                   <td className="text-right py-2">1</td>
                   <td className="text-right py-2">{fmt(order.shipping_cents, currency)}</td>
                   <td className="text-right py-2">{fmt(order.shipping_cents, currency)}</td>
@@ -542,10 +560,10 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
 
           <div className="flex justify-end mt-6">
             <div className="w-72 text-sm">
-              <div className="flex justify-between py-1"><span>Summa bez PVN:</span><span>{fmt(order.total_cents - order.tax_cents, currency)}</span></div>
-              <div className="flex justify-between py-1"><span>PVN 21%:</span><span>{fmt(order.tax_cents, currency)}</span></div>
+              <div className="flex justify-between py-1"><span>{L("Summa bez PVN", "Subtotal excl. VAT")}:</span><span>{fmt(order.total_cents - order.tax_cents, currency)}</span></div>
+              <div className="flex justify-between py-1"><span>{L("PVN", "VAT")} 21%:</span><span>{fmt(order.tax_cents, currency)}</span></div>
               <div className="flex justify-between py-2 border-t-2 border-black font-bold text-base mt-1">
-                <span>Kopā:</span><span>{fmt(order.total_cents, currency)}</span>
+                <span>{L("Kopā", "Total")}:</span><span>{fmt(order.total_cents, currency)}</span>
               </div>
               {halfLabels ? (
                 <>
@@ -562,40 +580,40 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
 
           {docType === "proforma" && (
             <div className="mt-8 text-xs text-gray-600 border-t border-gray-200 pt-4">
-              <p className="font-medium mb-1">Apmaksa ar pārskaitījumu:</p>
-              <p>Saņēmējs: Luxury Chocolate SIA</p>
-              <p>Reģ.nr.: LV40103921954</p>
-              <p>Banka: AS Citadele banka · SWIFT: PARXLV22</p>
-              <p>Konts: LV88PARX0032054790002</p>
-              <p className="mt-3">{undetectable("Pasūtījumu sāksim gatavot pēc apmaksas saņemšanas. Jautājumu gadījumā: info@luxurychocolate.lv")}</p>
-              <p className="mt-3 italic">Šis ir priekšapmaksas (proforma) rēķins. Galīgais rēķins tiks izsniegts pēc apmaksas.</p>
+              <p className="font-medium mb-1">{L("Apmaksa ar pārskaitījumu", "Payment by bank transfer")}:</p>
+              <p>{L("Saņēmējs", "Beneficiary")}: Luxury Chocolate SIA</p>
+              <p>{L("Reģ.nr.", "Reg. no.")}: LV40103921954</p>
+              <p>{L("Banka", "Bank")}: AS Citadele banka · SWIFT: PARXLV22</p>
+              <p>{L("Konts", "Account")}: LV88PARX0032054790002</p>
+              <p className="mt-3">{undetectable(L("Pasūtījumu sāksim gatavot pēc apmaksas saņemšanas. Jautājumu gadījumā: info@luxurychocolate.lv", "We will start preparing your order once payment is received. Questions: info@luxurychocolate.lv"))}</p>
+              <p className="mt-3 italic">{L("Šis ir priekšapmaksas (proforma) rēķins. Galīgais rēķins tiks izsniegts pēc apmaksas.", "This is a prepayment (proforma) invoice. The final invoice will be issued after payment.")}</p>
             </div>
           )}
 
           {docType === "invoice" && (
             <>
               <div className="mt-8 text-xs text-gray-600 border-t border-gray-200 pt-4">
-                <p className="font-medium mb-1">Apmaksa ar pārskaitījumu:</p>
-                <p>Saņēmējs: Luxury Chocolate SIA</p>
-                <p>Reģ.nr.: LV40103921954</p>
-                <p>Banka: AS Citadele banka · SWIFT: PARXLV22</p>
-                <p>Konts: LV88PARX0032054790002</p>
-                <p className="mt-3">Maksājuma uzdevumā lūdzam norādīt rēķina numuru {invoiceNumber}.</p>
-                <p className="mt-3 italic">Rēķins-pavadzīme sagatavota elektroniski un ir derīga bez paraksta.</p>
+                <p className="font-medium mb-1">{L("Apmaksa ar pārskaitījumu", "Payment by bank transfer")}:</p>
+                <p>{L("Saņēmējs", "Beneficiary")}: Luxury Chocolate SIA</p>
+                <p>{L("Reģ.nr.", "Reg. no.")}: LV40103921954</p>
+                <p>{L("Banka", "Bank")}: AS Citadele banka · SWIFT: PARXLV22</p>
+                <p>{L("Konts", "Account")}: LV88PARX0032054790002</p>
+                <p className="mt-3">{L("Maksājuma uzdevumā lūdzam norādīt rēķina numuru", "Please state the invoice number in the payment reference:")} {invoiceNumber}.</p>
+                <p className="mt-3 italic">{L("Rēķins-pavadzīme sagatavota elektroniski un ir derīga bez paraksta.", "This invoice was prepared electronically and is valid without a signature.")}</p>
               </div>
               <div className="sig-block mt-10 text-xs text-gray-700 border-t border-gray-200 pt-6">
                 <div className="grid grid-cols-2 gap-10">
                   <div>
-                    <p className="font-medium mb-8">Preci nodeva:</p>
+                    <p className="font-medium mb-8">{L("Preci nodeva", "Goods delivered by")}:</p>
                     <div className="border-b border-black h-6 flex items-end pb-0.5 font-medium">Ilze Eisaka</div>
-                    <p className="mt-1 text-[10px] text-gray-500">Vārds, uzvārds, paraksts</p>
-                    <p className="mt-4">Datums: {new Date().toLocaleDateString("lv-LV")}</p>
+                    <p className="mt-1 text-[10px] text-gray-500">{L("Vārds, uzvārds, paraksts", "Name, surname, signature")}</p>
+                    <p className="mt-4">{L("Datums", "Date")}: {new Date().toLocaleDateString(en ? "en-GB" : "lv-LV")}</p>
                   </div>
                   <div>
-                    <p className="font-medium mb-8">Preci saņēma:</p>
+                    <p className="font-medium mb-8">{L("Preci saņēma", "Goods received by")}:</p>
                     <div className="border-b border-black h-6" />
-                    <p className="mt-1 text-[10px] text-gray-500">Vārds, uzvārds, paraksts</p>
-                    <p className="mt-4">Datums: ____________________</p>
+                    <p className="mt-1 text-[10px] text-gray-500">{L("Vārds, uzvārds, paraksts", "Name, surname, signature")}</p>
+                    <p className="mt-4">{L("Datums", "Date")}: ____________________</p>
                   </div>
                 </div>
               </div>
