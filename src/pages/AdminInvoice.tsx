@@ -84,6 +84,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const [contactPhoto, setContactPhoto] = useState("");
   const [clientLogo, setClientLogo] = useState("");
   const [visualizationLanguage, setVisualizationLanguage] = useState("lv");
+  const [visualizationNames, setVisualizationNames] = useState<Record<string, string>>({});
   const dateLocale = docType === "visualization" ? visualizationLanguage : "lv-LV";
 
   useEffect(() => {
@@ -224,7 +225,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
 
   const filePrefix = halfMode === "prepay" ? "Prieksapmaksa50" : halfMode === "postpay" ? "Pecapmaksa50" : docMeta.filePrefix;
   const documentFilename = docType === "visualization"
-    ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, order?.order_items ?? [], orderLogoBrand(order?.notes, order?.customer_email))
+    ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, (order?.order_items ?? []).map(item => ({ ...item, product_name: visualizationNames[item.id] ?? item.product_name })), orderLogoBrand(order?.notes, order?.customer_email))
     : `${filePrefix}_${invoiceNumber}`;
 
   // Always show the invoice file name as the page title, so browser print (Ctrl+P)
@@ -443,7 +444,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
         {isAdmin && docType === "visualization" && <PrintFilesControl orderId={order.id} />}
         {isAdmin && docType === "visualization" && <ClientLogoControl orderId={order.id} onChange={setClientLogo} />}
         <div ref={invoiceRef} className={`print-area bg-card text-card-foreground ${docType === "visualization" ? "" : "rounded-lg border border-border p-4 sm:p-10 shadow-sm"}`}>
-          {docType === "visualization" ? <OrderVisualizationDocument order={order} date={dateStr} registrationNumber={regNr} eventName={eventNameStr} eventDate={eventDateStr} contactPhoto={contactPhoto} clientLogo={clientLogo} onLanguageChange={setVisualizationLanguage} /> : <>
+          {docType === "visualization" ? <OrderVisualizationDocument order={order} date={dateStr} registrationNumber={regNr} eventName={eventNameStr} eventDate={eventDateStr} contactPhoto={contactPhoto} clientLogo={clientLogo} onLanguageChange={setVisualizationLanguage} onProductNamesChange={setVisualizationNames} /> : <>
           <div className="flex flex-col sm:flex-row sm:justify-between items-start mb-8 gap-6">
             <div className="flex items-start gap-4">
               <img src={logoUrl} alt="Luxury Chocolate" className="w-20 h-20 object-contain" crossOrigin="anonymous" />

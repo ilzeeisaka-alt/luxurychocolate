@@ -37,3 +37,4 @@
 - Order items keep cart comments; order-item-mockup uses all logos (SVG rasterized) and site colours; comments decide placement.
 - Order Sheet PDF: size object-fit:contain images to natural ratio in the html2canvas clone (it ignores object-fit).
 
+- Order Sheet titles and PDF filenames use the catalog product name in the inferred document language (fallback: saved snapshot); this keeps English documents fully English without altering order history.

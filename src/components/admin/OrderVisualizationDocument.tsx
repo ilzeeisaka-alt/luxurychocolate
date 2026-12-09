@@ -18,6 +18,7 @@ interface Props {
   contactPhoto?: string;
   clientLogo?: string;
   onLanguageChange?: (lang: string) => void;
+  onProductNamesChange?: (names: Record<string, string>) => void;
 }
 
 const mockupAttempts = new Set<string>();
@@ -45,7 +46,7 @@ function ContactDetails({ name, title, company, website, email, phone, address, 
   </div>;
 }
 
-export default function OrderVisualizationDocument({ order: fullOrder, date, registrationNumber, eventName, eventDate, contactPhoto, clientLogo, onLanguageChange }: Props) {
+export default function OrderVisualizationDocument({ order: fullOrder, date, registrationNumber, eventName, eventDate, contactPhoto, clientLogo, onLanguageChange, onProductNamesChange }: Props) {
   const order = useMemo(() => ({ ...fullOrder, order_items: fullOrder.order_items.filter(needsOrderSheet) }), [fullOrder]);
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [logoUrls, setLogoUrls] = useState<Record<string, string>>({});
@@ -53,6 +54,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
   const [error, setError] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [language, setLanguage] = useState("lv");
+  const [names, setNames] = useState<Record<string, string>>({});
   const tx = orderSheetText(language);
   useEffect(() => {
     let active = true;
@@ -72,7 +74,14 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
           const { data: products, error: productError } = await supabase.from("products").select("id,name,name_i18n").in("id", productIds);
           if (productError) throw productError;
           const lang = orderSheetLanguage(order.order_items.map(item => ({ ...item, product_id: item.product_id || slugIds[item.product_slug ?? ""] })), products ?? [], { vatNumber: (order as { vat_number?: string | null }).vat_number });
-          if (active) { setLanguage(lang); onLanguageChange?.(lang); }
+          const translated: Record<string, string> = {};
+          for (const item of order.order_items) {
+            const product = (products ?? []).find(p => p.id === (item.product_id || slugIds[item.product_slug ?? ""]));
+            const i18n = product?.name_i18n as Record<string, unknown> | null | undefined;
+            const name = lang === "lv" ? product?.name : i18n?.[lang] ?? (lang !== "lv" ? i18n?.en : undefined);
+            if (typeof name === "string" && name.trim()) translated[item.id] = name.trim();
+          }
+          if (active) { setLanguage(lang); setNames(translated); onLanguageChange?.(lang); onProductNamesChange?.(translated); }
           const { data, error } = await supabase.from("product_images").select("product_id,url,is_primary,sort_order").in("product_id", productIds);
           if (error) throw error;
           for (const item of order.order_items) {
@@ -116,7 +125,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
     }
     void load();
     return () => { active = false; };
-  }, [order, onLanguageChange, clientLogo]);
+  }, [order, onLanguageChange, onProductNamesChange, clientLogo]);
 
   const contact = splitContactName(order.customer_name);
   const contactName = contact.name || normalCase(order.company_name) || "—";
@@ -163,10 +172,10 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
         <p className="order-sheet-quantity">{tx.quantity}: {item.quantity} {tx.pieces}</p>
         <div className="order-sheet-dates"><p>{order.order_number}</p><p>{tx.prepared}: <span>{date}</span></p>{eventDate && <p>{tx.eventDate}: <span>{eventDate}</span></p>}</div>
       </div>
-      <div><h2 className="order-sheet-product-title">{item.product_name}</h2><p className="order-sheet-product-meta">{(item.width_mm || item.height_mm) ? `${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
+      <div><h2 className="order-sheet-product-title">{names[item.id] ?? item.product_name}</h2><p className="order-sheet-product-meta">{(item.width_mm || item.height_mm) ? `${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
       {(() => { const parts = (item.notes ?? "").split("\n").map(l => l.trim()).filter(l => /^(Sadalījums|Breakdown):/i.test(l)).flatMap(l => l.replace(/^(Sadalījums|Breakdown):\s*/i, "").split("·").map(x => x.trim()).filter(Boolean));
         return parts.length > 0 && <div className="order-sheet-quantity-breakdown" style={{ gridTemplateColumns: `repeat(${parts.length}, 1fr)` }}>{parts.map(x => <p key={x}>{x}</p>)}</div>; })()}
-      {photos[item.id] ? <DocumentImage unavailable={tx.imageUnavailable} src={photos[item.id]} alt={item.product_name} className="order-sheet-product-image" /> : !loading && <p className="text-sm text-muted-foreground">{tx.imageUnavailable}</p>}
+      {photos[item.id] ? <DocumentImage unavailable={tx.imageUnavailable} src={photos[item.id]} alt={names[item.id] ?? item.product_name} className="order-sheet-product-image" /> : !loading && <p className="text-sm text-muted-foreground">{tx.imageUnavailable}</p>}
       {/* Client files and comments steer the mockup only; they are not printed on the Order Sheet. */}
       {eventName && <div className="order-sheet-notes"><p><b>{tx.event}:</b> {eventName}</p></div>}
       <footer className="order-sheet-footer"><DocumentImage unavailable={tx.imageUnavailable} src={brandFooter.url} alt="It's Choco Time · Royal Luxury Chocolate · Handmade from Belgian chocolate · Luxury Chocolate.lv" className="object-contain" /></footer>
