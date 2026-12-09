@@ -189,11 +189,11 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
       case "visualization":
         return { title: "Pasūtījuma vizualizācija", prefix: "VIS", filePrefix: visualizationLanguage === "lv" ? "Vizualizacija" : visualizationLanguage === "ru" ? "Vizualizatsiya" : "Visualization" };
       case "invoice":
-        return { title: "Rēķins-Pavadzīme", prefix: "INV", filePrefix: "Rekins-Pavadzime" };
+        return { title: "Rēķins-Pavadzīme", prefix: "INV", filePrefix: en ? "Invoice" : "Rekins-Pavadzime" };
       default:
-        return { title: "Priekšapmaksas rēķins", prefix: "PRO", filePrefix: "Prieksapmaksa" };
+        return { title: "Priekšapmaksas rēķins", prefix: "PRO", filePrefix: en ? "Prepayment-invoice" : "Prieksapmaksa" };
     }
-  }, [docType, visualizationLanguage]);
+  }, [docType, visualizationLanguage, en]);
 
   const invoiceNumber = useMemo(() => {
     if (!order) return "";
@@ -241,7 +241,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const invoiceRef = useRef<HTMLDivElement | null>(null);
   const [savingPdf, setSavingPdf] = useState(false);
 
-  const filePrefix = halfMode === "prepay" ? "Prieksapmaksa50" : halfMode === "postpay" ? "Pecapmaksa50" : docMeta.filePrefix;
+  const filePrefix = halfMode === "prepay" ? L("Prieksapmaksa50", "Prepayment50") : halfMode === "postpay" ? L("Pecapmaksa50", "Postpayment50") : docMeta.filePrefix;
   const documentFilename = docType === "visualization"
     ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, (order?.order_items ?? []).map(item => ({ ...item, product_name: visualizationNames[item.id] ?? item.product_name })), orderLogoBrand(order?.notes, order?.customer_email))
     : `${filePrefix}_${invoiceNumber}`;
