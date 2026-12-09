@@ -71,7 +71,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
         if (productIds.length) {
           const { data: products, error: productError } = await supabase.from("products").select("id,name,name_i18n").in("id", productIds);
           if (productError) throw productError;
-          const lang = orderSheetLanguage(order.order_items.map(item => ({ ...item, product_id: item.product_id || slugIds[item.product_slug ?? ""] })), products ?? []);
+          const lang = orderSheetLanguage(order.order_items.map(item => ({ ...item, product_id: item.product_id || slugIds[item.product_slug ?? ""] })), products ?? [], { vatNumber: (order as { vat_number?: string | null }).vat_number });
           if (active) { setLanguage(lang); onLanguageChange?.(lang); }
           const { data, error } = await supabase.from("product_images").select("product_id,url,is_primary,sort_order").in("product_id", productIds);
           if (error) throw error;

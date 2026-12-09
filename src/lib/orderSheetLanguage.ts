@@ -1,7 +1,7 @@
 type ProductNames = { id: string; name: string; name_i18n: unknown };
 
 /** Infer the document language from the purchased name, not the administrator's UI. */
-export function orderSheetLanguage(items: { product_id?: string | null; product_name: string }[], products: ProductNames[]) {
+export function orderSheetLanguage(items: { product_id?: string | null; product_name: string }[], products: ProductNames[], buyer?: { vatNumber?: string | null }) {
   const votes = new Map<string, number>();
   const normalize = (value: string) => value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
   for (const item of items) {
@@ -17,5 +17,9 @@ export function orderSheetLanguage(items: { product_id?: string | null; product_
       }
     }
   }
-  return [...votes].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "lv";
+  const best = [...votes].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "lv";
+  // Foreign buyers (non-LV VAT number) get an English document instead of Latvian.
+  const vat = (buyer?.vatNumber ?? "").replace(/\s+/g, "").toUpperCase();
+  if (best === "lv" && /^[A-Z]{2}/.test(vat) && !vat.startsWith("LV")) return "en";
+  return best;
 }

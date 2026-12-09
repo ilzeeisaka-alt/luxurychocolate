@@ -18,4 +18,10 @@ describe("Visualization follows purchased product language", () => {
   it("defaults legacy products without a catalog match to Latvian", () => {
     expect(orderSheetLanguage([{ product_name: "Custom" }], [])).toBe("lv");
   });
+  it("uses English for a foreign buyer with Latvian product names", () => {
+    expect(orderSheetLanguage([{ product_id: "box", product_name: "Kaste ar trifelēm" }], products, { vatNumber: "EE100500811" })).toBe("en");
+  });
+  it("keeps Latvian for a Latvian VAT buyer", () => {
+    expect(orderSheetLanguage([{ product_id: "box", product_name: "Kaste ar trifelēm" }], products, { vatNumber: "LV40003000000" })).toBe("lv");
+  });
 });
