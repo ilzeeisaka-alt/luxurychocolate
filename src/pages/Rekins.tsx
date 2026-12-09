@@ -17,6 +17,7 @@ import chocoTimeUrl from "@/assets/its-choco-time.png";
 import { Check } from "lucide-react";
 import { buyerDraftKey, repeatCustomerDefaults } from "@/lib/repeatCustomer";
 import { checkoutBuyerDetails } from "@/lib/checkoutBuyerDraft";
+import { formatWeightKg } from "@/lib/weight";
 
 interface LogoRef { url: string; filename: string; quantity?: number }
 interface CartLine {
@@ -600,10 +601,7 @@ const Rekins = () => {
   const currency = validItems[0]?.product?.currency ?? "EUR";
   const subtotal = validItems.reduce((s, i) => s + (i.product?.price_cents ?? 0) * i.quantity, 0);
   const totalWeightGrams = validItems.reduce((s, i) => s + (i.product?.weight_grams ?? 0) * i.quantity, 0);
-  const fmtKg = (g: number) => {
-    const loc = lang === "ru" ? "ru-RU" : lang === "en" ? "en-US" : "lv-LV";
-    return `${(g / 1000).toLocaleString(loc, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`;
-  };
+  const fmtKg = (g: number) => formatWeightKg(g, lang);
   const shipping = SHIPPING_OPTIONS[shippingId] ?? SHIPPING_OPTIONS.pickup;
   const shippingLabel = String(t[shipping.labelKey] ?? shipping.lvLabel);
   // Agency discount (applied to products subtotal, VAT-inclusive)

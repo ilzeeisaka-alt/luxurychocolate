@@ -13,6 +13,7 @@ import { getStoredRef, type StoredRef } from "@/lib/affiliateRef";
 import { useCurrentLang, pickI18n } from "@/i18n/useCurrentLang";
 import { tUI } from "@/i18n/uiStrings";
 import { buyerDraftKey } from "@/lib/repeatCustomer";
+import { formatWeightKg } from "@/lib/weight";
 
 
 interface LogoRef { url: string; filename: string; quantity?: number }
@@ -220,8 +221,7 @@ const Grozs = () => {
   const total = subtotal - affDiscount - agencyDiscountCents + shipping.cents;
   const isBelowPaymentMinimum = total > 0 && total < 50;
   const totalWeightGrams = items.reduce((s, i) => s + (i.product.weight_grams ?? 0) * i.quantity, 0);
-  const numLocale = lang === "ru" ? "ru-RU" : lang === "en" ? "en-US" : lang === "et" ? "et-EE" : "lv-LV";
-  const fmtKg = (g: number) => `${(g / 1000).toLocaleString(numLocale, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`;
+  const fmtKg = (g: number) => formatWeightKg(g, lang);
 
   return (
     <div className="min-h-screen bg-background">

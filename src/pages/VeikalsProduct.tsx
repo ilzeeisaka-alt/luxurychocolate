@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ShoppingCart, Upload, Check } from "lucide-react";
+import { ChevronLeft, ShoppingCart, Upload, Check, Scale } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import ProductLogoModal from "@/components/ProductLogoModal";
@@ -21,6 +21,7 @@ import { ensureSessionUser } from "@/lib/ensureSession";
 import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
 import { isFortuneCookieProduct } from "@/lib/fortuneCookies";
 import { productSeo, productStructuredData } from "@/lib/productSeo";
+import { formatWeightKg } from "@/lib/weight";
 
 
 const formatPrice = (cents: number, currency = "EUR") =>
@@ -195,7 +196,12 @@ const VeikalsProduct = () => {
         if (insertError) throw insertError;
       }
       await ensurePrepFeeForPrintedProduct(activeUser.id, product.id);
-      toast({ title: t.addedToCart, description: localizedName });
+      toast({
+        title: t.addedToCart,
+        description: product.weight_grams
+          ? `${localizedName} · ${formatWeightKg(product.weight_grams * qty, lang)}`
+          : localizedName,
+      });
       window.dispatchEvent(new Event("cart-updated"));
     } catch (e) {
       toast({
@@ -281,7 +287,7 @@ const VeikalsProduct = () => {
 
             <h1 className="text-3xl sm:text-4xl text-foreground mb-4">{localizedName}</h1>
 
-            <div className="flex items-baseline gap-3 mb-6">
+            <div className={cn("flex items-baseline gap-3", product.weight_grams ? "mb-2" : "mb-6")}>
               <span className="text-3xl font-medium text-primary">
                 {formatPrice(product.price_cents, product.currency)}
               </span>
@@ -289,6 +295,20 @@ const VeikalsProduct = () => {
                 <span className="text-xs text-muted-foreground">{t.vatIncluded}</span>
               )}
             </div>
+
+            {product.weight_grams ? (
+              <p className="mb-6 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+                <Scale className="h-4 w-4 shrink-0 text-primary" />
+                <span>
+                  {t.weight}: {formatWeightKg(product.weight_grams, lang)}
+                </span>
+                {qty > 1 ? (
+                  <span>
+                    · {t.totalWeight}: {formatWeightKg(product.weight_grams * qty, lang)}
+                  </span>
+                ) : null}
+              </p>
+            ) : null}
 
             {localizedShort && (
               <p className="text-muted-foreground mb-6 leading-relaxed">{localizedShort}</p>

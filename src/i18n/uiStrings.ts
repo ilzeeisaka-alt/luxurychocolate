@@ -79,6 +79,7 @@ export interface UIStrings {
   shipVenipakWorld: string;
   weightPerPiece: string;
   totalWeight: string;
+  weight: string;
 }
 
 
@@ -157,6 +158,7 @@ const en: UIStrings = {
   shipVenipakWorld: "Venipak Worldwide",
   weightPerPiece: "Weight per piece",
   totalWeight: "Total weight",
+  weight: "Weight",
 };
 
 
@@ -215,6 +217,7 @@ export const uiStrings: Record<Lang, UIStrings> = expandLangs<UIStrings>({
     shipVenipakWorld: "Venipak Pasaule",
     weightPerPiece: "Svars/gab.",
     totalWeight: "Kopējais svars",
+    weight: "Svars",
   },
 
   ru: {
@@ -270,6 +273,7 @@ export const uiStrings: Record<Lang, UIStrings> = expandLangs<UIStrings>({
     shipVenipakWorld: "Venipak по всему миру",
     weightPerPiece: "Вес/шт.",
     totalWeight: "Общий вес",
+    weight: "Вес",
   },
 
 
@@ -326,6 +330,7 @@ export const uiStrings: Record<Lang, UIStrings> = expandLangs<UIStrings>({
     shipVenipakWorld: "Venipak kogu maailm",
     weightPerPiece: "Kaal/tk",
     totalWeight: "Kogukaal",
+    weight: "Kaal",
   },
   lt: { ...en, signIn: "Prisijungti", myAccount: "Mano paskyra", cart: "Krepšelis", subscribe: "Užsiprenumeruoti", email: "El. paštas", thanks: "Ačiū!", affiliate: "Partnerių programa", catalog: "Katalogas", shopTitle: "Šokolado parduotuvė", productsCount: (n)=>`${n} prekės`, shopTagline: "nemokamas eskizas per 24h, gamyba nuo 3 dienų.", searchProducts: "Ieškoti prekių...", categories: "Kategorijos", allProducts: "Visos prekės", nothingFound: "Nieko nerasta", tryAnother: "Pabandykite kitą kategoriją ar paieškos žodį.", byCategory: "Pagal kategoriją", newest: "Naujausi", name: "Pavadinimas", noImage: "Nėra nuotraukos", prevPage: "Ankstesnis", nextPage: "Kitas" },
   de: { ...en, signIn: "Anmelden", myAccount: "Mein Konto", cart: "Warenkorb", subscribe: "Abonnieren", email: "E-Mail", thanks: "Danke!", affiliate: "Partnerprogramm", catalog: "Katalog", shopTitle: "Schokoladen-Shop", productsCount: (n)=>`${n} Produkte`, shopTagline: "kostenlose Skizze in 24h, Produktion ab 3 Tagen.", searchProducts: "Produkte suchen...", categories: "Kategorien", allProducts: "Alle Produkte", nothingFound: "Nichts gefunden", tryAnother: "Versuchen Sie eine andere Kategorie oder Suchbegriff.", byCategory: "Nach Kategorie", newest: "Neueste", name: "Name", noImage: "Kein Bild", prevPage: "Vorherige Seite", nextPage: "Nächste Seite" },
