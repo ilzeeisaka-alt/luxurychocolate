@@ -38,3 +38,4 @@
 - Order Sheet PDF: size object-fit:contain images to natural ratio in the html2canvas clone (it ignores object-fit).
 
 - Order Sheet titles and PDF filenames use the catalog product name in the inferred document language (fallback: saved snapshot); this keeps English documents fully English without altering order history.
+- Invoices/proformas switch to English labels and catalog English product names when the buyer VAT number is non-LV; Latvian stays default.
