@@ -120,3 +120,6 @@
 
 ## Power & Beauty Studio coffee chocolate
 - [x] Copied the 7 g bagged coffee chocolate as a separate white-chocolate product with the supplied Power & Beauty Studio logo; retained EUR 2.42 source price/category, synchronized catalog links, passed the copy test and verified the real product heading, price and loaded 1536px photo.
+
+## ASB Professional mini chocolate
+- [x] Copied the Power & Beauty Studio product as a separate ASB Professional 7 g white-chocolate product using the supplied PDF logo artwork; retained the confirmed EUR 2.42 source price/category, added complete Latvian and English content, SEO and catalog links, passed two focused tests and verified both languages on preview and the live site with the 1536px photo and no runtime errors.
