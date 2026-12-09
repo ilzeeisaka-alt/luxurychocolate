@@ -18,6 +18,7 @@ import { Check } from "lucide-react";
 import { buyerDraftKey, repeatCustomerDefaults } from "@/lib/repeatCustomer";
 import { checkoutBuyerDetails } from "@/lib/checkoutBuyerDraft";
 import { formatWeightKg } from "@/lib/weight";
+import { isPrepFeeProduct } from "@/lib/prepFee";
 
 interface LogoRef { url: string; filename: string; quantity?: number }
 interface CartLine {
@@ -598,6 +599,10 @@ const Rekins = () => {
   useEffect(() => { if (user) load(); }, [user, load]);
 
   const validItems = items.filter((i) => i.product);
+  // "Sagatavošana šokolādes ražošanai" is a service — it never gets a logo slot.
+  const logoItems = validItems.filter((i) =>
+    !isPrepFeeProduct({ id: i.product!.id, slug: i.product!.slug, name: i.product!.name })
+  );
   const currency = validItems[0]?.product?.currency ?? "EUR";
   const subtotal = validItems.reduce((s, i) => s + (i.product?.price_cents ?? 0) * i.quantity, 0);
   const totalWeightGrams = validItems.reduce((s, i) => s + (i.product?.weight_grams ?? 0) * i.quantity, 0);
@@ -994,12 +999,12 @@ const Rekins = () => {
         </section>
 
         {/* Client logo for the order visualization */}
-        {!loading && validItems.length > 0 && (
+        {!loading && logoItems.length > 0 && (
           <section className="no-print bg-card border border-border rounded-xl p-6 mb-6">
             <h2 className="text-lg font-medium text-foreground mb-1">{tx.logoForVisualization}</h2>
             <p className="text-sm text-muted-foreground mb-4">{tx.logoForVisualizationHint}</p>
             <div className="space-y-3">
-              {validItems.map((i) => {
+              {logoItems.map((i) => {
                 const logoName = i.logo_filename || (i.logos && i.logos[0]?.filename) || null;
                 return (
                   <div key={i.id} className="flex items-center justify-between gap-3 flex-wrap rounded-lg border border-border px-4 py-3">

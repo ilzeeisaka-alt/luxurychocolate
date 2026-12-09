@@ -3,6 +3,26 @@ import { supabase } from "@/integrations/supabase/client";
 // Product ID for "Sagatavošana šokolādes ražošanai" (302.50 EUR)
 const PREP_FEE_PRODUCT_ID = "006bc6f2-bbb0-4b9e-992f-40b195b641ed";
 
+const fold = (v?: string | null) =>
+  (v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/**
+ * "Sagatavošana šokolādes ražošanai" is a production service, not a printed product,
+ * so it never gets a logo slot on the product page or on the proforma logo list.
+ */
+export function isPrepFeeProduct(item: {
+  id?: string | null;
+  product_id?: string | null;
+  slug?: string | null;
+  name?: string | null;
+}): boolean {
+  if (item.id === PREP_FEE_PRODUCT_ID || item.product_id === PREP_FEE_PRODUCT_ID) return true;
+  return (
+    fold(item.slug).startsWith("sagatavosana-sokolades-") ||
+    fold(item.name).startsWith("sagatavosana sokolades")
+  );
+}
+
 // Categories considered "ar apdruku" (printed/personalized chocolate)
 const PRINTED_CATEGORY_SLUGS = new Set([
   "apdrukatas-kuku-sokolades",

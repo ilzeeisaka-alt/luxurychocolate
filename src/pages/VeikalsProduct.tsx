@@ -22,6 +22,7 @@ import FortuneCookieTextNote from "@/components/FortuneCookieTextNote";
 import { isFortuneCookieProduct } from "@/lib/fortuneCookies";
 import { productSeo, productStructuredData } from "@/lib/productSeo";
 import { formatWeightKg } from "@/lib/weight";
+import { isPrepFeeProduct } from "@/lib/prepFee";
 
 
 const formatPrice = (cents: number, currency = "EUR") =>
@@ -167,6 +168,8 @@ const VeikalsProduct = () => {
   const localizedCatName = product.product_categories
     ? pickI18n((product.product_categories as { name_i18n?: Record<string, unknown> | null }).name_i18n ?? null, lang, product.product_categories.name)
     : "";
+
+  const isPrepService = isPrepFeeProduct({ id: product.id, slug: product.slug, name: product.name });
 
   const handleAddToCart = async () => {
     setAdding(true);
@@ -367,28 +370,32 @@ const VeikalsProduct = () => {
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => logoInputRef.current?.click()}
-              className="w-full inline-flex items-center justify-center gap-2 border border-primary text-primary rounded-lg h-11 px-6 text-sm font-medium tracking-wide transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              <Upload className="w-4 h-4" />
-              {t.uploadLogoOrCustom}
-            </button>
+            {!isPrepService && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => logoInputRef.current?.click()}
+                  className="w-full inline-flex items-center justify-center gap-2 border border-primary text-primary rounded-lg h-11 px-6 text-sm font-medium tracking-wide transition-colors hover:bg-primary hover:text-primary-foreground"
+                >
+                  <Upload className="w-4 h-4" />
+                  {t.uploadLogoOrCustom}
+                </button>
 
-            <input
-              ref={logoInputRef}
-              type="file"
-              accept=".png,.gif,.jpg,.jpeg,.svg,.webp,.pdf,.cdr,.eps,.ai,.tiff,.tif,.bmp,.psd,.heic,.heif"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                setPendingLogo(file);
-                setOfferOpen(true);
-                if (logoInputRef.current) logoInputRef.current.value = '';
-              }}
-            />
+                <input
+                  ref={logoInputRef}
+                  type="file"
+                  accept=".png,.gif,.jpg,.jpeg,.svg,.webp,.pdf,.cdr,.eps,.ai,.tiff,.tif,.bmp,.psd,.heic,.heif"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    setPendingLogo(file);
+                    setOfferOpen(true);
+                    if (logoInputRef.current) logoInputRef.current.value = '';
+                  }}
+                />
+              </>
+            )}
 
 
             {localizedDesc && (
