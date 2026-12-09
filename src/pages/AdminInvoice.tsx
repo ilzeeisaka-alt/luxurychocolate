@@ -84,18 +84,19 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const L = (lv: string, enText: string) => (en ? enText : lv);
   const [invoiceNames, setInvoiceNames] = useState<Record<string, string>>({});
   useEffect(() => {
-    if (!en || !order) return;
+    const nameLang = en ? "en" : docType === "visualization" && visualizationLanguage !== "lv" ? visualizationLanguage : "";
+    if (!nameLang || !order) return;
     const ids = [...new Set(order.order_items.flatMap(i => i.product_id ? [i.product_id] : []))];
     if (!ids.length) return;
     void supabase.from("products").select("id,name_i18n").in("id", ids).then(({ data }) => {
       const next: Record<string, string> = {};
       for (const i of order.order_items) {
-        const t = (data?.find(p => p.id === i.product_id)?.name_i18n as Record<string, unknown> | null)?.en;
+        const t = (data?.find(p => p.id === i.product_id)?.name_i18n as Record<string, unknown> | null)?.[nameLang];
         if (typeof t === "string" && t.trim()) next[i.id] = t.trim();
       }
       setInvoiceNames(next);
     });
-  }, [en, order]);
+  }, [en, order, docType, visualizationLanguage]);
   const dateLocale = docType === "visualization" ? visualizationLanguage : en ? "en-GB" : "lv-LV";
   const halfLabels = useMemo(() => {
     if (halfMode === "prepay")
@@ -243,7 +244,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
 
   const filePrefix = halfMode === "prepay" ? L("Prieksapmaksa50", "Prepayment50") : halfMode === "postpay" ? L("Pecapmaksa50", "Postpayment50") : docMeta.filePrefix;
   const documentFilename = docType === "visualization"
-    ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, (order?.order_items ?? []).map(item => ({ ...item, product_name: visualizationNames[item.id] ?? item.product_name })), orderLogoBrand(order?.notes, order?.customer_email))
+    ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, (order?.order_items ?? []).map(item => ({ ...item, product_name: visualizationNames[item.id] ?? invoiceNames[item.id] ?? item.product_name })), orderLogoBrand(order?.notes, order?.customer_email))
     : `${filePrefix}_${invoiceNumber}`;
 
   // Always show the invoice file name as the page title, so browser print (Ctrl+P)
