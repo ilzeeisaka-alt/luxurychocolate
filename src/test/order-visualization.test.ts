@@ -54,6 +54,9 @@ describe("Order visualization data", () => {
 });
 import { needsOrderSheet } from "../lib/orderVisualization";
 describe("needsOrderSheet", () => {
+  it("hides items marked without visualization", () => {
+    expect(needsOrderSheet({ product_name: "Šokolādes Oskara statuete", product_slug: "sokolades-oskara-statuete", notes: "[bez vizualizācijas]" })).toBe(false);
+  });
   it("skips the production preparation product", () => {
     expect(needsOrderSheet({ product_name: "Sagatavošana šokolādes ražošanai", product_slug: "sagatavosana-sokolades-razosanai-reklamas" })).toBe(false);
   });

@@ -82,7 +82,11 @@ export function contactAddress(address?: string | null, city?: string | null, po
   return { address: parts.join(", "), locality: [postal, countryName].filter(Boolean).join(", ") };
 }
 /** Production-preparation fee items never get an Order Sheet page. */
-export function needsOrderSheet(item: { product_name?: string | null; product_slug?: string | null }) {
+/** Admin marker in an order item's notes that hides its Order Sheet page. */
+export const HIDE_SHEET_MARKER = "[bez vizualizācijas]";
+
+export function needsOrderSheet(item: { product_name?: string | null; product_slug?: string | null; notes?: string | null }) {
+  if ((item.notes ?? "").toLowerCase().includes(HIDE_SHEET_MARKER)) return false;
   const fold = (v?: string | null) => (v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   return !fold(item.product_slug).startsWith("sagatavosana-sokolades-") && !fold(item.product_name).startsWith("sagatavosana sokolades");
 }
