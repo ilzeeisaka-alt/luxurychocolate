@@ -66,7 +66,14 @@ const LanguageSwitcher = () => {
 
       {open && (
         <div className="absolute right-0 top-full mt-1 bg-foreground border border-white/10 rounded-lg shadow-xl py-1 grid grid-cols-5 gap-0 min-w-[260px] max-h-[360px] overflow-y-auto z-50">
-          {Object.entries(alternatives).map(([lang, path]) => (
+          {Object.entries(alternatives).sort(([a], [b]) => {
+            const priority = ["lv", "en", "ru"];
+            const rank = (lang: string) => {
+              const index = priority.indexOf(lang);
+              return index < 0 ? priority.length : index;
+            };
+            return rank(a) - rank(b);
+          }).map(([lang, path]) => (
             <Link
               key={lang}
               to={path}
