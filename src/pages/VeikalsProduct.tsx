@@ -327,8 +327,11 @@ const VeikalsProduct = () => {
               <Check className="w-4 h-4 text-primary" />
               <span>
                 {product.in_stock ? t.inStock : t.madeToOrder}
-                {product.preparation_days ? ` · ${t.preparationDays(product.preparation_days)}` : ""}
-                {product.delivery_days ? ` · ${t.deliveryDays(product.delivery_days)}` : ""}
+                {` · ${({
+                  lv: "sagatavošana un piegāde pēc vienošanās, iespējama arī steidzama izgatavošana un piegāde",
+                  ru: "изготовление и доставка по договорённости, возможны срочное изготовление и доставка",
+                  et: "valmistamine ja tarne kokkuleppel, võimalik ka kiirtellimus ja kiirtarne",
+                } as Record<string, string>)[lang] ?? "production and delivery by agreement, express production and delivery also available"}`}
               </span>
 
             </div>
