@@ -7,7 +7,8 @@ import chocolatePrintingTitleEn from "@/assets/hero-chocolate-printing-en.webp.a
 import heroPoster from "@/assets/hero-poster.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { heroChocolateTitles, heroChocolateRtlLanguages } from "@/i18n/heroChocolateTitle";
-import { ExternalLink, ShoppingBag, Phone, Mail } from "lucide-react";
+import { ExternalLink, ShoppingBag, Phone, Mail, Clock } from "lucide-react";
+import { openingHoursLabel } from "@/i18n/openingHours";
 import type { Lang } from "@/i18n/types";
 import { expandLangs } from "@/i18n/expandLangs";
 
@@ -161,6 +162,7 @@ const HeroSection = ({
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 pt-16 pb-3 sm:pt-3 text-sm text-background">
         <a href="tel:+37126177853" className="inline-flex min-h-9 items-center gap-2 hover:text-primary"><Phone size={16} />+371 26 177 853</a>
         <a href="mailto:info@luxurychocolate.lv" className="inline-flex min-h-9 items-center gap-2 hover:text-primary"><Mail size={16} />info@luxurychocolate.lv</a>
+        <span className="inline-flex min-h-9 items-center gap-2"><Clock size={16} />{openingHoursLabel(lang)}</span>
         <Button onClick={onCtaClick} size="sm" className="whitespace-normal h-auto min-h-9">{formButton}</Button>
       </div>
       {/* Video ar logo abās malās */}

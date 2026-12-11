@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Linkedin, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin, Linkedin, Youtube, Clock } from "lucide-react";
+import { openingHoursLabel } from "@/i18n/openingHours";
 import ilzePhoto from "@/assets/ilze-eisaka.jpg";
 import type { Lang } from "@/i18n/types";
 import { expandLangs } from "@/i18n/expandLangs";
@@ -101,6 +102,10 @@ const ContactSection = ({ lang = "lv", onCtaClick }: ContactSectionProps) => {
                 <a href="mailto:info@luxurychocolate.lv" className="hover:text-primary transition-colors">
                   info@luxurychocolate.lv
                 </a>
+              </li>
+              <li className="flex items-center gap-3 justify-center sm:justify-start">
+                <Clock size={18} className="text-primary shrink-0" />
+                <span>{openingHoursLabel(lang)}</span>
               </li>
               <li className="flex items-center gap-3 justify-center sm:justify-start">
                 <Linkedin size={18} className="text-primary shrink-0" />
