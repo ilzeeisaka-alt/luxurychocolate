@@ -37,7 +37,7 @@ const STATUS_MESSAGES: Record<string, { subject: string; intro: string; body: st
   in_production: {
     subject: "Jūsu pasūtījums ir nodots ražošanā",
     intro: "Lieliskas ziņas — Jūsu šokolādes ir nodotas ražošanā!",
-    body: "Mūsu meistari sāk darbu pie Jūsu pasūtījuma. Standarta ražošanas laiks ir 3 darba dienas. Informēsim Jūs, tiklīdz sūtījums būs gatavs nosūtīšanai.",
+    body: "Mūsu meistari sāk darbu pie Jūsu pasūtījuma. Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums. Informēsim Jūs, tiklīdz sūtījums būs gatavs nosūtīšanai.",
   },
   shipped: {
     subject: "Jūsu pasūtījums ir nosūtīts",

@@ -236,7 +236,7 @@ const CheckoutReturn = () => {
               </p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>24 stundu laikā saņemsi logo skici (ja attiecināms).</li>
-                <li>Ražošana parasti aizņem 3 darba dienas.</li>
+                <li>Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.</li>
                 <li>Pasūtījuma statusu vari sekot līdzi sava konta sadaļā.</li>
               </ul>
             </div>

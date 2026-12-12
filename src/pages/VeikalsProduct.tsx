@@ -328,10 +328,10 @@ const VeikalsProduct = () => {
               <span>
                 {product.in_stock ? t.inStock : t.madeToOrder}
                 {` · ${({
-                  lv: "sagatavošana un piegāde pēc vienošanās, iespējama arī steidzama izgatavošana un piegāde",
-                  ru: "изготовление и доставка по договорённости, возможны срочное изготовление и доставка",
-                  et: "valmistamine ja tarne kokkuleppel, võimalik ka kiirtellimus ja kiirtarne",
-                } as Record<string, string>)[lang] ?? "production and delivery by agreement, express production and delivery also available"}`}
+                  lv: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
+                  ru: "Изготовление и доставка по согласованию. Для очень срочных заказов возможны изготовление и доставка за один день — пожалуйста, согласуйте возможность с нами.",
+                  et: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega.",
+                } as Record<string, string>)[lang] ?? "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us."}`}
               </span>
 
             </div>

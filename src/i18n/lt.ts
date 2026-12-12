@@ -27,7 +27,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Kaip logotipas spausdinamas ant šokolado?", a: "Logotipas spausdinamas maistui saugia pilnos spalvos spauda tiesiog ant šokolado paviršiaus. Spauda yra beskonė ir visiškai saugi." },
       { q: "Kokios šokolado formos galimos?", a: "Siūlome klasikines plyteles, pralinė, medalionus ir individualias formas. Kiekviena gali turėti jūsų logotipą." },
       { q: "Koks minimalus užsakymas?", a: "Minimalus užsakymas — 50 vnt. Tinka tiek mažiems renginiams, tiek didelėms kampanijoms." },
-      { q: "Kiek laiko užtrunka gamyba?", a: "Standartinis gamybos laikas — 3–10 darbo dienų nuo dizaino patvirtinimo." },
+      { q: "Kiek laiko užtrunka gamyba?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima pridėti personalizuotą pakuotę?", a: "Taip, siūlome pilnai pritaikytą pakuotę su jūsų prekės ženklu — dėžutes, kaspinus ir įvyniojimą." },
     ],
   },
@@ -54,7 +54,7 @@ export const ltPages: Record<string, PageContent> = {
     cta: "Užsakyti kalėdinį šokoladą",
     keywords: ["kalėdinis šokoladas", "korporatyvinė kalėdinė dovana", "šventinis šokoladas su logotipu", "kalėdinės dovanos klientams"],
     faqs: [
-      { q: "Kada turėčiau užsakyti kalėdinį šokoladą?", a: "Rekomenduojame užsakyti bent 2–3 savaites prieš Kalėdas, kad užtikrintumėte savalaikį pristatymą." },
+      { q: "Kada turėčiau užsakyti kalėdinį šokoladą?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar yra šventiniai dizainai?", a: "Taip, siūlome paruoštus šventinius dizainus arba galime sukurti individualų dizainą pagal jūsų prekės ženklą." },
       { q: "Ar galiu užsakyti advento kalendorius su logotipu?", a: "Taip, personalizuoti advento kalendoriai — vienas populiariausių mūsų šventinių produktų." },
       { q: "Ar pristatoma už Latvijos ribų?", a: "Taip, pristatome į daugiau nei 30 šalių, įskaitant visas ES šalis." },
@@ -71,7 +71,7 @@ export const ltPages: Record<string, PageContent> = {
       "Pilnos spalvos spauda ant šokolado — bet koks dizainas",
       "Puikiai tinka parodoms, konferencijoms ir pristatymams",
       "Individuali pakuotė su jūsų reklamine medžiaga",
-      "Greita gamyba — 3–10 darbo dienų",
+      "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.",
       "Maistui saugi spauda iš sertifikuotos gamyklos",
     ],
     body: `
@@ -86,7 +86,7 @@ export const ltPages: Record<string, PageContent> = {
     faqs: [
       { q: "Kokia spauda naudojama?", a: "Naudojame pilnos spalvos maistui saugią spaudą — bet koks logotipas, dizainas ar grafinis motyvas tiesiog ant šokolado." },
       { q: "Ar reklaminis šokoladas tinka parodoms?", a: "Taip, maži šokolado plyteliai (5–10g) su logotipu — vienas populiariausių reklaminių produktų parodose." },
-      { q: "Kaip greitai galima pagaminti reklaminį šokoladą?", a: "Standartinė gamyba — 3–10 darbo dienų. Skubūs užsakymai taip pat galimi." },
+      { q: "Kaip greitai galima pagaminti reklaminį šokoladą?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima individuali pakuotė?", a: "Taip, siūlome pilnai pritaikytą pakuotę su jūsų reklaminiu dizainu, logotipu ir kontaktine informacija." },
       { q: "Koks minimalus kiekis?", a: "Minimalus užsakymas — 50 vnt., tinka ir mažesniems renginiams." },
     ],
@@ -118,7 +118,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Ar pristatote tarptautiniams klientams?", a: "Taip, pristatome į daugiau nei 30 šalių, įskaitant ES, JK, JAV ir Aziją." },
       { q: "Ar galima pridėti personalizuotą laišką?", a: "Taip, prie kiekvienos dovanos galima pridėti elegantiškais laišką su jūsų prekės ženklu ir personalizuotu tekstu." },
       { q: "Koks biudžetas tinka kliento dovanai?", a: "Siūlome sprendimus įvairiems biudžetams — nuo elegantiškų šokoladų iki premium prabangių dovanų rinkinių." },
-      { q: "Kaip greitai galima paruošti užsakymus?", a: "Standartinė gamyba — 3–10 darbo dienų. VIP užsakymai apdorojami prioritetiškai." },
+      { q: "Kaip greitai galima paruošti užsakymus?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
     ],
   },
   "sokoladas-konferencijoms": {
@@ -131,7 +131,7 @@ export const ltPages: Record<string, PageContent> = {
       "Maži šokolado plyteliai (5–10g) — tinka registracijos metu dalinimui",
       "Pilnos spalvos spauda su konferencijos logotipu ar tematiniu dizainu",
       "Individuali pakuotė su renginio programa ar QR kodu",
-      "Greita gamyba — 3–10 darbo dienų",
+      "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.",
       "Minimalus užsakymas nuo 50 vnt.",
     ],
     body: `
@@ -146,7 +146,7 @@ export const ltPages: Record<string, PageContent> = {
     faqs: [
       { q: "Kokie maži šokoladai konferencijoms yra galimi?", a: "Siūlome šokoladus nuo 5g — tinka dideliems renginiams. Minimalus užsakymas — 50 vnt." },
       { q: "Ar konferencijos logotipą galima spausdinti vietoj įmonės logotipo?", a: "Taip, galime spausdinti bet kokį dizainą — konferencijos logotipą, teminę grafiką ar net QR kodą." },
-      { q: "Kaip greitai galima paruošti konferencijos užsakymą?", a: "Standartinė gamyba — 3–10 darbo dienų. Skubūs užsakymai galimi." },
+      { q: "Kaip greitai galima paruošti konferencijos užsakymą?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima individuali pakuotė su renginio info?", a: "Taip, siūlome pilnai pritaikytą pakuotę — su konferencijos programa, data ar QR kodu." },
       { q: "Kokie šokolado skoniai galimi?", a: "Siūlome pieninį, tamsų ir baltą premium belgišką šokoladą. Specialūs skoniai — pagal užsakymą." },
     ],
@@ -178,7 +178,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Ar galima pridėti personalizuotą sveikinimo kortelę?", a: "Taip, prie kiekvienos dovanos galima pridėti personalizuotą kortelę su jūsų žinute ir darbuotojo vardu." },
       { q: "Kokius dovanų rinkinius siūlote?", a: "Siūlome viską nuo mažų šokoladų iki prabangių dovanų dėžučių su pralinė rinkiniais." },
       { q: "Ar tinka ir mažoms komandoms?", a: "Taip, minimalus užsakymas — 50 vnt., bet galime pasiūlyti sprendimus ir mažesnėms komandoms." },
-      { q: "Kada turėčiau užsakyti Kalėdoms?", a: "Rekomenduojame užsakyti bent 2–3 savaites prieš šventes, kad užtikrintumėte savalaikį pristatymą." },
+      { q: "Kada turėčiau užsakyti Kalėdoms?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
     ],
   },
   "dovanos-partneriams": {
@@ -208,7 +208,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Ar pristatote tarptautiniams partneriams?", a: "Taip, pristatome į daugiau nei 30 šalių, įskaitant ES, JK, JAV ir Aziją." },
       { q: "Ar galima pridėti personalizuotą laišką?", a: "Taip, prie kiekvienos dovanos galima pridėti elegantiškais laišką su jūsų prekės ženklu ir tekstu." },
       { q: "Koks biudžetas tinka partnerio dovanai?", a: "Siūlome sprendimus įvairiems biudžetams — nuo elegantiškų šokoladų iki premium prabangių dovanų rinkinių." },
-      { q: "Kaip greitai galima paruošti užsakymus?", a: "Standartinė gamyba — 3–10 darbo dienų. VIP užsakymai apdorojami prioritetiškai." },
+      { q: "Kaip greitai galima paruošti užsakymus?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
     ],
   },
   "sokolado-knyga": {
@@ -240,7 +240,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Ką galima įdėti į dėžutę?", a: "Viduje galima įdėti šokolado \"paveikslą\" su spauda, saldainius su įdaru ar šokolado plyteles." },
       { q: "Kokie skoniai galimi?", a: "Klasikiniai — baltas, pieninis ir tamsus šokoladas, taip pat specialūs skoniai: apelsinų, braškių, karamelės, medaus, laimų ir kt." },
       { q: "Ar tinka knygų konkursams?", a: "Taip, tai vienas populiariausių formatų knygų konkursams ir skaitymo skatinimo iniciatyvoms." },
-      { q: "Koks minimalus užsakymas?", a: "Minimalus užsakymas — 50 vnt. Gamybos laikas — 3–10 darbo dienų." },
+      { q: "Koks minimalus užsakymas?", a: "Minimalus užsakymas — 50 vnt. Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima dėžutę saugoti kaip suvenyrą?", a: "Taip, magnetinis užsegimas leidžia lengvai atidaryti ir uždaryti pakartotinai. Daugelis gavėjų saugo dėžutę kaip dekoratyvinį suvenyrą." },
     ],
   },
@@ -254,7 +254,7 @@ export const ltPages: Record<string, PageContent> = {
       "Šokoladas su logotipu — klasikiniai plytelės ir pralinė su tiesioginiu spausdinimu",
       "Personalizuoti sausainiai, makaronai ir keksiukai su jūsų prekės ženklo dizainu",
       "Laimės sausainiai su individualiais pranešimais — interaktyvus rinkodaros įrankis",
-      "Dizaino maketas per 24 valandas, gamyba nuo 3 darbo dienų",
+      "Dizaino maketas per 24 valandas. Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.",
       "Minimalus užsakymas nuo 50 vnt. — tinka bet kokio dydžio renginiui",
       "Saugus pristatymas su temperatūrai atspariu pakuote visoje Baltijoje",
     ],
@@ -267,7 +267,7 @@ export const ltPages: Record<string, PageContent> = {
     cta: "Užsakyti personalizuotus saldumynus savo stendui",
     keywords: ["saldumynai parodoms", "šokoladas su logotipu konferencijoms", "reklaminiai saldumynai", "parodų rinkodara", "sausainiai su logotipu", "laimės sausainiai", "makaronai su logotipu"],
     faqs: [
-      { q: "Kiek iš anksto reikia užsakyti prieš parodą?", a: "Rekomenduojame susisiekti bent 2–3 savaites iš anksto. Skubiems atvejams galime apdoroti ir greičiau." },
+      { q: "Kiek iš anksto reikia užsakyti prieš parodą?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Koks minimalus užsakymas?", a: "Priklauso nuo produkto tipo. Šokoladas su logotipu prieinamas nuo 50–100 vienetų." },
       { q: "Ar saldumynai neištirps šiltoje parodų salėje?", a: "Naudojame specialią temperatūrai atsparią pakuotę ir pateikiame rekomendacijas dėl laikymo stende." },
       { q: "Ar galima personalizuoti ir pakuotę?", a: "Taip, siūlome tiesioginį spausdinimą ant saldumynų ir visiškai pritaikytas dėžutes, etiketes bei juosteles jūsų prekės ženklo spalvomis." },

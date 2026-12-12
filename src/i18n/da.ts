@@ -27,7 +27,7 @@ export const daPages: Record<string, PageContent> = {
       { q: "Hvordan trykkes logoet på chokoladen?", a: "Logoet trykkes med fødevaresikkert fuldfarveTryk direkte på chokoladeoverfladen. Trykket er smagsløst og helt sikkert." },
       { q: "Hvilke chokoladeformer er tilgængelige?", a: "Vi tilbyder klassiske plader, praliner, medaljer og specialformer. Alle kan have dit logo." },
       { q: "Hvad er mindste bestilling?", a: "Mindste bestilling er 50 stk — passer til både små arrangementer og store kampagner." },
-      { q: "Hvor lang tid tager produktionen?", a: "Standard produktionstid er 3–10 arbejdsdage fra designgodkendelse." },
+      { q: "Hvor lang tid tager produktionen?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
       { q: "Kan jeg tilføje personlig emballage?", a: "Ja, vi tilbyder fuldt tilpasset emballage med dit brand — æsker, bånd og indpakning." },
     ],
   },
@@ -53,7 +53,7 @@ export const daPages: Record<string, PageContent> = {
     cta: "Bestil julechokolade",
     keywords: ["julechokolade firma", "firmajulegaver", "julechokolade med logo", "julegaver kunder"],
     faqs: [
-      { q: "Hvornår bør jeg bestille julechokolade?", a: "Vi anbefaler at bestille mindst 2–3 uger før jul for at sikre rettidig levering." },
+      { q: "Hvornår bør jeg bestille julechokolade?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
       { q: "Findes der festlige designmuligheder?", a: "Ja, vi tilbyder færdige festdesigns eller kan lave et tilpasset design efter dit brand." },
       { q: "Kan jeg bestille adventskalendere med logo?", a: "Ja, personlige adventskalendere er en af vores mest populære juleprodukter." },
       { q: "Leverer I uden for Letland?", a: "Ja, vi leverer til over 30 lande verden over." },
@@ -70,7 +70,7 @@ export const daPages: Record<string, PageContent> = {
       "FuldfarveTryk på chokolade — ethvert design",
       "Perfekt til messer, konferencer og præsentationer",
       "Individuel emballage med reklamemateriale",
-      "Hurtig produktion — 3–10 arbejdsdage",
+      "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os.",
       "Fødevaresikkert tryk fra certificeret anlæg",
     ],
     body: `
@@ -84,7 +84,7 @@ export const daPages: Record<string, PageContent> = {
     faqs: [
       { q: "Hvilken type tryk bruges?", a: "Vi bruger fødevaresikkert fuldfarveTryk — enhver logo, design eller grafik direkte på chokoladen." },
       { q: "Passer reklamechokolade til messer?", a: "Ja, små chokoladeplader (5–10g) med logo er blandt de mest populære reklameartikler på messer." },
-      { q: "Hvor hurtigt kan reklamechokolade produceres?", a: "Standard produktion er 3–10 arbejdsdage. Hastebestillinger kan arrangeres." },
+      { q: "Hvor hurtigt kan reklamechokolade produceres?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
       { q: "Findes der tilpasset emballage?", a: "Ja, vi tilbyder fuldt tilpasset emballage med dit reklamedesign, logo og kontaktoplysninger." },
       { q: "Hvad er mindste kvantitet?", a: "Mindste bestilling er 50 stk, passer også til små arrangementer." },
     ],
@@ -115,7 +115,7 @@ export const daPages: Record<string, PageContent> = {
       { q: "Kan I levere til internationale kunder?", a: "Ja, vi leverer til over 30 lande." },
       { q: "Kan der tilføjes et personligt brev?", a: "Ja, hver gave kan inkludere et elegant udformet brev med dit brand." },
       { q: "Hvilket budget passer til en kundegave?", a: "Vi tilbyder løsninger til forskellige budgetter." },
-      { q: "Hvor hurtigt kan bestillinger forberedes?", a: "Standard produktion er 3–10 arbejdsdage. VIP-bestillinger kan prioriteres." },
+      { q: "Hvor hurtigt kan bestillinger forberedes?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
     ],
   },
   "konference-chokolade": {
@@ -128,7 +128,7 @@ export const daPages: Record<string, PageContent> = {
       "Små chokoladeplader (5–10g) — perfekt til uddeling ved registrering",
       "Fuldfarvemtryk med konferencelogo eller temadesign",
       "Individuel emballage med arrangementsprogram eller QR-kode",
-      "Hurtig produktion — 3–10 arbejdsdage",
+      "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os.",
       "Mindste bestilling fra 50 stk",
     ],
     body: `
@@ -142,7 +142,7 @@ export const daPages: Record<string, PageContent> = {
     faqs: [
       { q: "Hvilke små chokoladestørrelser findes til konferencer?", a: "Vi tilbyder chokolade fra 5g. Mindste bestilling er 50 stk." },
       { q: "Kan konferencelogoet trykkes i stedet for firmalogo?", a: "Ja, vi kan trykke ethvert design — konferencelogo, temagrafik eller QR-kode." },
-      { q: "Hvor hurtigt kan en konferencebestilling forberedes?", a: "Standard produktion er 3–10 arbejdsdage. Hastebestillinger kan arrangeres." },
+      { q: "Hvor hurtigt kan en konferencebestilling forberedes?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
       { q: "Kan individuel emballage med arrangementsinfo tilføjes?", a: "Ja, vi tilbyder fuldt tilpasset emballage med konferenceprogram, dato eller QR-kode." },
       { q: "Hvilke chokoladesmage findes?", a: "Vi tilbyder mælke-, mørk og hvid premium belgisk chokolade. Specialsmage på forespørgsel." },
     ],
@@ -173,7 +173,7 @@ export const daPages: Record<string, PageContent> = {
       { q: "Kan et personligt lykønskningskort tilføjes?", a: "Ja, hver gave kan inkludere et personligt kort med din besked og medarbejderens navn." },
       { q: "Hvilke gavesæt findes?", a: "Vi tilbyder alt fra små chokoladeplader til luksus gaveæsker med pralinésortering." },
       { q: "Passer det til små teams også?", a: "Ja, mindste bestilling er 50 stk, men vi kan tilbyde løsninger til mindre teams." },
-      { q: "Hvor tidligt bør jeg bestille til jul?", a: "Vi anbefaler at bestille mindst 2–3 uger før helligdagene." },
+      { q: "Hvor tidligt bør jeg bestille til jul?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
     ],
   },
   "gaver-partnere": {
@@ -202,7 +202,7 @@ export const daPages: Record<string, PageContent> = {
       { q: "Kan I levere til internationale partnere?", a: "Ja, vi leverer til over 30 lande." },
       { q: "Kan et personligt brev tilføjes?", a: "Ja, hver gave kan inkludere et elegant udformet brev med dit brand." },
       { q: "Hvilket budget passer til en partnergave?", a: "Vi tilbyder løsninger til forskellige budgetter." },
-      { q: "Hvor hurtigt kan bestillinger forberedes?", a: "Standard produktion er 3–10 arbejdsdage. VIP-bestillinger kan prioriteres." },
+      { q: "Hvor hurtigt kan bestillinger forberedes?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
     ],
   },
   "chokoladebog": {

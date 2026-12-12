@@ -12,7 +12,7 @@ const SokoladePieKafijas = () => (
       "Baltā šokolāde kalpo kā lielisks kontrasts tumši grauzdētai kafijai",
       "Personalizēta šokolāde rada pilnvērtīgu sensoro pieredzi",
       "Pasūtījumi pieejami jau no 1 gabala — unikāls piedāvājums tirgū",
-      "Izpilde parasti aizņem tikai 3 līdz 10 darba dienas",
+      "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
     ]}
     body={`
 <h2>Kāpēc detaļām ir nozīme korporatīvajā komunikācijā?</h2>
@@ -40,7 +40,7 @@ const SokoladePieKafijas = () => (
 <p>✔ <strong>Personalizācija:</strong> Mēs varam uzdrukāt jūsu logo tieši uz šokolādes vai izveidot pielāgotu iepakojumu.<br>
 ✔ <strong>Premium kvalitāte:</strong> Tikai labākās izejvielas, kas garantē izcilu garšu.<br>
 ✔ <strong>Elastība:</strong> Pasūtījumi pieejami jau <strong>no 1 gabala</strong>, kas ir unikāls piedāvājums tirgū.<br>
-✔ <strong>Ātrums:</strong> Izpilde parasti aizņem tikai <strong>3 līdz 10 darba dienas</strong>.</p>
+✔ <strong>Ātrums:</strong> Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.</p>
 
 <img src="https://cdn.marblism.com/ZzysRQfFZuW.webp" alt="Premium beļģu šokolādes konfektes un kafija — eleganti reklāmas saldumi uzņēmumiem" class="w-full rounded-xl my-6" loading="lazy">
 
@@ -63,7 +63,7 @@ const SokoladePieKafijas = () => (
 <p>Luxury Chocolate nodrošina pilnu servisu — no dizaina izstrādes līdz piegādei pie jūsu durvīm. Mēs saprotam B2B sektora vajadzības, tāpēc nodrošinām precizitāti un augstākos higiēnas standartus.</p>
 <ul>
 <li><strong>Minimālais pasūtījums:</strong> 1 gab.</li>
-<li><strong>Izpildes laiks:</strong> 3-10 darba dienas.</li>
+<li><strong>Izpildes laiks:</strong> Pēc vienošanās; ļoti steidzami iespējams arī vienas dienas laikā, saskaņojot ar mums.</li>
 <li><strong>Piegāde:</strong> Visā Latvijā un Baltijā.</li>
 <li><strong>Šokolādes izcelsme:</strong> Beļģija.</li>
 </ul>
@@ -77,7 +77,7 @@ const SokoladePieKafijas = () => (
       "individuāla dizaina šokolādes dekori desertiem",
       "reklāmas saldumi izstādēm un konferencēm",
       "šokolāde ar logo pasūtījums no 1 gabala",
-      "ātra korporatīvo dāvanu izgatavošana 3 darba dienās",
+      "korporatīvo dāvanu izgatavošana pēc vienošanās",
       "beļģu šokolādes dāvanu komplekti ar piegādi visā Latvijā",
       "bezmaksas dizaina skices korporatīvajām dāvanām",
       "šokolāde ar logo",
@@ -94,7 +94,7 @@ const SokoladePieKafijas = () => (
       },
       {
         q: "Cik ilgu laiku aizņem pasūtījuma izpilde?",
-        a: "Standarta pasūtījumu izpilde aizņem no 3 līdz 10 darba dienām, atkarībā no sarežģītības un sezonas slodzes.",
+        a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
       },
       {
         q: "Kāda veida logotipus var uzdrukāt?",

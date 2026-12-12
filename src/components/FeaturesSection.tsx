@@ -14,8 +14,8 @@ const features = [
   },
   {
     icon: Clock,
-    title: "Ātra izgatavošana 3 darba dienās",
-    description: "Ātra korporatīvo dāvanu izgatavošana 3 darba dienās — personalizētas šokolādes tāfelītes, konfekšu kastes un dāvanu komplekti.",
+    title: "Izgatavošana pēc vienošanās",
+    description: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
   },
 ];
 

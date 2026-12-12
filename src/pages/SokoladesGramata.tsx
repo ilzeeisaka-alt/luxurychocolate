@@ -35,7 +35,7 @@ const SokoladesGramata = () => (
       { q: "Ko var ievietot kastītes iekšpusē?", a: "Iekšpusē var ievietot šokolādes glezniņu ar detalizētu apdruku, šokolādes konfektes ar pildījumu vai šokolādes tāfelītes — saturu pielāgojam pasākumam vai mērķim." },
       { q: "Kādas garšas ir pieejamas?", a: "Piedāvājam klasiskās — baltā, piena un tumšā šokolāde, kā arī īpašas garšas: apelsīnu, zemeņu, karameļu, medus, laima u.c." },
       { q: "Vai piemērots grāmatu konkursiem un bibliotēkām?", a: "Jā, šis ir viens no populārākajiem formātiem grāmatu un lasīšanas veicināšanas iniciatīvām — tā ir gan balva, gan piemiņas priekšmets." },
-      { q: "Kāds ir minimālais pasūtījums?", a: "Minimālais pasūtījums ir no 50 gab. Izgatavošanas laiks — 3–10 darba dienas no dizaina apstiprināšanas." },
+      { q: "Kāds ir minimālais pasūtījums?", a: "Minimālais pasūtījums ir no 50 gab. Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Vai kastīti var saglabāt kā piemiņu?", a: "Jā, magnētiskā aizdare nodrošina ērtu atkārtotu atvēršanu un aizvēršanu. Daudzi saņēmēji saglabā kastīti kā dekoratīvu piemiņas priekšmetu." },
     ]}
     priceFrom="5.00"

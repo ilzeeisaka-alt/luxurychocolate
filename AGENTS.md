@@ -39,3 +39,5 @@
 
 - Order Sheet titles and PDF filenames use the catalog product name in the inferred document language (fallback: saved snapshot); this keeps English documents fully English without altering order history.
 - Invoices/proformas switch to English labels and catalog English product names when the buyer VAT number is non-LV; Latvian stays default.
+
+- Keep production and delivery copy agreement-based in every language, AI instructions, customer emails and structured data; one-day urgent fulfillment is a possibility requiring confirmation, never a fixed standard or guaranteed duration.

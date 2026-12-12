@@ -27,7 +27,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Miten logo tulostetaan suklaaseen?", a: "Logo tulostetaan elintarviketurvallisella täysväritulosteella suoraan suklaan pintaan. Tuloste on mauton ja täysin turvallinen." },
       { q: "Mitä suklaamuotoja on saatavilla?", a: "Tarjoamme klassisia levyjä, praliineja, medaljonkeja ja erikoismuotoja. Kaikissa voi olla logosi." },
       { q: "Mikä on minimitilaus?", a: "Minimitilaus on 50 kappaletta — sopii sekä pieniin tapahtumiin että suuriin kampanjoihin." },
-      { q: "Kuinka kauan tuotanto kestää?", a: "Normaali tuotantoaika on 3–10 arkipäivää suunnittelun hyväksymisestä." },
+      { q: "Kuinka kauan tuotanto kestää?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Voinko lisätä personoidun pakkauksen?", a: "Kyllä, tarjoamme täysin mukautettuja pakkauksia brändilläsi — laatikoita, nauhoja ja käärintää." },
     ],
   },
@@ -54,7 +54,7 @@ export const fiPages: Record<string, PageContent> = {
     cta: "Tilaa joulusuklaata",
     keywords: ["joulusuklaa yritys", "yrityksen joululahjat", "joulusuklaa logolla", "joululahjat asiakkaille"],
     faqs: [
-      { q: "Milloin minun pitäisi tilata joulusuklaata?", a: "Suosittelemme tilaamaan vähintään 2–3 viikkoa ennen joulua toimitusten varmistamiseksi." },
+      { q: "Milloin minun pitäisi tilata joulusuklaata?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Onko juhla-aiheisia suunnitteluvaihtoehtoja?", a: "Kyllä, tarjoamme valmiita juhlasuunnitteluja tai voimme luoda mukautetun suunnittelun brändisi mukaan." },
       { q: "Voinko tilata joulukalentereita logolla?", a: "Kyllä, personoidut joulukalenterit ovat yksi suosituimmista joulutuotteistamme." },
       { q: "Toimitatteko Latvian ulkopuolelle?", a: "Kyllä, toimitamme yli 30 maahan, mukaan lukien kaikki EU-maat." },
@@ -71,7 +71,7 @@ export const fiPages: Record<string, PageContent> = {
       "Täysvärituloste suklaaseen — mikä tahansa suunnittelu",
       "Sopii täydellisesti messuille, konferensseihin ja esityksiin",
       "Yksilöllinen pakkaus mainosmateriaaleineen",
-      "Nopea tuotanto — 3–10 arkipäivää",
+      "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä.",
       "Elintarviketurvallinen tuloste sertifioidusta laitoksesta",
     ],
     body: `
@@ -86,7 +86,7 @@ export const fiPages: Record<string, PageContent> = {
     faqs: [
       { q: "Minkä tyyppistä tulostusta käytetään?", a: "Käytämme elintarviketurvallista täysväritulosetta — mikä tahansa logo, suunnittelu tai grafiikka suoraan suklaaseen." },
       { q: "Sopiiko mainossuklaa messuille?", a: "Kyllä, pienet suklaalevyt (5–10g) logolla ovat suosituimpia mainostuotteita messuilla." },
-      { q: "Kuinka nopeasti mainossuklaata voidaan valmistaa?", a: "Normaali tuotanto on 3–10 arkipäivää. Kiireelliset tilaukset voidaan järjestää." },
+      { q: "Kuinka nopeasti mainossuklaata voidaan valmistaa?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Onko mukautettu pakkaus saatavilla?", a: "Kyllä, tarjoamme täysin mukautettuja pakkauksia mainossuunnittelullasi, logollasi ja yhteystiedoillasi." },
       { q: "Mikä on minimikokoluokka?", a: "Minimitilaus on 50 kappaletta, sopii myös pienempiin tapahtumiin." },
     ],
@@ -118,7 +118,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Voitteko toimittaa kansainvälisille asiakkaille?", a: "Kyllä, toimitamme yli 30 maahan, mukaan lukien EU, UK, USA ja Aasia." },
       { q: "Voinko lisätä personoidun kirjeen?", a: "Kyllä, jokaiseen lahjaan voi sisällyttää elegantisti suunnitellun kirjeen brändilläsi." },
       { q: "Mikä budjetti sopii asiakaslahjaksi?", a: "Tarjoamme ratkaisuja eri budjeteille — tyylikkäistä suklaista premium luksussetteihin." },
-      { q: "Kuinka nopeasti tilaukset voidaan valmistaa?", a: "Normaali tuotanto on 3–10 arkipäivää. VIP-tilaukset voidaan priorisoida." },
+      { q: "Kuinka nopeasti tilaukset voidaan valmistaa?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
     ],
   },
   "konferenssi-suklaa": {
@@ -131,7 +131,7 @@ export const fiPages: Record<string, PageContent> = {
       "Pienet suklaalevyt (5–10g) — täydelliset rekisteröinnin yhteydessä jakoon",
       "Täysvärituloste konferenssilogolla tai temasuunnittelulla",
       "Yksilöllinen pakkaus tapahtumaohjelmalla tai QR-koodilla",
-      "Nopea tuotanto — 3–10 arkipäivää",
+      "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä.",
       "Minimitilaus alkaen 50 kpl",
     ],
     body: `
@@ -146,7 +146,7 @@ export const fiPages: Record<string, PageContent> = {
     faqs: [
       { q: "Mitä pieniä suklaakokkoja on konferensseille?", a: "Tarjoamme suklaata alkaen 5g — sopii suuriin tapahtumiin. Minimitilaus on 50 kpl." },
       { q: "Voidaanko konferenssilogo tulostaa yrityslogon sijaan?", a: "Kyllä, voimme tulostaa minkä tahansa suunnittelun — konferenssilogon, teemagrafiikan tai QR-koodin." },
-      { q: "Kuinka nopeasti konferenssitilaus voidaan valmistella?", a: "Normaali tuotanto on 3–10 arkipäivää. Kiireelliset tilaukset voidaan järjestää." },
+      { q: "Kuinka nopeasti konferenssitilaus voidaan valmistella?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Voidaanko yksilöllinen pakkaus tapahtumainfoilla lisätä?", a: "Kyllä, tarjoamme täysin mukautettuja pakkauksia konferenssiohjelmalla, päivämäärällä tai QR-koodilla." },
       { q: "Mitä suklaanmakuja on tarjolla?", a: "Tarjoamme maito-, tumma- ja valkosuklaata premium belgialaisena suklaana. Erikoismakuja pyynnöstä." },
     ],
@@ -178,7 +178,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Voinko lisätä personoidun tervehdyskortin?", a: "Kyllä, jokaiseen lahjaan voi sisällyttää personoidun kortin viestilläsi ja työntekijän nimellä." },
       { q: "Mitä lahjasetejä on tarjolla?", a: "Tarjoamme kaikkea pienistä suklaalevyistä luksuslahjalaatikoihin praliinilajitelmilla." },
       { q: "Sopiiko se pienille tiimeille?", a: "Kyllä, minimitilaus on 50 kpl, mutta voimme tarjota ratkaisuja myös pienemmille tiimeille." },
-      { q: "Kuinka aikaisin minun pitäisi tilata jouluun?", a: "Suosittelemme tilaamaan vähintään 2–3 viikkoa ennen juhlapyhiä." },
+      { q: "Kuinka aikaisin minun pitäisi tilata jouluun?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
     ],
   },
   "lahjat-kumppaneille": {
@@ -208,7 +208,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Voitteko toimittaa kansainvälisille kumppaneille?", a: "Kyllä, toimitamme yli 30 maahan, mukaan lukien EU, UK, USA ja Aasia." },
       { q: "Voinko lisätä personoidun kirjeen?", a: "Kyllä, jokaiseen lahjaan voi sisällyttää elegantisti suunnitellun kirjeen brändilläsi." },
       { q: "Mikä budjetti sopii kumppanilahjaksi?", a: "Tarjoamme ratkaisuja eri budjeteille — tyylikkäistä suklaista premium luksussetteihin." },
-      { q: "Kuinka nopeasti tilaukset voidaan valmistaa?", a: "Normaali tuotanto on 3–10 arkipäivää. VIP-tilaukset voidaan priorisoida." },
+      { q: "Kuinka nopeasti tilaukset voidaan valmistaa?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
     ],
   },
   "suklaakirja": {
@@ -240,7 +240,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Mitä laatikon sisään voi laittaa?", a: "Sisään voi laittaa suklaamaalauksen tulosteella, täytettyjä praliineja tai suklaalevyjä." },
       { q: "Mitä makuja on tarjolla?", a: "Klassiset — valkoinen, maito ja tumma suklaa, sekä erikoismaut: appelsiini, mansikka, karamelli, hunaja, lime ym." },
       { q: "Sopiiko se kirjakilpailuihin?", a: "Kyllä, se on yksi suosituimmista muodoista kirjakilpailuihin ja lukemisen edistämisaloitteisiin." },
-      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 50 kpl. Tuotantoaika 3–10 arkipäivää." },
+      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 50 kpl. Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Voidaanko laatikko säilyttää muistona?", a: "Kyllä, magneettilukkio mahdollistaa helpon avaamisen ja sulkemisen uudelleen. Monet vastaanottajat säilyttävät laatikon koristeellisena muistona." },
     ],
   },

@@ -62,7 +62,7 @@ const ideas = [
 const faqs = [
   { q: "Kāda ir labākā korporatīvā dāvana klientiem?", a: "Personalizētas šokolādes ar uzņēmuma logo ir viena no efektīvākajām korporatīvajām dāvanām — tā ir universāli novērtēta, eleganta un atstāj pozitīvu garšas atmiņu, kas asociējas ar Jūsu zīmolu." },
   { q: "Cik daudz jāpasūta, lai pasūtītu korporatīvās dāvanas?", a: "Minimālais pasūtījums ir no 50 gab. — tas ir piemērots gan mazākiem pasākumiem, gan lielām korporatīvajām kampaņām." },
-  { q: "Kad jāsāk plānot korporatīvās dāvanas?", a: "Iesakām sākt plānot vismaz 2–3 nedēļas pirms nepieciešamā datuma. Ziemassvētku sezonā — vismaz mēnesi iepriekš." },
+  { q: "Kad jāsāk plānot korporatīvās dāvanas?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
   { q: "Vai var pasūtīt dāvanas ar individuālu dizainu katram klientam?", a: "Jā, piedāvājam gan universālu logo apdruku visam pasūtījumam, gan individuālu personalizāciju katrai dāvanai atsevišķi." },
   { q: "Kādos gadījumos uzņēmumi visbiežāk dāvina korporatīvās dāvanas?", a: "Populārākie gadījumi: Ziemassvētki, gada beigu pateicība, konferences, līguma parakstīšana, uzņēmuma jubileja, jaunu darbinieku welcome kit un VIP klientu viesmīlība." },
 ];

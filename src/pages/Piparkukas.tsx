@@ -25,7 +25,7 @@ const Piparkukas = () => (
     extraSectionPosition="after-hero"
     faqs={[
       { q: "Vai uz piparkūkām var apdrukāt logo?", a: "Jā, apdrukājam logo, tekstu vai svētku zīmējumu ar pārtikas krāsām." },
-      { q: "Kad jāpasūta Ziemassvētku piparkūkas?", a: "Iesakām pasūtīt vismaz 2–3 nedēļas pirms svētkiem." },
+      { q: "Kad jāpasūta Ziemassvētku piparkūkas?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
     ]}
   />
 );

@@ -10,7 +10,7 @@ const ReklamasSokolade = () => (
       "Pilnkrāsu apdruka uz šokolādes — jebkurš dizains",
       "Ideāli piemērota izstādēm, konferencēm un prezentācijām",
       "Individuāli iepakojumi ar Jūsu reklāmas materiāliem",
-      "Ātra izgatavošana — 3–10 darba dienas",
+      "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
       "Pārtikas droša apdruka no sertificētas ražotnes",
     ]}
     body={`
@@ -29,7 +29,7 @@ const ReklamasSokolade = () => (
     faqs={[
       { q: "Kāda veida apdruka tiek izmantota?", a: "Izmantojam pilnkrāsu pārtikas drošu apdruku — var uzdrukāt jebkuru logo, dizainu vai grafisku motīvu tieši uz šokolādes." },
       { q: "Vai reklāmas šokolāde ir piemērota izstādēm?", a: "Jā, mazās šokolādes tāfelītes (5–10g) ar logo ir viens no populārākajiem promo produktiem izstādēs un konferencēs." },
-      { q: "Cik ātri var izgatavot reklāmas šokolādi?", a: "Standarta izgatavošana ir 3–10 darba dienas. Steidzamiem pasūtījumiem iespējama ātrāka izpilde." },
+      { q: "Cik ātri var izgatavot reklāmas šokolādi?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Vai ir iespējams individuāls iepakojums?", a: "Jā, piedāvājam pilnībā personalizētus iepakojumus — ar Jūsu reklāmas dizainu, logo un kontaktinformāciju." },
       { q: "Kāds ir minimālais daudzums?", a: "Minimālais pasūtījums ir no 50 gab., kas ir piemērots arī nelieliem pasākumiem." },
     ]}

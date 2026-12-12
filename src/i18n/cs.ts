@@ -2,7 +2,7 @@
 
 export const csQuickFacts = {
   heading: "Proč si vybrat nás",
-  facts: ["Minimální objednávka: od 50 ks", "Výroba: 3–10 pracovních dnů", "Premium belgická čokoláda", "Individuální design s vaším logem"],
+  facts: ["Minimální objednávka: od 50 ks", "Výroba a doručení po dohodě. U velmi naléhavých objednávek může být výroba a doručení možné i během jednoho dne — ověřte si možnost u nás.", "Premium belgická čokoláda", "Individuální design s vaším logem"],
 };
 
 export const csClientExamples = {
@@ -14,7 +14,7 @@ export const csClientExamples = {
 export const csHowToOrder = {
   heading: "Jak objednat personalizovanou čokoládu",
   steps: ["Pošlete své logo nebo nápad", "Vytvoříme náhled designu", "Schválíte design", "Vyrobíme a doručíme"],
-  footer: "⏱ Výroba: <strong>3–10 pracovních dnů</strong>",
+  footer: "Výroba a doručení po dohodě. U velmi naléhavých objednávek může být výroba a doručení možné i během jednoho dne — ověřte si možnost u nás.",
   srOnly: "Jak objednat: 1) Pošlete logo, 2) Vytvoříme náhled designu, 3) Schválíte, 4) Vyrobíme a doručíme.",
 };
 
@@ -27,7 +27,7 @@ export const csTrust = {
     { quote: "Luxury Chocolate nám pomohl vytvořit nezapomenutelný firemní dárek. Velmi profesionální přístup.", author: "Mārtiņš B.", company: "Tech Solutions" },
     { quote: "Třetím rokem objednáváme čokolády s naším logem — vždy špičková kvalita.", author: "Ieva L.", company: "Baltic Events" },
   ],
-  guarantees: ["Záruka kvality", "Certifikovaná výroba", "Celosvětové dodání", "Splnění do 14 dnů"],
+  guarantees: ["Záruka kvality", "Certifikovaná výroba", "Celosvětové dodání", "Výroba a doručení po dohodě"],
 };
 
 export const csProducts = {
@@ -45,7 +45,7 @@ export const csFaqContent = {
   heading: "Často kladené otázky",
   items: [
     { q: "Jaká je minimální objednávka pro personalizovanou čokoládu?", a: "Minimální objednávka je 50 kusů. To je pohodlné množství jak pro menší akce, tak pro velké firemní kampaně." },
-    { q: "Jak dlouho trvá výroba čokolády s logem?", a: "Standardní doba výroby je 3–10 pracovních dnů od schválení designu. K dispozici jsou expresní objednávky." },
+    { q: "Jak dlouho trvá výroba čokolády s logem?", a: "Výroba a doručení po dohodě. U velmi naléhavých objednávek může být výroba a doručení možné i během jednoho dne — ověřte si možnost u nás." },
     { q: "Jaká kvalita čokolády se používá?", a: "Používáme výhradně premium belgickou čokoládu — mléčnou, hořkou a bílou od certifikovaných výrobců." },
     { q: "Mohu objednat čokoládu s plnobarevným tiskem?", a: "Ano, nabízíme plnobarevný tisk přímo na povrch čokolády — vaše logo, design nebo jakýkoliv grafický motiv. Tisk je bezpečný pro potraviny." },
     { q: "Pro jaké akce je firemní čokoláda vhodná?", a: "Personalizovaná čokoláda je ideální pro konference, veletrhy, schůzky s klienty, vánoční dárky, firemní výročí a VIP pohostinnost." },

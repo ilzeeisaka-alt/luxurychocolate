@@ -1,3 +1,7 @@
+# Production and delivery timing
+- [x] Replaced fixed production/delivery claims across pages, languages, static metadata, customer emails and AI chat; legal withdrawal/refund periods and opening hours unchanged.
+- [x] Updated saved contact/contract/blog/product content; verified desktop/mobile pages and a real saved AI answer stating agreement-based timing and conditional one-day urgency. All 174 tests passed; website code requires publishing.
+
 # Homepage photo product links
 ## Strawberry heart-box video revision
 - [x] Replaced the heart-box video poster on the product and homepage with a vivid 9:16 chocolate-strawberry close-up based on the original product photo; verified the loaded 1008×1792 image on both pages at 880px/390px. Video unchanged; homepage update requires publishing.

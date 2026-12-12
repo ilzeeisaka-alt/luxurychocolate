@@ -81,11 +81,11 @@ const sections = [
 
 const faqs = [
   { q: "Kāds ir minimālais pasūtījums korporatīvajām šokolādēm?", a: "Minimālais pasūtījums ir no 50 gabali. Tas piemērots gan nelieliem pasākumiem, gan lielām korporatīvām kampaņām." },
-  { q: "Cik ilgi aizņem personalizētu šokolāžu izgatavošana?", a: "Standarta izgatavošanas laiks ir 3–10 darba dienas no dizaina apstiprināšanas brīža. Steidzamiem pasūtījumiem iespējama ātrāka izpilde." },
+  { q: "Cik ilgi aizņem personalizētu šokolāžu izgatavošana?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
   { q: "Vai iespējams pasūtīt dažādus dizainus vienā pasūtījumā?", a: "Jā, mēs piedāvājam gan universālu dizainu visam pasūtījumam, gan individuālu personalizāciju katrai dāvanai atsevišķi." },
   { q: "Kāda šokolāde tiek izmantota?", a: "Mēs izmantojam tikai premium Beļģu šokolādi — piena, tumšo un balto. Visas izejvielas ir sertificētas un augstākās kvalitātes." },
   { q: "Vai piegādājat ārpus Latvijas?", a: "Jā, mēs piegādājam korporatīvās šokolādes uz vairāk nekā 30 valstīm visā pasaulē." },
-  { q: "Kāds ir labākais laiks pasūtīt Ziemassvētku dāvanas?", a: "Ieteicam sākt plānošanu vismaz 4 nedēļas pirms Ziemassvētkiem, lai nodrošinātu labāko dizainu un savlaicīgu piegādi." },
+  { q: "Kāds ir labākais laiks pasūtīt Ziemassvētku dāvanas?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
 ];
 
 const toc = sections.map((s) => ({ id: s.id, label: s.title }));

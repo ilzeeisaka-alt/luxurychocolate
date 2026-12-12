@@ -10,7 +10,7 @@ const SokoladesKonferencem = () => (
       "Mazas šokolādes tāfelītes (5–10g) — ideālas izdalīšanai reģistrācijā",
       "Pilnkrāsu apdruka ar konferences logo vai tematisko dizainu",
       "Individuāli iepakojumi ar pasākuma programmu vai QR kodu",
-      "Ātra izgatavošana — 3–10 darba dienas",
+      "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
       "Minimālais pasūtījums no 50 gab. — piemērots jebkura lieluma pasākumam",
     ]}
     body={`
@@ -29,7 +29,7 @@ const SokoladesKonferencem = () => (
     faqs={[
       { q: "Cik mazas šokolādes tāfelītes var pasūtīt konferencei?", a: "Piedāvājam šokolādes no 5g — ideālas izdalīšanai lielos pasākumos. Minimālais pasūtījums ir 50 gab." },
       { q: "Vai var uzdrukāt konferences logo, nevis uzņēmuma logo?", a: "Jā, varam uzdrukāt jebkuru dizainu — konferences logo, tematisko grafiku vai pat QR kodu." },
-      { q: "Cik ātri var sagatavot pasūtījumu konferencei?", a: "Standarta izgatavošana ir 3–10 darba dienas. Steidzamiem pasūtījumiem iespējama ātrāka izpilde." },
+      { q: "Cik ātri var sagatavot pasūtījumu konferencei?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Vai var pievienot individuālu iepakojumu ar pasākuma info?", a: "Jā, piedāvājam pilnībā personalizētus iepakojumus — ar konferences programmu, datumu vai QR kodu." },
       { q: "Kādas šokolādes garšas ir pieejamas?", a: "Piedāvājam piena, tumšo un balto premium Beļģu šokolādi. Iespējamas arī īpašas garšas pēc pieprasījuma." },
     ]}

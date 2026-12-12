@@ -27,7 +27,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Hur trycks logotypen på chokladen?", a: "Logotypen trycks med livsmedelssäkert fullfärgstryck direkt på chokladytan. Trycket är smaklöst och helt säkert." },
       { q: "Vilka chokladformer finns tillgängliga?", a: "Vi erbjuder klassiska kakor, praliner, medaljonger och specialformer. Alla kan ha din logotyp." },
       { q: "Vad är minsta beställning?", a: "Minsta beställning är 50 stycken — lämplig för både små evenemang och stora kampanjer." },
-      { q: "Hur lång tid tar produktionen?", a: "Standard produktionstid är 3–10 arbetsdagar från designgodkännande." },
+      { q: "Hur lång tid tar produktionen?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Kan jag lägga till personlig förpackning?", a: "Ja, vi erbjuder helt anpassade förpackningar med ditt varumärke — lådor, band och inslagning." },
     ],
   },
@@ -54,7 +54,7 @@ export const svPages: Record<string, PageContent> = {
     cta: "Beställ julchoklad",
     keywords: ["julchoklad företag", "företags julpresenter", "julchoklad med logotyp", "julpresenter kunder"],
     faqs: [
-      { q: "När bör jag beställa julchoklad?", a: "Vi rekommenderar att beställa minst 2–3 veckor före jul för att säkerställa leverans i tid." },
+      { q: "När bör jag beställa julchoklad?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Finns festliga designalternativ?", a: "Ja, vi erbjuder färdiga festdesigner eller kan skapa en anpassad design efter ditt varumärke." },
       { q: "Kan jag beställa adventskalendrar med logotyp?", a: "Ja, personliga adventskalendrar är en av våra mest populära julprodukter." },
       { q: "Levererar ni utanför Lettland?", a: "Ja, vi levererar till över 30 länder världen över, inklusive alla EU-länder." },
@@ -71,7 +71,7 @@ export const svPages: Record<string, PageContent> = {
       "Fullfärgstryck på choklad — valfri design",
       "Perfekt för mässor, konferenser och presentationer",
       "Individuell förpackning med reklammaterial",
-      "Snabb produktion — 3–10 arbetsdagar",
+      "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss.",
       "Livsmedelssäkert tryck från certifierad anläggning",
     ],
     body: `
@@ -86,7 +86,7 @@ export const svPages: Record<string, PageContent> = {
     faqs: [
       { q: "Vilken typ av tryck används?", a: "Vi använder livsmedelssäkert fullfärgstryck — valfri logotyp, design eller grafik direkt på chokladen." },
       { q: "Passar reklamchoklad för mässor?", a: "Ja, små chokladkakor (5–10g) med logotyp är bland de populäraste reklamartiklarna på mässor." },
-      { q: "Hur snabbt kan reklamchoklad produceras?", a: "Standard produktion är 3–10 arbetsdagar. Expressbeställningar kan ordnas." },
+      { q: "Hur snabbt kan reklamchoklad produceras?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Finns anpassad förpackning?", a: "Ja, vi erbjuder helt anpassade förpackningar med din reklamdesign, logotyp och kontaktuppgifter." },
       { q: "Vad är minsta kvantitet?", a: "Minsta beställning är 50 stycken, passar även för mindre evenemang." },
     ],
@@ -118,7 +118,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Kan ni leverera till internationella kunder?", a: "Ja, vi levererar till över 30 länder, inklusive EU, UK, USA och Asien." },
       { q: "Kan jag lägga till ett personligt brev?", a: "Ja, varje present kan inkludera ett elegant utformat brev med ditt varumärke och personlig text." },
       { q: "Vilken budget passar för en kundpresent?", a: "Vi erbjuder lösningar för olika budgetar — från eleganta choklader till premium lyxpresentset." },
-      { q: "Hur snabbt kan beställningar förberedas?", a: "Standard produktion är 3–10 arbetsdagar. VIP-beställningar kan prioriteras." },
+      { q: "Hur snabbt kan beställningar förberedas?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
     ],
   },
   "konferens-choklad": {
@@ -131,7 +131,7 @@ export const svPages: Record<string, PageContent> = {
       "Små chokladkakor (5–10g) — perfekt för utdelning vid registrering",
       "Fullfärgstryck med konferenslogotyp eller temadesign",
       "Individuell förpackning med evenemangsprogram eller QR-kod",
-      "Snabb produktion — 3–10 arbetsdagar",
+      "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss.",
       "Minsta beställning från 50 st",
     ],
     body: `
@@ -146,7 +146,7 @@ export const svPages: Record<string, PageContent> = {
     faqs: [
       { q: "Vilka små chokladstorlekar finns för konferenser?", a: "Vi erbjuder choklad från 5g — perfekt för stora evenemang. Minsta beställning är 50 st." },
       { q: "Kan konferenslogotypen tryckas istället för företagslogotyp?", a: "Ja, vi kan trycka valfri design — konferenslogotyp, temagrafik eller QR-kod." },
-      { q: "Hur snabbt kan en konferensbeställning förberedas?", a: "Standard produktion är 3–10 arbetsdagar. Expressbeställningar kan ordnas." },
+      { q: "Hur snabbt kan en konferensbeställning förberedas?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Kan individuell förpackning med evenemangsinfo läggas till?", a: "Ja, vi erbjuder helt anpassade förpackningar med konferensprogram, datum eller QR-kod." },
       { q: "Vilka chokladsmaker finns?", a: "Vi erbjuder mjölk, mörk och vit premium belgisk choklad. Specialsmaker på begäran." },
     ],
@@ -178,7 +178,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Kan ett personligt hälsningskort läggas till?", a: "Ja, varje present kan inkludera ett personligt kort med ditt meddelande och medarbetarens namn." },
       { q: "Vilka presentset finns?", a: "Vi erbjuder allt från små chokladkakor till lyxiga presentlådor med pralinsorteringar." },
       { q: "Passar det för små team också?", a: "Ja, minsta beställning är 50 st, men vi kan erbjuda lösningar för mindre team." },
-      { q: "Hur tidigt bör jag beställa till jul?", a: "Vi rekommenderar att beställa minst 2–3 veckor före helgerna." },
+      { q: "Hur tidigt bör jag beställa till jul?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
     ],
   },
   "presenter-partners": {
@@ -208,7 +208,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Kan ni leverera till internationella partners?", a: "Ja, vi levererar till över 30 länder, inklusive EU, UK, USA och Asien." },
       { q: "Kan ett personligt brev läggas till?", a: "Ja, varje present kan inkludera ett elegant utformat brev med ditt varumärke." },
       { q: "Vilken budget passar för en partnerpresent?", a: "Vi erbjuder lösningar för olika budgetar — från eleganta choklader till premium lyxset." },
-      { q: "Hur snabbt kan beställningar förberedas?", a: "Standard produktion är 3–10 arbetsdagar. VIP-beställningar kan prioriteras." },
+      { q: "Hur snabbt kan beställningar förberedas?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
     ],
   },
   "chokladbok": {
@@ -240,7 +240,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Vad kan läggas i lådan?", a: "Inuti kan man placera en chokladmålning med tryck, fyllda praliner eller chokladkakor." },
       { q: "Vilka smaker finns?", a: "Klassiska — vit, mjölk och mörk choklad, samt specialsmaker: apelsin, jordgubb, karamell, honung, lime m.fl." },
       { q: "Passar det för boktävlingar?", a: "Ja, det är ett av de mest populära formaten för boktävlingar och läsfrämjande initiativ." },
-      { q: "Vad är minsta beställning?", a: "Minsta beställning är 50 st. Produktionstid 3–10 arbetsdagar." },
+      { q: "Vad är minsta beställning?", a: "Minsta beställning är 50 st. Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Kan lådan sparas som souvenir?", a: "Ja, magnetlåset gör det enkelt att öppna och stänga igen. Många mottagare sparar lådan som dekorativ souvenir." },
     ],
   },

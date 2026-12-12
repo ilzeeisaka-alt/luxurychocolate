@@ -127,21 +127,7 @@ const SeoLandingLayout = ({
               "value": "0",
               "currency": "EUR",
             },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 3,
-                "maxValue": 10,
-                "unitCode": "DAY",
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 1,
-                "maxValue": 3,
-                "unitCode": "DAY",
-              },
-            },
+
           },
         },
         "aggregateRating": {

@@ -73,7 +73,7 @@ const SokoladeVizitkarte = () => (
       "personalizēta šokolāde biznesa partneru sveikšanai",
       "reklāmas saldumi izstādēm un konferencēm",
       "šokolāde ar logo pasūtījums no 1 gabala",
-      "ātra korporatīvo dāvanu izgatavošana 3 darba dienās",
+      "korporatīvo dāvanu izgatavošana pēc vienošanās",
       "bezmaksas dizaina skices korporatīvajām dāvanām",
       "šokolāde ar logo",
       "personalizēta šokolāde",
@@ -87,7 +87,7 @@ const SokoladeVizitkarte = () => (
       { q: "Kāds ir minimālais pasūtījuma apjoms?", a: "Mēs pieņemam pasūtījumus sākot no 1 gabala, kas ir unikāls piedāvājums Latvijas tirgū." },
       { q: "Kāds ir šokolādes derīguma termiņš?", a: "Mūsu šokolādei derīguma termiņš ir no 6 līdz 12 mēnešiem, atkarībā no veida un pildījuma." },
       { q: "Vai var nodrukāt krāsainu logo?", a: "Jā, mēs izmantojam pilnkrāsu pārtikas druku, kas ļauj precīzi atveidot jūsu zīmola krāsas." },
-      { q: "Cik ilgā laikā tiek veikta piegāde?", a: "Standarta pasūtījumiem izpildes laiks ir no dažām darba dienām. Lielākiem apjomiem termiņi tiek saskaņoti individuāli." },
+      { q: "Cik ilgā laikā tiek veikta piegāde?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
     ]}
     productImage="https://cdn.marblism.com/AMOB4Ctj6le.webp"
     lang="lv"

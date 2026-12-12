@@ -2,7 +2,7 @@
 
 export const plQuickFacts = {
   heading: "Dlaczego warto nas wybrać",
-  facts: ["Minimalne zamówienie: od 50 szt.", "Produkcja: 3–10 dni roboczych", "Premium belgijska czekolada", "Indywidualny projekt z Twoim logo"],
+  facts: ["Minimalne zamówienie: od 50 szt.", "Produkcja i dostawa po uzgodnieniu. W przypadku bardzo pilnych zamówień możliwa jest również produkcja i dostawa w ciągu jednego dnia — prosimy uzgodnić możliwość z nami.", "Premium belgijska czekolada", "Indywidualny projekt z Twoim logo"],
 };
 
 export const plClientExamples = {
@@ -14,7 +14,7 @@ export const plClientExamples = {
 export const plHowToOrder = {
   heading: "Jak zamówić spersonalizowaną czekoladę",
   steps: ["Wyślij swoje logo lub pomysł", "Stworzymy projekt do podglądu", "Zatwierdź projekt", "Produkujemy i dostarczamy"],
-  footer: "⏱ Produkcja: <strong>3–10 dni roboczych</strong>",
+  footer: "Produkcja i dostawa po uzgodnieniu. W przypadku bardzo pilnych zamówień możliwa jest również produkcja i dostawa w ciągu jednego dnia — prosimy uzgodnić możliwość z nami.",
   srOnly: "Jak zamówić: 1) Wyślij logo, 2) Stworzymy podgląd projektu, 3) Zatwierdź, 4) Produkujemy i dostarczamy.",
 };
 
@@ -27,7 +27,7 @@ export const plTrust = {
     { quote: "Luxury Chocolate pomogło nam stworzyć niezapomniany prezent firmowy. Bardzo profesjonalne podejście.", author: "Mārtiņš B.", company: "Tech Solutions" },
     { quote: "Trzeci rok zamawiamy czekolady z naszym logo — zawsze najwyższa jakość.", author: "Ieva L.", company: "Baltic Events" },
   ],
-  guarantees: ["Gwarancja jakości", "Certyfikowana produkcja", "Dostawa na cały świat", "Realizacja w ciągu 14 dni"],
+  guarantees: ["Gwarancja jakości", "Certyfikowana produkcja", "Dostawa na cały świat", "Produkcja i dostawa po uzgodnieniu"],
 };
 
 export const plProducts = {
@@ -45,7 +45,7 @@ export const plFaqContent = {
   heading: "Najczęściej zadawane pytania",
   items: [
     { q: "Jakie jest minimalne zamówienie na spersonalizowaną czekoladę?", a: "Minimalne zamówienie to 50 sztuk. To wygodna ilość zarówno na mniejsze wydarzenia, jak i duże kampanie firmowe." },
-    { q: "Jak długo trwa produkcja czekolady z logo?", a: "Standardowy czas produkcji to 3–10 dni roboczych od zatwierdzenia projektu. Możliwe są zamówienia ekspresowe." },
+    { q: "Jak długo trwa produkcja czekolady z logo?", a: "Produkcja i dostawa po uzgodnieniu. W przypadku bardzo pilnych zamówień możliwa jest również produkcja i dostawa w ciągu jednego dnia — prosimy uzgodnić możliwość z nami." },
     { q: "Jakiej jakości czekolada jest używana?", a: "Używamy wyłącznie premium belgijskiej czekolady — mlecznej, gorzkiej i białej od certyfikowanych producentów." },
     { q: "Czy mogę zamówić czekoladę z pełnokolorowym nadrukiem?", a: "Tak, oferujemy pełnokolorowy nadruk bezpośrednio na powierzchni czekolady — Twoje logo, projekt lub dowolny motyw graficzny. Nadruk jest bezpieczny dla żywności." },
     { q: "Na jakie wydarzenia nadaje się czekolada firmowa?", a: "Spersonalizowana czekolada jest idealna na konferencje, targi, spotkania z klientami, prezenty świąteczne, jubileusze firm i gościnność VIP." },

@@ -27,7 +27,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "How is the logo printed on the chocolate?", a: "The logo is printed with food-safe full-color printing directly on the chocolate surface. The print is tasteless and completely safe." },
       { q: "What chocolate shapes are available?", a: "We offer classic bars, pralines, medallions, and custom shapes. Each can feature your logo." },
       { q: "What is the minimum order?", a: "The minimum order is 50 pieces — suitable for both small events and large campaigns." },
-      { q: "How long does production take?", a: "Standard production time is 3–10 business days from design approval." },
+      { q: "How long does production take?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Can I add personalized packaging?", a: "Yes, we offer fully customized packaging with your branding — boxes, ribbons, and wrapping." },
     ],
   },
@@ -54,7 +54,7 @@ export const enPages: Record<string, PageContent> = {
     cta: "Order Christmas chocolate gifts",
     keywords: ["Christmas corporate chocolate", "holiday chocolate gifts", "Christmas gifts for clients", "corporate Christmas gifts with logo", "festive chocolate", "branded Christmas chocolate"],
     faqs: [
-      { q: "When should I order Christmas chocolates?", a: "We recommend ordering at least 2–3 weeks before Christmas to ensure timely delivery." },
+      { q: "When should I order Christmas chocolates?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Are festive themed designs available?", a: "Yes, we offer ready-made festive designs or can create a custom design to match your branding." },
       { q: "Can I order advent calendars with a logo?", a: "Yes, personalized advent calendars are one of our most popular holiday products." },
       { q: "Is delivery available outside Latvia?", a: "Yes, we deliver to over 30 countries worldwide, including all EU countries." },
@@ -71,7 +71,7 @@ export const enPages: Record<string, PageContent> = {
       "Full-color printing on chocolate — any design",
       "Perfectly suited for exhibitions, conferences, and presentations",
       "Individual packaging with your promotional materials",
-      "Fast production — 3–10 business days",
+      "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.",
       "Food-safe printing from a certified facility",
     ],
     body: `
@@ -86,7 +86,7 @@ export const enPages: Record<string, PageContent> = {
     faqs: [
       { q: "What type of printing is used?", a: "We use full-color food-safe printing — any logo, design, or graphic motif can be printed directly on the chocolate." },
       { q: "Is promotional chocolate suitable for exhibitions?", a: "Yes, small chocolate bars (5–10g) with a logo are one of the most popular promo products at exhibitions and conferences." },
-      { q: "How quickly can promotional chocolate be made?", a: "Standard production is 3–10 business days. Rush orders can be accommodated." },
+      { q: "How quickly can promotional chocolate be made?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Is custom packaging available?", a: "Yes, we offer fully customized packaging with your promotional design, logo, and contact information." },
       { q: "What is the minimum quantity?", a: "The minimum order is 50 pieces, suitable for small events as well." },
     ],
@@ -118,7 +118,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "Can you deliver to international clients?", a: "Yes, we deliver to over 30 countries worldwide, including EU, UK, USA, and Asia." },
       { q: "Can I add a personalized letter?", a: "Yes, each gift can include an elegantly designed letter with your company branding and personalized text." },
       { q: "What is a suitable budget for a client gift?", a: "We offer solutions for various budgets — from small elegant chocolates to premium luxury gift sets." },
-      { q: "How quickly can orders be prepared?", a: "Standard production is 3–10 business days. VIP orders can be processed with priority." },
+      { q: "How quickly can orders be prepared?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
     ],
   },
   "conference-chocolate": {
@@ -131,7 +131,7 @@ export const enPages: Record<string, PageContent> = {
       "Small chocolate bars (5–10g) — perfect for registration distribution",
       "Full-color printing with conference logo or themed design",
       "Individual packaging with event program or QR code",
-      "Fast production — 3–10 business days",
+      "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.",
       "Minimum order from 50 pcs — suitable for any event size",
     ],
     body: `
@@ -146,7 +146,7 @@ export const enPages: Record<string, PageContent> = {
     faqs: [
       { q: "What small chocolate sizes are available for conferences?", a: "We offer chocolates from 5g — perfect for distribution at large events. Minimum order is 50 pcs." },
       { q: "Can the conference logo be printed instead of a company logo?", a: "Yes, we can print any design — conference logo, themed graphics, or even a QR code." },
-      { q: "How quickly can a conference order be prepared?", a: "Standard production is 3–10 business days. Rush orders are available." },
+      { q: "How quickly can a conference order be prepared?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Can individual packaging with event info be added?", a: "Yes, we offer fully customized packaging — with the conference program, date, or QR code." },
       { q: "What chocolate flavors are available?", a: "We offer milk, dark, and white premium Belgian chocolate. Special flavors are available on request." },
     ],
@@ -178,7 +178,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "Can a personalized greeting card be added?", a: "Yes, each gift can include a personalized card with your message and the employee's name." },
       { q: "What gift sets are available?", a: "We offer everything from small chocolate bars to luxury gift boxes with praline assortments and personalized packaging." },
       { q: "Is it suitable for small teams too?", a: "Yes, the minimum order is 50 pcs, but we can offer solutions for smaller teams as well." },
-      { q: "How early should I order for Christmas?", a: "We recommend ordering at least 2–3 weeks before the holidays to ensure timely delivery." },
+      { q: "How early should I order for Christmas?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
     ],
   },
   "partner-gifts": {
@@ -208,7 +208,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "Can you deliver to international partners?", a: "Yes, we deliver to over 30 countries worldwide, including EU, UK, USA, and Asia." },
       { q: "Can a personalized letter be added?", a: "Yes, each gift can include an elegantly designed letter with your company branding and personalized text." },
       { q: "What is a suitable budget for a partner gift?", a: "We offer solutions for various budgets — from small elegant chocolates to premium luxury gift sets." },
-      { q: "How quickly can orders be prepared?", a: "Standard production is 3–10 business days. VIP orders can be processed with priority." },
+      { q: "How quickly can orders be prepared?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
     ],
   },
   "chocolate-book-box": {
@@ -240,7 +240,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "What can be placed inside the box?", a: "Inside you can place a chocolate painting with detailed print, filled chocolate pralines or chocolate bars — content is tailored to your event or purpose." },
       { q: "What flavors are available?", a: "We offer classic — white, milk and dark chocolate, as well as special flavors: orange, strawberry, caramel, honey, lime and more." },
       { q: "Is it suitable for book competitions and libraries?", a: "Yes, this is one of the most popular formats for book and reading promotion initiatives — it serves as both a prize and a keepsake." },
-      { q: "What is the minimum order?", a: "Minimum order is 50 pcs. Production time is 3–10 business days from design approval." },
+      { q: "What is the minimum order?", a: "Minimum order is 50 pcs. Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Can the box be kept as a keepsake?", a: "Yes, the magnetic closure allows easy reopening and resealing. Many recipients keep the box as a decorative keepsake." },
     ],
   },
@@ -254,7 +254,7 @@ export const enPages: Record<string, PageContent> = {
       "Logo chocolate — classic bars and pralines with direct printing on chocolate",
       "Personalized cookies, macarons and cupcakes with your brand design",
       "Fortune cookies with custom messages — an interactive marketing tool",
-      "Design mockup within 24 hours, production from 3 business days",
+      "Design mockup within 24 hours. Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.",
       "Minimum order from 50 pcs — suitable for any event size",
       "Safe delivery with temperature-resistant packaging across the Baltics",
     ],
@@ -267,7 +267,7 @@ export const enPages: Record<string, PageContent> = {
     cta: "Order personalized sweets for your stand",
     keywords: ["exhibition stand chocolate", "personalized sweets for conferences", "branded chocolate events", "trade show marketing sweets", "logo cookies", "fortune cookies branding", "macarons with logo", "cupcakes exhibitions", "lead generation exhibition"],
     faqs: [
-      { q: "How early should I order before the exhibition?", a: "We recommend contacting us at least 2–3 weeks in advance. For urgent cases, we can handle faster orders." },
+      { q: "How early should I order before the exhibition?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "What is the minimum order?", a: "Depends on product type. Logo chocolate is available from 50–100 units." },
       { q: "Won't the sweets melt in a warm exhibition hall?", a: "We use special temperature-resistant packaging and provide storage recommendations for your stand." },
       { q: "Can you personalize the packaging too?", a: "Yes, we offer direct printing on sweets as well as fully customized boxes, labels and ribbons in your brand colors." },

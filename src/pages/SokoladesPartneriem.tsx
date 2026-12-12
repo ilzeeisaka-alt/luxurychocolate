@@ -31,7 +31,7 @@ const SokoladesPartneriem = () => (
       { q: "Vai var piegādāt starptautiskiem partneriem?", a: "Jā, mēs piegādājam uz vairāk nekā 30 valstīm visā pasaulē, ieskaitot ES, UK, ASV un Āziju." },
       { q: "Vai var pievienot personalizētu vēstuli?", a: "Jā, katrai dāvanai var pievienot eleganti noformētu vēstuli ar Jūsu uzņēmuma brendingu un personalizētu tekstu." },
       { q: "Kāds ir piemērots budžets partneru dāvanai?", a: "Piedāvājam risinājumus dažādiem budžetiem — no nelielām elegantām šokolādēm līdz premium luksus komplektiem." },
-      { q: "Cik ātri var sagatavot pasūtījumu?", a: "Standarta izgatavošana ir 3–10 darba dienas. VIP pasūtījumiem iespējama prioritāra apstrāde." },
+      { q: "Cik ātri var sagatavot pasūtījumu?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
     ]}
   />
 );

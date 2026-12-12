@@ -12,7 +12,7 @@ const SokoladesIzstadem = () => (
       "Šokolāde ar logo — klasiskas tāfelītes un pralinē ar tiešo druku uz šokolādes",
       "Personalizēti cepumi, makarūni un kapkeiki ar Jūsu zīmola dizainu",
       "Laimes cepumi ar individuāliem vēstījumiem — interaktīvs mārketinga rīks",
-      "Dizaina maketa izstrāde 24 stundu laikā, ražošana no 3 darba dienām",
+      "Dizaina maketa izstrāde 24 stundu laikā. Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
       "Minimālais pasūtījums no 50 gab. — piemērots jebkura lieluma pasākumam",
       "Droša piegāde ar temperatūras noturīgu iepakojumu visā Baltijā",
     ]}
@@ -32,7 +32,7 @@ const SokoladesIzstadem = () => (
       "konferenču stenda saldumi", "premium saldumi biznesa pasākumiem"
     ]}
     faqs={[
-      { q: "Cik laicīgi jāveic pasūtījums pirms izstādes?", a: "Iesakām sazināties vismaz 2–3 nedēļas iepriekš. Steidzamos gadījumos spējam apstrādāt arī ātrākus pasūtījumus." },
+      { q: "Cik laicīgi jāveic pasūtījums pirms izstādes?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Kāds ir minimālais pasūtījuma apjoms?", a: "Atkarīgs no produkta veida. Šokolāde ar logo pieejama no 50–100 vienībām." },
       { q: "Vai saldumi neizkusīs karstā izstāžu zālē?", a: "Izmantojam speciālu temperatūras noturīgu iepakojumu un sniedzam rekomendācijas uzglabāšanai stendā." },
       { q: "Vai var personalizēt arī iepakojumu?", a: "Jā, piedāvājam gan tiešo druku uz saldumiem, gan pilnībā pielāgotas kārbiņas, etiķetes un lentītes Jūsu zīmola krāsās." },

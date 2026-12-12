@@ -100,8 +100,8 @@ const Paldies = () => {
             },
             {
               n: "02",
-              title: "Ražošana 3 dienās",
-              text: "Mūsu meistari ar rokām gatavo katru šokolādi no Belcolade un Callebaut.",
+              title: "Izgatavošana pēc vienošanās",
+              text: "Mūsu meistari ar rokām gatavo katru šokolādi no Belcolade un Callebaut. Izgatavošana un piegāde pēc vienošanās; ļoti steidzami iespējama arī vienas dienas laikā, saskaņojot ar mums.",
             },
             {
               n: "03",

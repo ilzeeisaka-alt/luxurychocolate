@@ -24,39 +24,39 @@ const addNewLangs = <T>(base: Record<OldLang, T>): Record<Lang, T> => {
 export const quickFacts: Record<Lang, { heading: string; facts: string[] }> = addNewLangs({
   lv: {
     heading: "Kāpēc izvēlēties mūs",
-    facts: ["Šokolāde ar logo pasūtījums no 1 gabala", "Ātra korporatīvo dāvanu izgatavošana 3 darba dienās", "Premium Beļģu šokolāde (Barry Callebaut)", "Bezmaksas dizaina skices korporatīvajām dāvanām"],
+    facts: ["Šokolāde ar logo pasūtījums no 1 gabala", "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.", "Premium Beļģu šokolāde (Barry Callebaut)", "Bezmaksas dizaina skices korporatīvajām dāvanām"],
   },
   en: {
     heading: "Why choose us",
-    facts: ["Minimum order: from 50 pcs", "Production: 3–10 business days", "Premium Belgian chocolate", "Custom design with your logo"],
+    facts: ["Minimum order: from 50 pcs", "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.", "Premium Belgian chocolate", "Custom design with your logo"],
   },
   ru: {
     heading: "Почему выбирают нас",
-    facts: ["Минимальный заказ: от 50 шт.", "Изготовление: 3–10 рабочих дней", "Премиум бельгийский шоколад", "Индивидуальный дизайн с вашим логотипом"],
+    facts: ["Минимальный заказ: от 50 шт.", "Изготовление и доставка по согласованию. Для очень срочных заказов возможны изготовление и доставка за один день — пожалуйста, согласуйте возможность с нами.", "Премиум бельгийский шоколад", "Индивидуальный дизайн с вашим логотипом"],
   },
   et: {
     heading: "Miks valida meid",
-    facts: ["Minimaalne tellimus: alates 50 tk", "Tootmine: 3–10 tööpäeva", "Premium Belgia šokolaad", "Individuaalne disain teie logoga"],
+    facts: ["Minimaalne tellimus: alates 50 tk", "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega.", "Premium Belgia šokolaad", "Individuaalne disain teie logoga"],
   },
   lt: {
     heading: "Kodėl rinktis mus",
-    facts: ["Minimalus užsakymas: nuo 50 vnt.", "Gamyba: 3–10 darbo dienų", "Premium belgiškas šokoladas", "Individualus dizainas su jūsų logotipu"],
+    facts: ["Minimalus užsakymas: nuo 50 vnt.", "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.", "Premium belgiškas šokoladas", "Individualus dizainas su jūsų logotipu"],
   },
   sv: {
     heading: "Varför välja oss",
-    facts: ["Minsta beställning: från 50 st", "Produktion: 3–10 arbetsdagar", "Premium belgisk choklad", "Anpassad design med din logotyp"],
+    facts: ["Minsta beställning: från 50 st", "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss.", "Premium belgisk choklad", "Anpassad design med din logotyp"],
   },
   no: {
     heading: "Hvorfor velge oss",
-    facts: ["Minste bestilling: fra 50 stk", "Produksjon: 3–10 virkedager", "Premium belgisk sjokolade", "Individuell design med din logo"],
+    facts: ["Minste bestilling: fra 50 stk", "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.", "Premium belgisk sjokolade", "Individuell design med din logo"],
   },
   fi: {
     heading: "Miksi valita meidät",
-    facts: ["Minimitilaus: alkaen 50 kpl", "Tuotanto: 3–10 arkipäivää", "Premium belgialainen suklaa", "Yksilöllinen suunnittelu logollasi"],
+    facts: ["Minimitilaus: alkaen 50 kpl", "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä.", "Premium belgialainen suklaa", "Yksilöllinen suunnittelu logollasi"],
   },
   da: {
     heading: "Hvorfor velge oss",
-    facts: ["Minste bestilling: fra 50 stk", "Produksjon: 3–10 virkedager", "Premium belgisk sjokolade", "Individuell design med din logo"],
+    facts: ["Minste bestilling: fra 50 stk", "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.", "Premium belgisk sjokolade", "Individuell design med din logo"],
   },
 });
 
@@ -76,55 +76,55 @@ export const howToOrder: Record<Lang, { heading: string; steps: string[]; footer
   lv: {
     heading: "Kā pasūtīt personalizētās šokolādes",
     steps: ["Atsūtiet savu logo vai ideju", "Mēs izveidosim dizaina paraugu", "Apstipriniet dizainu", "Mēs izgatavosim un piegādāsim"],
-    footer: "⏱ Izgatavošana: <strong>3–10 darba dienas</strong>",
+    footer: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
     srOnly: "Kā pasūtīt personalizētās šokolādes: 1) Atsūtiet savu logo vai ideju, 2) Mēs izveidosim dizaina paraugu, 3) Apstipriniet dizainu, 4) Mēs izgatavosim un piegādāsim.",
   },
   en: {
     heading: "How to order personalized chocolate",
     steps: ["Send your logo or idea", "We'll create a design preview", "Approve the design", "We produce and deliver"],
-    footer: "⏱ Production: <strong>3–10 business days</strong>",
+    footer: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.",
     srOnly: "How to order personalized chocolate: 1) Send your logo, 2) We create a design preview, 3) Approve the design, 4) We produce and deliver.",
   },
   ru: {
     heading: "Как заказать персонализированный шоколад",
     steps: ["Отправьте свой логотип или идею", "Мы создадим макет дизайна", "Утвердите дизайн", "Мы изготовим и доставим"],
-    footer: "⏱ Изготовление: <strong>3–10 рабочих дней</strong>",
+    footer: "Изготовление и доставка по согласованию. Для очень срочных заказов возможны изготовление и доставка за один день — пожалуйста, согласуйте возможность с нами.",
     srOnly: "Как заказать: 1) Отправьте логотип, 2) Мы создадим макет, 3) Утвердите дизайн, 4) Мы изготовим и доставим.",
   },
   et: {
     heading: "Kuidas tellida personaliseeritud šokolaadi",
     steps: ["Saatke oma logo või idee", "Loome disaini eelvaate", "Kinnitage disain", "Toodame ja tarnime"],
-    footer: "⏱ Tootmine: <strong>3–10 tööpäeva</strong>",
+    footer: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega.",
     srOnly: "Kuidas tellida: 1) Saatke logo, 2) Loome disaini eelvaate, 3) Kinnitage disain, 4) Toodame ja tarnime.",
   },
   lt: {
     heading: "Kaip užsakyti personalizuotą šokoladą",
     steps: ["Atsiųskite savo logotipą ar idėją", "Sukursime dizaino peržiūrą", "Patvirtinkite dizainą", "Pagaminsime ir pristatysime"],
-    footer: "⏱ Gamyba: <strong>3–10 darbo dienų</strong>",
+    footer: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.",
     srOnly: "Kaip užsakyti: 1) Atsiųskite logotipą, 2) Sukursime dizaino peržiūrą, 3) Patvirtinkite dizainą, 4) Pagaminsime ir pristatysime.",
   },
   sv: {
     heading: "Hur man beställer personlig choklad",
     steps: ["Skicka din logotyp eller idé", "Vi skapar en designförhandsvisning", "Godkänn designen", "Vi producerar och levererar"],
-    footer: "⏱ Produktion: <strong>3–10 arbetsdagar</strong>",
+    footer: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss.",
     srOnly: "Hur man beställer: 1) Skicka logotyp, 2) Vi skapar designförhandsvisning, 3) Godkänn, 4) Vi producerar och levererar.",
   },
   no: {
     heading: "Hvordan bestille personlig sjokolade",
     steps: ["Send din logo eller idé", "Vi lager en designforhåndsvisning", "Godkjenn designet", "Vi produserer og leverer"],
-    footer: "⏱ Produksjon: <strong>3–10 virkedager</strong>",
+    footer: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.",
     srOnly: "Hvordan bestille: 1) Send logo, 2) Vi lager designforhåndsvisning, 3) Godkjenn, 4) Vi produserer og leverer.",
   },
   fi: {
     heading: "Miten tilata personoitua suklaata",
     steps: ["Lähetä logosi tai ideasi", "Luomme suunnitelman esikatselun", "Hyväksy suunnitelma", "Valmistamme ja toimitamme"],
-    footer: "⏱ Tuotanto: <strong>3–10 arkipäivää</strong>",
+    footer: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä.",
     srOnly: "Miten tilata: 1) Lähetä logo, 2) Luomme esikatselun, 3) Hyväksy, 4) Valmistamme ja toimitamme.",
   },
   da: {
     heading: "Hvordan bestille personlig sjokolade",
     steps: ["Send din logo eller idé", "Vi lager en designforhåndsvisning", "Godkjenn designet", "Vi produserer og leverer"],
-    footer: "⏱ Produksjon: <strong>3–10 virkedager</strong>",
+    footer: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.",
     srOnly: "Hvordan bestille: 1) Send logo, 2) Vi lager designforhåndsvisning, 3) Godkjenn, 4) Vi produserer og leverer.",
   },
 });
@@ -139,7 +139,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate palīdzēja mums radīt neaizmirstamu korporatīvo dāvanu. Ļoti profesionāla pieeja.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Jau trešo gadu pasūtām šokolādes ar mūsu logo — vienmēr augstākajā līmenī.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Kvalitātes garantija", "Sertificēta ražotne", "Piegāde visā pasaulē", "Izpilde 14 dienu laikā"],
+    guarantees: ["Kvalitātes garantija", "Sertificēta ražotne", "Piegāde visā pasaulē", "Izgatavošana un piegāde pēc vienošanās"],
   },
   en: {
     heading: "Why clients trust us",
@@ -150,7 +150,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate helped us create an unforgettable corporate gift. Very professional approach.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Third year ordering chocolates with our logo — always top quality.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Quality guarantee", "Certified facility", "Worldwide delivery", "Fulfillment within 14 days"],
+    guarantees: ["Quality guarantee", "Certified facility", "Worldwide delivery", "Production and delivery by agreement"],
   },
   ru: {
     heading: "Почему нам доверяют",
@@ -161,7 +161,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate помог нам создать незабываемый корпоративный подарок. Очень профессиональный подход.", author: "Мартиньш Б.", company: "Tech Solutions" },
       { quote: "Третий год заказываем шоколад с нашим логотипом — всегда на высшем уровне.", author: "Иева Л.", company: "Baltic Events" },
     ],
-    guarantees: ["Гарантия качества", "Сертифицированное производство", "Доставка по всему миру", "Выполнение в течение 14 дней"],
+    guarantees: ["Гарантия качества", "Сертифицированное производство", "Доставка по всему миру", "Изготовление и доставка по согласованию"],
   },
   et: {
     heading: "Miks kliendid usaldavad meid",
@@ -172,7 +172,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate aitas meil luua unustamatu korporatiivkingituse. Väga professionaalne lähenemine.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Kolmandat aastat tellime šokolaadi meie logoga — alati tipptasemel.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Kvaliteedigarantii", "Sertifitseeritud tootmine", "Tarne üle maailma", "Täitmine 14 päeva jooksul"],
+    guarantees: ["Kvaliteedigarantii", "Sertifitseeritud tootmine", "Tarne üle maailma", "Valmistamine ja tarne kokkuleppel"],
   },
   lt: {
     heading: "Kodėl klientai mumis pasitiki",
@@ -183,7 +183,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate padėjo mums sukurti neužmirštamą korporatyvinę dovaną. Labai profesionalus požiūris.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Trečius metus užsakome šokoladą su mūsų logotipu — visada aukščiausio lygio.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Kokybės garantija", "Sertifikuota gamykla", "Pristatymas visame pasaulyje", "Įvykdymas per 14 dienų"],
+    guarantees: ["Kokybės garantija", "Sertifikuota gamykla", "Pristatymas visame pasaulyje", "Gamyba ir pristatymas pagal susitarimą"],
   },
   sv: {
     heading: "Varför kunderna litar på oss",
@@ -194,7 +194,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate hjälpte oss skapa en oförglömlig företagspresent.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Tredje året vi beställer — alltid toppkvalitet.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Kvalitetsgaranti", "Certifierad produktion", "Leverans världen över", "Leverans inom 14 dagar"],
+    guarantees: ["Kvalitetsgaranti", "Certifierad produktion", "Leverans världen över", "Produktion och leverans enligt överenskommelse"],
   },
   no: {
     heading: "Hvorfor kundene stoler på oss",
@@ -205,7 +205,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate hjalp oss med en uforglemmelig bedriftsgave.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Tredje året vi bestiller — alltid topp kvalitet.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Kvalitetsgaranti", "Sertifisert produksjon", "Levering over hele verden", "Levering innen 14 dager"],
+    guarantees: ["Kvalitetsgaranti", "Sertifisert produksjon", "Levering over hele verden", "Produksjon og levering etter avtale"],
   },
   fi: {
     heading: "Miksi asiakkaat luottavat meihin",
@@ -216,7 +216,7 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate auttoi luomaan unohtumattoman yrityslahjan.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Kolmatta vuotta tilaamme — aina huippulaatua.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Laatutakuu", "Sertifioitu tuotanto", "Toimitus maailmanlaajuisesti", "Toimitus 14 päivän kuluessa"],
+    guarantees: ["Laatutakuu", "Sertifioitu tuotanto", "Toimitus maailmanlaajuisesti", "Tuotanto ja toimitus sopimuksen mukaan"],
   },
   da: {
     heading: "Hvorfor kundene stoler på oss",
@@ -227,14 +227,14 @@ export const trust: Record<Lang, { heading: string; stats: { value: string; labe
       { quote: "Luxury Chocolate hjalp oss med en uforglemmelig bedriftsgave.", author: "Mārtiņš B.", company: "Tech Solutions" },
       { quote: "Tredje året vi bestiller — alltid topp kvalitet.", author: "Ieva L.", company: "Baltic Events" },
     ],
-    guarantees: ["Kvalitetsgaranti", "Sertifisert produksjon", "Levering over hele verden", "Levering innen 14 dager"],
+    guarantees: ["Kvalitetsgaranti", "Sertifisert produksjon", "Levering over hele verden", "Produksjon og levering etter avtale"],
   },
 });
 
 export const products: Record<Lang, { heading: string; subtitle: string; items: { title: string; description: string; alt: string }[] }> = addNewLangs({
   lv: {
     heading: "Mūsu piedāvājums: No personalizētām šokolādes tāfelītēm līdz dāvanu komplektiem",
-    subtitle: "Katrs produkts tiek pielāgots Jūsu zīmolam — no dizaina līdz garšai. Pasūtījumi no 1 gabala, ātra izgatavošana 3–10 darba dienās.",
+    subtitle: "Katrs produkts tiek pielāgots Jūsu zīmolam — no dizaina līdz garšai. Pasūtījumi no 1 gabala. Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
     items: [
       { title: "Šokolādes tāfelītes", description: "Personalizētas šokolādes tāfelītes ar Jūsu uzņēmuma logo — ideālas viesnīcu viesiem un biznesa tikšanām.", alt: "Personalizēta beļģu šokolāde ar uzņēmuma logo — dāvana klientiem" },
       { title: "Dāvanu komplekti", description: "Beļģu šokolādes dāvanu komplekti ar piegādi visā Latvijā — premium dāvanu grozi ar personalizētu dizainu.", alt: "Ekskluzīva dāvanu kaste 'Chocolate Book' ar magnētisko aizdari" },
@@ -328,7 +328,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Biežāk uzdotie jautājumi",
     items: [
       { q: "Kāds ir minimālais pasūtījums personalizētām šokolādēm?", a: "Minimālais pasūtījums ir no 50 gab. Taču šokolāde ar logo pasūtījums iespējams jau no 1 gabala — ideāli prototipēšanai vai ekskluzīvām dāvanām." },
-      { q: "Cik ātra ir korporatīvo dāvanu izgatavošana?", a: "Ātra korporatīvo dāvanu izgatavošana 3 darba dienās ir mūsu standarts. Pilns izpildes cikls — 3–10 darba dienas no dizaina apstiprināšanas brīža." },
+      { q: "Cik ātra ir korporatīvo dāvanu izgatavošana?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Kāda kvalitātes šokolāde tiek izmantota?", a: "Mēs izmantojam tikai premium Beļģu šokolādi — piena, tumšo un balto šokolādi no sertificētām ražotnēm (Barry Callebaut)." },
       { q: "Vai ir iespējams pasūtīt šokolādes ar pilnkrāsu apdruku?", a: "Jā, mēs piedāvājam pilnkrāsu apdruku tieši uz šokolādes virsmas — Jūsu logo, dizains vai jebkurš grafisks motīvs. Ideāli piemērots šokolādes vizītkartēm ar uzņēmuma apdruku un individuāla dizaina šokolādes dekoriem desertiem." },
       { q: "Kādiem pasākumiem piemērotas korporatīvās šokolādes?", a: "Reklāmas saldumi izstādēm un konferencēm, ekskluzīvas korporatīvās dāvanas klientiem ar logo, personalizēta šokolāde biznesa partneru sveikšanai, oriģinālas dāvanas sadarbības partneriem svētkos, personalizētas konfekšu kastes uzņēmuma jubilejai un maza šokolāde ar logo pie kafijas." },
@@ -341,7 +341,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Frequently asked questions",
     items: [
       { q: "What is the minimum order for personalized chocolates?", a: "The minimum order is 50 pieces. This is a convenient quantity for both smaller events and large corporate campaigns." },
-      { q: "How long does it take to produce chocolate with a logo?", a: "Standard production time is 3–10 business days from design approval. Rush orders are available." },
+      { q: "How long does it take to produce chocolate with a logo?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "What quality chocolate is used?", a: "We use only premium Belgian chocolate — milk, dark, and white chocolate from certified facilities." },
       { q: "Can I order chocolates with full-color printing?", a: "Yes, we offer full-color printing directly on the chocolate surface — your logo, design, or any graphic motif. The print is food-safe." },
       { q: "What events are corporate chocolates suitable for?", a: "Personalized chocolates are ideal for conferences, exhibitions, client meetings, Christmas gifts, company anniversaries, product presentations, and VIP hospitality." },
@@ -352,7 +352,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Часто задаваемые вопросы",
     items: [
       { q: "Какой минимальный заказ для персонализированного шоколада?", a: "Минимальный заказ от 50 штук. Это удобный объём как для небольших мероприятий, так и для крупных корпоративных кампаний." },
-      { q: "Сколько времени занимает изготовление шоколада с логотипом?", a: "Стандартный срок изготовления — 3–10 рабочих дней с момента утверждения дизайна. Возможны срочные заказы." },
+      { q: "Сколько времени занимает изготовление шоколада с логотипом?", a: "Изготовление и доставка по согласованию. Для очень срочных заказов возможны изготовление и доставка за один день — пожалуйста, согласуйте возможность с нами." },
       { q: "Какой шоколад используется?", a: "Мы используем только премиум бельгийский шоколад — молочный, тёмный и белый от сертифицированных производителей." },
       { q: "Можно заказать шоколад с полноцветной печатью?", a: "Да, мы предлагаем полноцветную печать прямо на поверхности шоколада — логотип, дизайн или любой графический мотив. Печать пищевая безопасная." },
       { q: "Для каких мероприятий подходит корпоративный шоколад?", a: "Персонализированный шоколад идеален для конференций, выставок, встреч с клиентами, рождественских подарков, юбилеев компании и VIP-гостеприимства." },
@@ -363,7 +363,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Korduma kippuvad küsimused",
     items: [
       { q: "Milline on minimaalne tellimus personaliseeritud šokolaadile?", a: "Minimaalne tellimus on 50 tükki. See on mugav kogus nii väiksematele üritustele kui ka suurtele korporatiivkampaaniatele." },
-      { q: "Kui kaua võtab šokolaadi logoga tootmine aega?", a: "Standardne tootmisaeg on 3–10 tööpäeva alates disaini kinnitamisest. Kiireloomulised tellimused on võimalikud." },
+      { q: "Kui kaua võtab šokolaadi logoga tootmine aega?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
       { q: "Millist kvaliteeti šokolaadi kasutatakse?", a: "Kasutame ainult premium Belgia šokolaadi — piima, tumedat ja valget šokolaadi sertifitseeritud tootmisüksustest." },
       { q: "Kas saan tellida šokolaadi täisvärvilise trükiga?", a: "Jah, pakume täisvärvilist trükki otse šokolaadi pinnale — teie logo, disain või mis tahes graafiline motiiv. Trükk on toiduohutu." },
       { q: "Millistele üritustele sobivad korporatiivšokolaadid?", a: "Personaliseeritud šokolaadid sobivad konverentsidele, messidele, klientide kohtumistele, jõulukingitusteks, ettevõtte juubelitele ja VIP-külalislahkusele." },
@@ -374,7 +374,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Dažniausiai užduodami klausimai",
     items: [
       { q: "Koks minimalus užsakymas personalizuotam šokoladui?", a: "Minimalus užsakymas — 50 vnt. Tai patogus kiekis tiek mažesniems renginiams, tiek didelėms korporatyvinėms kampanijoms." },
-      { q: "Kiek laiko užtrunka šokolado su logotipu gamyba?", a: "Standartinis gamybos laikas — 3–10 darbo dienų nuo dizaino patvirtinimo. Galimi skubūs užsakymai." },
+      { q: "Kiek laiko užtrunka šokolado su logotipu gamyba?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Kokios kokybės šokoladas naudojamas?", a: "Naudojame tik premium belgišką šokoladą — pieninį, tamsų ir baltą iš sertifikuotų gamyklų." },
       { q: "Ar galiu užsakyti šokoladą su pilnos spalvos spauda?", a: "Taip, siūlome pilnos spalvos spaudą tiesiog ant šokolado paviršiaus — jūsų logotipas, dizainas ar bet koks grafinis motyvas. Spauda yra maistui saugi." },
       { q: "Kokiems renginiams tinka korporatyvinis šokoladas?", a: "Personalizuotas šokoladas idealus konferencijoms, parodoms, susitikimams su klientais, kalėdinėms dovanoms, įmonės jubiliejams ir VIP svetingumui." },
@@ -384,7 +384,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Vanliga frågor",
     items: [
       { q: "Vad är minsta beställning?", a: "Minsta beställningen är 50 stycken." },
-      { q: "Hur lång tid tar produktionen?", a: "3–10 arbetsdagar från designgodkännande." },
+      { q: "Hur lång tid tar produktionen?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Vilken kvalitet på choklad används?", a: "Premium belgisk choklad — mjölk, mörk och vit." },
       { q: "Kan jag beställa med fyrfärgstryck?", a: "Ja, fyrfärgstryck direkt på chokladen. Livsmedelssäkert." },
       { q: "Vilka evenemang passar det för?", a: "Konferenser, utställningar, kundmöten, julklappar, jubileer." },
@@ -395,7 +395,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Ofte stilte spørsmål",
     items: [
       { q: "Hva er minstebestillingen?", a: "Minstebestillingen er 50 stykker." },
-      { q: "Hvor lang tid tar produksjonen?", a: "3–10 virkedager fra designgodkjenning." },
+      { q: "Hvor lang tid tar produksjonen?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Hvilken kvalitet på sjokolade brukes?", a: "Premium belgisk sjokolade — melk, mørk og hvit." },
       { q: "Kan jeg bestille med fullfarge trykk?", a: "Ja, fullfarge trykk direkte på sjokoladen. Matsikkert." },
       { q: "Hvilke arrangementer passer det for?", a: "Konferanser, utstillinger, kundemøter, julegaver, jubileer." },
@@ -406,7 +406,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Usein kysytyt kysymykset",
     items: [
       { q: "Mikä on minimitilaus?", a: "Minimitilaus on 50 kappaletta." },
-      { q: "Kuinka kauan tuotanto kestää?", a: "3–10 arkipäivää suunnitelman hyväksymisestä." },
+      { q: "Kuinka kauan tuotanto kestää?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Mitä laatua suklaata käytetään?", a: "Premium belgialaista suklaata — maito, tumma ja valko." },
       { q: "Voinko tilata täysväripainatuksella?", a: "Kyllä, suoraan suklaan pinnalle. Elintarviketurvallista." },
       { q: "Mihin tapahtumiin se sopii?", a: "Konferenssit, messut, asiakastapaamiset, joululahjat, juhlat." },
@@ -417,7 +417,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
     heading: "Ofte stilte spørsmål",
     items: [
       { q: "Hva er minstebestillingen?", a: "Minstebestillingen er 50 stykker." },
-      { q: "Hvor lang tid tar produksjonen?", a: "3–10 virkedager fra designgodkjenning." },
+      { q: "Hvor lang tid tar produksjonen?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Hvilken kvalitet på sjokolade brukes?", a: "Premium belgisk sjokolade — melk, mørk og hvit." },
       { q: "Kan jeg bestille med fullfarge trykk?", a: "Ja, fullfarge trykk direkte på sjokoladen. Matsikkert." },
       { q: "Hvilke arrangementer passer det for?", a: "Konferanser, utstillinger, kundemøter, julegaver, jubileer." },
@@ -682,7 +682,7 @@ export const seoContent: Record<Lang, { heading: string; paragraphs: { text: str
       { text: "Mūsu {link1} ir viena no populārākajām korporatīvajām dāvanām, kas vēlas radīt pozitīvu iespaidu uz klientiem un partneriem. Personalizēta šokolāde ar uzņēmuma logo apvieno izsmalcinātu garšu ar efektīvu zīmola komunikāciju.", links: [{ text: "šokolādes ar logo uzņēmumiem", to: "/sokolades-ar-logo" }] },
       { text: "Uzņēmumi bieži izmanto šokolādes ar apdruku dažādos biznesa pasākumos — konferencēs, izstādēs, klientu tikšanās reizēs. Īpaši populāri ir {link1}, kā arī {link2} svētku sezonā.", links: [{ text: "reklāmas saldumi izstādēm un konferencēm", to: "/reklamas-sokolade" }, { text: "Ziemassvētku korporatīvās šokolādes", to: "/ziemassvetku-korporativas-sokolades" }] },
       { text: "Mēs piedāvājam premium kvalitātes šokolādes ar personalizētu apdruku, kas pielāgota Jūsu uzņēmuma logo, krāsām un dizainam. Šokolādes var izmantot gan kā reklāmas dāvanas, gan kā {link1}.", links: [{ text: "ekskluzīvas korporatīvās dāvanas klientiem ar logo", to: "/sokolades-klientu-davanam" }] },
-      { text: "Mūsu piedāvājumā ietilpst arī personalizēta šokolāde biznesa partneru sveikšanai, oriģinālas dāvanas sadarbības partneriem svētkos, kā arī beļģu šokolādes dāvanu komplekti ar piegādi visā Latvijā. Šokolāde ar logo pasūtījums no 1 gabala — mēs nodrošinām ātra korporatīvo dāvanu izgatavošana 3 darba dienās un bezmaksas dizaina skices korporatīvajām dāvanām." },
+      { text: "Mūsu piedāvājumā ietilpst arī personalizēta šokolāde biznesa partneru sveikšanai, oriģinālas dāvanas sadarbības partneriem svētkos, kā arī beļģu šokolādes dāvanu komplekti ar piegādi visā Latvijā. Šokolāde ar logo pasūtījums no 1 gabala — mēs nodrošinām korporatīvo dāvanu izgatavošana pēc vienošanās un bezmaksas dizaina skices korporatīvajām dāvanām." },
       { text: "Specifisku pasākumu vajadzībām piedāvājam arī {link1} un logo, personalizētas konfekšu kastes uzņēmuma jubilejai, premium dāvanu grozi ar beļģu šokolādi, kā arī individuāla dizaina {link2}.", links: [{ text: "šokolādes grāmata ar magnētisko aizdari", to: "/sokolades-gramata" }, { text: "šokolādes dekori desertiem", to: "/sokolade-pie-kafijas" }] },
     ],
   },

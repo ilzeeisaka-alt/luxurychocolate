@@ -22,7 +22,7 @@ const ideas = [
 const faqs = [
   { q: "What is the best corporate gift for clients?", a: "Personalized chocolate with your company logo is one of the most effective corporate gifts — universally appreciated, elegant, and creates a positive taste memory associated with your brand." },
   { q: "What is the minimum order for corporate gifts?", a: "The minimum order is 50 pieces — suitable for both small events and large corporate campaigns." },
-  { q: "When should I start planning corporate gifts?", a: "We recommend starting at least 2–3 weeks before the needed date. For the Christmas season — at least a month in advance." },
+  { q: "When should I start planning corporate gifts?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
   { q: "Can I order gifts with individual design for each client?", a: "Yes, we offer both universal logo printing for the entire order and individual personalization for each gift separately." },
   { q: "What are the most popular occasions for corporate gifts?", a: "Christmas, year-end appreciation, conferences, contract signings, company anniversaries, new employee welcome kits, and VIP client hospitality." },
 ];

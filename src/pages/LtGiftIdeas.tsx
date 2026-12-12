@@ -22,7 +22,7 @@ const ideas = [
 const faqs = [
   { q: "Kokia geriausia korporatyvinė dovana klientams?", a: "Personalizuotas šokoladas su įmonės logotipu — vienas efektyviausių korporatyvinių dovanų. Universaliai vertinamas, elegantiškas ir sukuria teigiamą skonio prisiminimą." },
   { q: "Koks minimalus užsakymas korporatyvinėms dovanoms?", a: "Minimalus užsakymas — 50 vnt. Tinka tiek mažesniems renginiams, tiek didelėms kampanijoms." },
-  { q: "Kada pradėti planuoti korporatyvines dovanas?", a: "Rekomenduojame pradėti bent 2–3 savaites prieš reikiamą datą. Kalėdų sezonui — bent mėnesį iš anksto." },
+  { q: "Kada pradėti planuoti korporatyvines dovanas?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
   { q: "Ar galiu užsakyti dovanas su individualiu dizainu?", a: "Taip, siūlome tiek universalų logotipo spausdinimą, tiek individualų personalizavimą kiekvienai dovanai." },
   { q: "Kokios populiariausios progos korporatyvinėms dovanoms?", a: "Kalėdos, metų pabaigos padėka, konferencijos, sutarčių pasirašymas, įmonės jubiliejai ir VIP svetingumas." },
 ];
