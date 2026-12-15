@@ -39,14 +39,14 @@ export function orderLogoBrand(notes?: string | null, email?: string | null) {
   return label ? label.charAt(0).toUpperCase() + label.slice(1) : undefined;
 }
 
-export function orderVisualizationFilename(prefix: string, number: string, company: string | null | undefined, items: { product_name: string }[], brand?: string | null) {
+export function orderVisualizationFilename(prefix: string, company: string | null | undefined, items: { product_name: string }[], brand?: string | null) {
   const safePart = (value: string) => value.normalize("NFC")
     .replace(/[<>:"/\\|?*\u0000-\u001f\u007f]/g, "-")
     .replace(/\s+/g, " ").trim().replace(/[. ]+$/g, "");
   const products = [...new Set(items.map(item => safePart(item.product_name)).filter(Boolean))].join(" + ") || "Produkts";
-  // Bound descriptive sections independently so neither company nor order number is lost.
+  // Keep the saved name descriptive without appending the long order identifier.
   return [safePart(prefix), Array.from(products).slice(0, 120).join(""), Array.from(safePart(company || "") || "Klients").slice(0, 60).join(""),
-    brand && !`${company ?? ""} ${products}`.toLowerCase().includes(brand.toLowerCase()) ? Array.from(safePart(brand)).slice(0, 40).join("") : "", safePart(number)].filter(Boolean).join("_");
+    brand && !`${company ?? ""} ${products}`.toLowerCase().includes(brand.toLowerCase()) ? Array.from(safePart(brand)).slice(0, 40).join("") : ""].filter(Boolean).join("_");
 }
 
 /** Explicit company website saved in order notes ("Mājaslapa: ..." / "Website: ..."). */

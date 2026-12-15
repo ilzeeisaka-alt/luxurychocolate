@@ -244,7 +244,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
 
   const filePrefix = halfMode === "prepay" ? L("Prieksapmaksa50", "Prepayment50") : halfMode === "postpay" ? L("Pecapmaksa50", "Postpayment50") : docMeta.filePrefix;
   const documentFilename = docType === "visualization"
-    ? orderVisualizationFilename(docMeta.filePrefix, invoiceNumber, order?.company_name, (order?.order_items ?? []).map(item => ({ ...item, product_name: visualizationNames[item.id] ?? invoiceNames[item.id] ?? item.product_name })), orderLogoBrand(order?.notes, order?.customer_email))
+    ? orderVisualizationFilename(docMeta.filePrefix, order?.company_name, (order?.order_items ?? []).map(item => ({ ...item, product_name: visualizationNames[item.id] ?? invoiceNames[item.id] ?? item.product_name })), orderLogoBrand(order?.notes, order?.customer_email))
     : `${filePrefix}_${invoiceNumber}`;
 
   // Always show the invoice file name as the page title, so browser print (Ctrl+P)
