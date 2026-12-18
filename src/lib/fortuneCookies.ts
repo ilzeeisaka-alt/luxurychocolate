@@ -36,22 +36,22 @@ const NOTES: Record<string, FortuneCookieTextNote> = {
   lv: {
     title: "Jūsu teksts katrā cepumā",
     body:
-      "Laimes cepumos varam ielikt pilnīgi jebkurus jūsu tekstus — vēlējumu, apsveikumu, citātu vai uzņēmuma ziņojumu. " +
-      `Nosūtiet savus tekstus uz e-pastu ${FORTUNE_COOKIE_EMAIL}, un mēs tos ievietosim katrā cepumā.`,
+      "Jā, katrā laimes cepumā var būt savādāks teksts — novēlējums, vēstījums, apsveikums vai citāts. " +
+      `Atsūtiet savus tekstus mums uz e-pastu ${FORTUNE_COOKIE_EMAIL}, un mēs tos ievietosim cepumos.`,
     email: FORTUNE_COOKIE_EMAIL,
   },
   ru: {
     title: "Ваш текст в каждом печенье",
     body:
-      "В fortune cookies мы можем положить абсолютно любые ваши тексты — пожелание, поздравление, цитату или сообщение компании. " +
-      `Отправьте свои тексты на ${FORTUNE_COOKIE_EMAIL}, и мы вложим их в каждое печенье.`,
+      "Да, в каждом печенье с предсказанием может быть разный текст — пожелание, послание, поздравление или цитата. " +
+      `Пришлите нам свои тексты на ${FORTUNE_COOKIE_EMAIL}, и мы вложим их в печенья.`,
     email: FORTUNE_COOKIE_EMAIL,
   },
   en: {
     title: "Your text in every cookie",
     body:
-      "We can put completely any texts you like inside the fortune cookies — a wish, a greeting, a quote or your company message. " +
-      `Send your texts to ${FORTUNE_COOKIE_EMAIL} and we will place them in every cookie.`,
+      "Yes, every fortune cookie can contain a different text — a wish, a message, a greeting or a quote. " +
+      `Email us your texts at ${FORTUNE_COOKIE_EMAIL} and we will place them inside the cookies.`,
     email: FORTUNE_COOKIE_EMAIL,
   },
 };
