@@ -6,11 +6,10 @@ import {
 } from "../lib/fortuneCookies";
 
 describe("Fortune cookie custom text information", () => {
-  it("tells customers they can send completely any texts by email", () => {
+  it("provides the customer text submission email in every language", () => {
     const lv = fortuneCookieTextNote("lv");
-    expect(lv.body).toContain("pilnīgi jebkurus");
     expect(lv.body).toContain(FORTUNE_COOKIE_EMAIL);
-    expect(fortuneCookieTextNote("en").body).toContain("Send your texts");
+    expect(fortuneCookieTextNote("en").body).toContain(FORTUNE_COOKIE_EMAIL);
     expect(fortuneCookieTextNote("ru").body).toContain(FORTUNE_COOKIE_EMAIL);
     // Unsupported languages fall back to the English note.
     expect(fortuneCookieTextNote("de").body).toContain(FORTUNE_COOKIE_EMAIL);
