@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { catalogProduct, loadCatalogContext } from '../../supabase/functions/ai-chat/catalog'
+import { catalogProduct, loadCatalogContext, productDimensionsMm } from '../../supabase/functions/ai-chat/catalog'
 import { SYSTEM_PROMPT } from '../../supabase/functions/ai-chat/policy'
 
 describe('Assistant business rules', () => {
@@ -41,5 +41,17 @@ describe('Assistant business rules', () => {
     const context = await loadCatalogContext(client, 'ru')
     expect(offsets).toEqual([0, 1, 2])
     expect(context).toContain('/cake-1?lang=ru')
+  })
+  it('exposes both 24 × 38 mm dimensions from the cake oval description', () => {
+    const product = { slug: 'oval', name: '3.8 cm šokolādes ovāli kūkām', name_i18n: {}, price_cents: 76, currency: 'EUR',
+      description: 'Šokolādes izmērs ir 3,8 cm garums, 2,4 cm augstums, 0.3 cm biezums.' }
+    expect(catalogProduct(product, 'ru').dimensionsMm).toEqual([24, 38])
+    expect(SYSTEM_PROMPT).toContain('compare BOTH face dimensions')
+    expect(SYSTEM_PROMPT).toContain('offer it before the 12 × 28 mm rectangle')
+  })
+  it('normalizes centimetres, millimetres and rotation without confusing thickness with width', () => {
+    expect(productDimensionsMm({ name: '2.8 x 1.2 x 0.3 cm' })).toEqual([12, 28])
+    expect(productDimensionsMm({ name: '38 × 24 mm' })).toEqual([24, 38])
+    expect(productDimensionsMm({ name: '3.8 cm šokolāde' })).toBeUndefined()
   })
 })
