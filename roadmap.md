@@ -1,3 +1,7 @@
+# AI assistant contact, preparation fee and product links
+- [x] Corrected customer contact email and one-time 302.50 EUR first-print fee; supplied published cake-chocolate and featured product examples.
+- [x] Eight focused tests passed; real Russian answer included correct email, 302.50 EUR fee and working cake-chocolate product link. Function deployed; independent review clean.
+
 # Production and delivery timing
 - [x] Replaced fixed production/delivery claims across pages, languages, static metadata, customer emails and AI chat; legal withdrawal/refund periods and opening hours unchanged.
 - [x] Updated saved contact/contract/blog/product content; verified desktop/mobile pages and a real saved AI answer stating agreement-based timing and conditional one-day urgency. All 174 tests passed; website code requires publishing.
