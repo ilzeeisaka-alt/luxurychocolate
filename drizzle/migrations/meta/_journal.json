@@ -134,6 +134,13 @@
       "when": 1796662315616,
       "tag": "0018_tighten_public_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797777949548,
+      "tag": "0019_chat_message_attachments",
+      "breakpoints": true
     }
   ]
 }
