@@ -161,11 +161,14 @@ export default function ChatWidget() {
     setMessages((prev) => [...prev, { role: "user", content: text, attachments }, { role: "assistant", content: "" }]);
 
     try {
+      // A signed-in customer owns the order placed from this chat and sees its documents in their account.
+      const { data: { session } } = await supabase.auth.getSession();
       const res = await fetch(FUNCTION_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           apikey: SUPABASE_KEY,
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
         },
         body: JSON.stringify({
           action: "message",

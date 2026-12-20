@@ -8,9 +8,11 @@ interface Props {
   answer?: string
   lang?: string
   occurredAt?: string
+  orderId?: string
+  orderNumber?: string
 }
 
-const ChatNotification = ({ conversationId, question, answer, lang, occurredAt }: Props) => (
+const ChatNotification = ({ conversationId, question, answer, lang, occurredAt, orderId, orderNumber }: Props) => (
   <Html lang="lv">
     <Head><meta charSet="utf-8" /></Head>
     <Preview>Klients jautāja: {question || 'Jauna AI saruna'}</Preview>
@@ -19,6 +21,10 @@ const ChatNotification = ({ conversationId, question, answer, lang, occurredAt }
         <Text style={{ color: '#94732b' }}>Luxury Chocolate</Text>
         <Heading as="h1" style={{ fontSize: '22px' }}>Klients sarunājās ar AI asistentu</Heading>
         <Text>Laiks: {occurredAt || 'Nav norādīts'} · Lapas valoda: {lang || 'Nav norādīta'}</Text>
+        {orderId && <>
+          <Heading as="h2" style={{ fontSize: '18px', color: '#94732b' }}>Čatā noformēts pasūtījums {orderNumber}</Heading>
+          <Text><Link href={`https://luxurychocolate.lv/admin/rekins/${orderId}?type=proforma`}>Atvērt rēķinu</Link> · <Link href={`https://luxurychocolate.lv/admin/rekins/${orderId}?type=visualization`}>Atvērt vizualizāciju</Link></Text>
+        </>}
         <Heading as="h2" style={{ fontSize: '16px' }}>Klienta jautājums</Heading>
         <Text style={{ whiteSpace: 'pre-wrap' }}>{question || 'Nav norādīts'}</Text>
         <Heading as="h2" style={{ fontSize: '16px' }}>Asistenta atbilde</Heading>

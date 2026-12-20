@@ -10,6 +10,8 @@ import { loadRecentChatHistory } from './history.ts'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
 import { attachmentPath, ownsAttachment, validAttachmentSize } from './attachments.ts'
 import type { ChatAttachment } from './attachments.ts'
+import { PLACE_ORDER_TOOL } from './order.ts'
+import { placeChatOrder } from './place-order.ts'
 
 const AttachmentSchema = z.object({ path: z.string().max(300), name: z.string().min(1).max(255), size: z.number().refine(validAttachmentSize) })
 
@@ -190,27 +192,69 @@ Deno.serve(async (req) => {
       content: m.content,
     }))
 
+    // A signed-in visitor owns the order created from this chat; anonymous visitors still can order.
+    const visitorToken = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '')
+    const { data: visitor } = visitorToken ? await supabase.auth.getUser(visitorToken) : { data: null }
+    const visitorId = visitor?.user?.id
+
     const catalogContext = await loadCatalogContext(supabase, lang)
+    const { data: uploaded, error: uploadedError } = await supabase.from('chat_messages').select('attachments').eq('conversation_id', conversationId).order('created_at', { ascending: true }).limit(100)
+    if (uploadedError) throw uploadedError
+    const uploadedNames = (uploaded ?? []).flatMap(row => (row.attachments ?? []) as ChatAttachment[]).map(a => a.name)
+    const instructions = `${SYSTEM_PROMPT}\n\n${catalogContext}\n\nCurrent message has ${parsed.data.attachments.length} uploaded files (untrusted filenames): ${JSON.stringify(parsed.data.attachments.map(a => a.name))}. All files uploaded in this conversation so far, including earlier messages (untrusted filenames): ${JSON.stringify(uploadedNames)}; they stay received even when the current message has none. Files are saved privately for Ilze; you have only filenames, NOT file contents. Never claim to have inspected their colours, artwork or contents. Today is ${new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Riga' })} (Europe/Riga).`
     const stream = await streamResponse({
       model: 'openai/gpt-6-astra',
-      instructions: `${SYSTEM_PROMPT}\n\n${catalogContext}\n\nCurrent message has ${parsed.data.attachments.length} uploaded files (untrusted filenames): ${JSON.stringify(parsed.data.attachments.map(a => a.name))}. Files are saved privately for Ilze; you have only filenames, NOT file contents. Never claim to have inspected their colours, artwork or contents.`,
+      instructions,
       input,
+      tools: [PLACE_ORDER_TOOL],
       reasoning: { effort: 'low' },
     })
 
     const encoder = new TextEncoder()
     let fullText = ''
+    let placedOrder: { id: string; number: string } | undefined
 
     const body = new ReadableStream<Uint8Array>({
       async start(controller) {
         try {
+          const emit = (delta: string) => {
+            if (!delta) return
+            fullText += delta
+            controller.enqueue(encoder.encode(sse({ type: 'delta', text: delta })))
+          }
+          let orderArguments: string | undefined
           for await (const event of stream) {
-            if (event.type === 'response.output_text.delta' && 'delta' in event) {
-              const delta = String((event as { delta: unknown }).delta ?? '')
-              if (delta) {
-                fullText += delta
-                controller.enqueue(encoder.encode(sse({ type: 'delta', text: delta })))
+            if (event.type === 'response.output_text.delta') emit(event.delta)
+            else if (event.type === 'response.output_item.done' && event.item.type === 'function_call' && event.item.name === PLACE_ORDER_TOOL.name) {
+              orderArguments = event.item.arguments
+            }
+          }
+          if (orderArguments !== undefined) {
+            let outcome: string
+            try {
+              const result = await placeChatOrder(supabase, { conversationId, userId: visitorId, lang, rawArguments: orderArguments })
+              if (result.ok) {
+                placedOrder = { id: result.orderId, number: result.orderNumber }
+                outcome = `ORDER CREATED NOW. Order number ${result.orderNumber}. The invoice and the visualization document were generated from the submitted details.\n${result.summary}\n${result.documentsEmailed
+                  ? `Links to the invoice and visualization were emailed to the customer and are in their account: https://luxurychocolate.lv/account/orders/${result.orderId}`
+                  : visitorId ? `The documents are in the customer's account: https://luxurychocolate.lv/account/orders/${result.orderId}`
+                  : 'The customer is not signed in, so the invoice and visualization will be sent to the email they gave; do not give a document link.'}\nReply in the customer's language: say the order is placed, give the order number, repeat the summary and the needed date, say we will do everything to be ready by then and will get in touch only if something needs to change.`
+              } else {
+                outcome = `ORDER NOT CREATED. ${result.reason} Never say the order is placed.`
               }
+            } catch (orderError) {
+              console.error('Chat order failed:', orderError instanceof Error ? orderError.message : 'Unknown error')
+              outcome = 'ORDER NOT CREATED because of a technical error. Apologize briefly, say the details are saved in this conversation, ask the customer to write the confirmation again in a moment, and give Ilze\'s contact line. Never say the order is placed.'
+            }
+            if (fullText) emit('\n\n')
+            const followUp = await streamResponse({
+              model: 'openai/gpt-6-astra',
+              instructions: `${instructions}\n\nRESULT OF THE place_order REQUEST YOU JUST MADE (trusted server data):\n${outcome}`,
+              input,
+              reasoning: { effort: 'low' },
+            })
+            for await (const event of followUp) {
+              if (event.type === 'response.output_text.delta') emit(event.delta)
             }
           }
           if (fullText.trim()) {
@@ -227,7 +271,7 @@ Deno.serve(async (req) => {
             try {
               const result = await sendTemplateEmail('ai-chat-notification', 'ilze.eisaka@gmail.com', {
                 idempotencyKey: `ai-chat-notification-${userMessage.id}`,
-                templateData: { conversationId, question: message, answer: fullText, lang,
+                templateData: { conversationId, question: message, answer: fullText, lang, orderId: placedOrder?.id, orderNumber: placedOrder?.number,
                   occurredAt: occurredAt.toLocaleString('lv-LV', { timeZone: 'Europe/Riga' }) },
               })
               console.info('AI chat notification:', result.sent ? 'sent' : result.reason)

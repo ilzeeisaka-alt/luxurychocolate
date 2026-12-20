@@ -171,3 +171,4 @@
 
 ## Assistant completes orders in chat
 - [x] Assistant asks for all missing order details at once, offers to place the order in the chat, shows a final summary and confirms the order after the customer's explicit confirmation; no deferral to Ilze.
+- [x] Assistant asks for every invoice and visualization detail and, after the customer's confirmation, creates a real order with invoice and visualization from the chat (logos copied from chat files; admin email carries document links).
