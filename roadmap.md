@@ -1,3 +1,6 @@
+# Minimum order wording
+- [x] Replace outdated 50-piece / 50–100-unit editorial minimums with one piece in homepage sources, localized CTA copy, FAQs and related landing pages; prices and checkout rules unchanged.
+
 # Translate all language homepages
 - [ ] Route untranslated homepage/interface copy (English fallback, Latvian-only footer, cookie notice, enquiry form) through per-language generated dictionaries; generate for all 54 non-Latvian languages; verify in browser.
 

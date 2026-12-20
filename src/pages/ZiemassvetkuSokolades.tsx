@@ -37,7 +37,7 @@ const ZiemassvētkuŠokolādes = () => (
       { q: "Kad jāpasūta Ziemassvētku šokolādes?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Vai pieejami svētku tematiski dizaini?", a: "Jā, piedāvājam gatavus svētku dizainus vai izstrādājam individuālu noformējumu ar Jūsu logo un svētku elementiem." },
       { q: "Vai var pasūtīt adventes kalendārus ar logo?", a: "Jā, personalizēti adventes kalendāri ar premium šokolādi un Jūsu brendingu ir viens no populārākajiem svētku produktiem." },
-      { q: "Kāds ir minimālais pasūtījums svētku šokolādēm?", a: "Minimālais pasūtījums ir no 50 gab. Lielākiem pasūtījumiem piedāvājam atlaides." },
+      { q: "Kāds ir minimālais pasūtījums svētku šokolādēm?", a: "Minimālais pasūtījums ir no 1 gab. Lielākiem pasūtījumiem piedāvājam atlaides." },
       { q: "Vai piegādājat arī ārpus Latvijas?", a: "Jā, piegādājam visā Eiropā un uz vairāk nekā 30 valstīm pasaulē." },
     ]}
   />

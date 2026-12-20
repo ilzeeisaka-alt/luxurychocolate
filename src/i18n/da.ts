@@ -10,7 +10,7 @@ export const daPages: Record<string, PageContent> = {
     benefits: [
       "Premium belgisk chokolade med personligt tryk",
       "Fuldfarvologotryk direkte på chokoladeoverfladen",
-      "Mindste bestilling fra 50 stk — perfekt også til mindre arrangementer",
+      "Mindste bestilling fra 1 stk — perfekt også til mindre arrangementer",
       "Forskellige former: klassiske plader, praliner, medaljer",
       "Elegant emballage med dit brand",
     ],
@@ -26,7 +26,7 @@ export const daPages: Record<string, PageContent> = {
     faqs: [
       { q: "Hvordan trykkes logoet på chokoladen?", a: "Logoet trykkes med fødevaresikkert fuldfarveTryk direkte på chokoladeoverfladen. Trykket er smagsløst og helt sikkert." },
       { q: "Hvilke chokoladeformer er tilgængelige?", a: "Vi tilbyder klassiske plader, praliner, medaljer og specialformer. Alle kan have dit logo." },
-      { q: "Hvad er mindste bestilling?", a: "Mindste bestilling er 50 stk — passer til både små arrangementer og store kampagner." },
+      { q: "Hvad er mindste bestilling?", a: "Mindste bestilling er 1 stk — passer til både små arrangementer og store kampagner." },
       { q: "Hvor lang tid tager produktionen?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
       { q: "Kan jeg tilføje personlig emballage?", a: "Ja, vi tilbyder fuldt tilpasset emballage med dit brand — æsker, bånd og indpakning." },
     ],
@@ -86,7 +86,7 @@ export const daPages: Record<string, PageContent> = {
       { q: "Passer reklamechokolade til messer?", a: "Ja, små chokoladeplader (5–10g) med logo er blandt de mest populære reklameartikler på messer." },
       { q: "Hvor hurtigt kan reklamechokolade produceres?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
       { q: "Findes der tilpasset emballage?", a: "Ja, vi tilbyder fuldt tilpasset emballage med dit reklamedesign, logo og kontaktoplysninger." },
-      { q: "Hvad er mindste kvantitet?", a: "Mindste bestilling er 50 stk, passer også til små arrangementer." },
+      { q: "Hvad er mindste kvantitet?", a: "Mindste bestilling er 1 stk, passer også til små arrangementer." },
     ],
   },
   "gaver-kunder": {
@@ -129,7 +129,7 @@ export const daPages: Record<string, PageContent> = {
       "Fuldfarvemtryk med konferencelogo eller temadesign",
       "Individuel emballage med arrangementsprogram eller QR-kode",
       "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os.",
-      "Mindste bestilling fra 50 stk",
+      "Mindste bestilling fra 1 stk",
     ],
     body: `
       <h3 class="text-xl font-medium text-foreground mb-3">Hvorfor chokolade til konferencer?</h3>
@@ -140,7 +140,7 @@ export const daPages: Record<string, PageContent> = {
     cta: "Bestil chokolade til dit arrangement",
     keywords: ["chokolade konferencer", "konferencechokolade", "arrangementschokolade", "forretningsarrangement chokolade"],
     faqs: [
-      { q: "Hvilke små chokoladestørrelser findes til konferencer?", a: "Vi tilbyder chokolade fra 5g. Mindste bestilling er 50 stk." },
+      { q: "Hvilke små chokoladestørrelser findes til konferencer?", a: "Vi tilbyder chokolade fra 5g. Mindste bestilling er 1 stk." },
       { q: "Kan konferencelogoet trykkes i stedet for firmalogo?", a: "Ja, vi kan trykke ethvert design — konferencelogo, temagrafik eller QR-kode." },
       { q: "Hvor hurtigt kan en konferencebestilling forberedes?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
       { q: "Kan individuel emballage med arrangementsinfo tilføjes?", a: "Ja, vi tilbyder fuldt tilpasset emballage med konferenceprogram, dato eller QR-kode." },
@@ -172,7 +172,7 @@ export const daPages: Record<string, PageContent> = {
       { q: "Kan chokoladen leveres individuelt til hver medarbejder?", a: "Ja, vi tilbyder individuel levering til hver medarbejders hjemmeadresse eller kontor." },
       { q: "Kan et personligt lykønskningskort tilføjes?", a: "Ja, hver gave kan inkludere et personligt kort med din besked og medarbejderens navn." },
       { q: "Hvilke gavesæt findes?", a: "Vi tilbyder alt fra små chokoladeplader til luksus gaveæsker med pralinésortering." },
-      { q: "Passer det til små teams også?", a: "Ja, mindste bestilling er 50 stk, men vi kan tilbyde løsninger til mindre teams." },
+      { q: "Passer det til små teams også?", a: "Ja, mindste bestilling er 1 stk, men vi kan tilbyde løsninger til mindre teams." },
       { q: "Hvor tidligt bør jeg bestille til jul?", a: "Produktion og levering efter aftale. Ved meget hastende bestillinger kan produktion og levering også være mulig inden for én dag — aftal muligheden med os." },
     ],
   },

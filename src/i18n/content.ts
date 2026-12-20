@@ -28,35 +28,35 @@ export const quickFacts: Record<Lang, { heading: string; facts: string[] }> = ad
   },
   en: {
     heading: "Why choose us",
-    facts: ["Minimum order: from 50 pcs", "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.", "Premium Belgian chocolate", "Custom design with your logo"],
+    facts: ["Minimum order: from 1 pc", "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.", "Premium Belgian chocolate", "Custom design with your logo"],
   },
   ru: {
     heading: "Почему выбирают нас",
-    facts: ["Минимальный заказ: от 50 шт.", "Изготовление и доставка по согласованию. Для очень срочных заказов возможны изготовление и доставка за один день — пожалуйста, согласуйте возможность с нами.", "Премиум бельгийский шоколад", "Индивидуальный дизайн с вашим логотипом"],
+    facts: ["Минимальный заказ: от 1 шт.", "Изготовление и доставка по согласованию. Для очень срочных заказов возможны изготовление и доставка за один день — пожалуйста, согласуйте возможность с нами.", "Премиум бельгийский шоколад", "Индивидуальный дизайн с вашим логотипом"],
   },
   et: {
     heading: "Miks valida meid",
-    facts: ["Minimaalne tellimus: alates 50 tk", "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega.", "Premium Belgia šokolaad", "Individuaalne disain teie logoga"],
+    facts: ["Minimaalne tellimus: alates 1 tk", "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega.", "Premium Belgia šokolaad", "Individuaalne disain teie logoga"],
   },
   lt: {
     heading: "Kodėl rinktis mus",
-    facts: ["Minimalus užsakymas: nuo 50 vnt.", "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.", "Premium belgiškas šokoladas", "Individualus dizainas su jūsų logotipu"],
+    facts: ["Minimalus užsakymas: nuo 1 vnt.", "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.", "Premium belgiškas šokoladas", "Individualus dizainas su jūsų logotipu"],
   },
   sv: {
     heading: "Varför välja oss",
-    facts: ["Minsta beställning: från 50 st", "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss.", "Premium belgisk choklad", "Anpassad design med din logotyp"],
+    facts: ["Minsta beställning: från 1 st", "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss.", "Premium belgisk choklad", "Anpassad design med din logotyp"],
   },
   no: {
     heading: "Hvorfor velge oss",
-    facts: ["Minste bestilling: fra 50 stk", "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.", "Premium belgisk sjokolade", "Individuell design med din logo"],
+    facts: ["Minste bestilling: fra 1 stk", "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.", "Premium belgisk sjokolade", "Individuell design med din logo"],
   },
   fi: {
     heading: "Miksi valita meidät",
-    facts: ["Minimitilaus: alkaen 50 kpl", "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä.", "Premium belgialainen suklaa", "Yksilöllinen suunnittelu logollasi"],
+    facts: ["Minimitilaus: alkaen 1 kpl", "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä.", "Premium belgialainen suklaa", "Yksilöllinen suunnittelu logollasi"],
   },
   da: {
     heading: "Hvorfor velge oss",
-    facts: ["Minste bestilling: fra 50 stk", "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.", "Premium belgisk sjokolade", "Individuell design med din logo"],
+    facts: ["Minste bestilling: fra 1 stk", "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.", "Premium belgisk sjokolade", "Individuell design med din logo"],
   },
 });
 
@@ -327,7 +327,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   lv: {
     heading: "Biežāk uzdotie jautājumi",
     items: [
-      { q: "Kāds ir minimālais pasūtījums personalizētām šokolādēm?", a: "Minimālais pasūtījums ir no 50 gab. Taču šokolāde ar logo pasūtījums iespējams jau no 1 gabala — ideāli prototipēšanai vai ekskluzīvām dāvanām." },
+      { q: "Kāds ir minimālais pasūtījums personalizētām šokolādēm?", a: "Šokolāde ar logo pasūtījums iespējams jau no 1 gabala — ideāli prototipēšanai vai ekskluzīvām dāvanām." },
       { q: "Cik ātra ir korporatīvo dāvanu izgatavošana?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Kāda kvalitātes šokolāde tiek izmantota?", a: "Mēs izmantojam tikai premium Beļģu šokolādi — piena, tumšo un balto šokolādi no sertificētām ražotnēm (Barry Callebaut)." },
       { q: "Vai ir iespējams pasūtīt šokolādes ar pilnkrāsu apdruku?", a: "Jā, mēs piedāvājam pilnkrāsu apdruku tieši uz šokolādes virsmas — Jūsu logo, dizains vai jebkurš grafisks motīvs. Ideāli piemērots šokolādes vizītkartēm ar uzņēmuma apdruku un individuāla dizaina šokolādes dekoriem desertiem." },
@@ -340,7 +340,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   en: {
     heading: "Frequently asked questions",
     items: [
-      { q: "What is the minimum order for personalized chocolates?", a: "The minimum order is 50 pieces. This is a convenient quantity for both smaller events and large corporate campaigns." },
+      { q: "What is the minimum order for personalized chocolates?", a: "The minimum order is 1 piece. This is a convenient quantity for both smaller events and large corporate campaigns." },
       { q: "How long does it take to produce chocolate with a logo?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "What quality chocolate is used?", a: "We use only premium Belgian chocolate — milk, dark, and white chocolate from certified facilities." },
       { q: "Can I order chocolates with full-color printing?", a: "Yes, we offer full-color printing directly on the chocolate surface — your logo, design, or any graphic motif. The print is food-safe." },
@@ -351,7 +351,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   ru: {
     heading: "Часто задаваемые вопросы",
     items: [
-      { q: "Какой минимальный заказ для персонализированного шоколада?", a: "Минимальный заказ от 50 штук. Это удобный объём как для небольших мероприятий, так и для крупных корпоративных кампаний." },
+      { q: "Какой минимальный заказ для персонализированного шоколада?", a: "Минимальный заказ от 1 шт. Это удобный объём как для небольших мероприятий, так и для крупных корпоративных кампаний." },
       { q: "Сколько времени занимает изготовление шоколада с логотипом?", a: "Изготовление и доставка по согласованию. Для очень срочных заказов возможны изготовление и доставка за один день — пожалуйста, согласуйте возможность с нами." },
       { q: "Какой шоколад используется?", a: "Мы используем только премиум бельгийский шоколад — молочный, тёмный и белый от сертифицированных производителей." },
       { q: "Можно заказать шоколад с полноцветной печатью?", a: "Да, мы предлагаем полноцветную печать прямо на поверхности шоколада — логотип, дизайн или любой графический мотив. Печать пищевая безопасная." },
@@ -362,7 +362,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   et: {
     heading: "Korduma kippuvad küsimused",
     items: [
-      { q: "Milline on minimaalne tellimus personaliseeritud šokolaadile?", a: "Minimaalne tellimus on 50 tükki. See on mugav kogus nii väiksematele üritustele kui ka suurtele korporatiivkampaaniatele." },
+      { q: "Milline on minimaalne tellimus personaliseeritud šokolaadile?", a: "Minimaalne tellimus on 1 tk. See on mugav kogus nii väiksematele üritustele kui ka suurtele korporatiivkampaaniatele." },
       { q: "Kui kaua võtab šokolaadi logoga tootmine aega?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
       { q: "Millist kvaliteeti šokolaadi kasutatakse?", a: "Kasutame ainult premium Belgia šokolaadi — piima, tumedat ja valget šokolaadi sertifitseeritud tootmisüksustest." },
       { q: "Kas saan tellida šokolaadi täisvärvilise trükiga?", a: "Jah, pakume täisvärvilist trükki otse šokolaadi pinnale — teie logo, disain või mis tahes graafiline motiiv. Trükk on toiduohutu." },
@@ -373,7 +373,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   lt: {
     heading: "Dažniausiai užduodami klausimai",
     items: [
-      { q: "Koks minimalus užsakymas personalizuotam šokoladui?", a: "Minimalus užsakymas — 50 vnt. Tai patogus kiekis tiek mažesniems renginiams, tiek didelėms korporatyvinėms kampanijoms." },
+      { q: "Koks minimalus užsakymas personalizuotam šokoladui?", a: "Minimalus užsakymas — 1 vnt. Tai patogus kiekis tiek mažesniems renginiams, tiek didelėms korporatyvinėms kampanijoms." },
       { q: "Kiek laiko užtrunka šokolado su logotipu gamyba?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Kokios kokybės šokoladas naudojamas?", a: "Naudojame tik premium belgišką šokoladą — pieninį, tamsų ir baltą iš sertifikuotų gamyklų." },
       { q: "Ar galiu užsakyti šokoladą su pilnos spalvos spauda?", a: "Taip, siūlome pilnos spalvos spaudą tiesiog ant šokolado paviršiaus — jūsų logotipas, dizainas ar bet koks grafinis motyvas. Spauda yra maistui saugi." },
@@ -383,7 +383,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   sv: {
     heading: "Vanliga frågor",
     items: [
-      { q: "Vad är minsta beställning?", a: "Minsta beställningen är 50 stycken." },
+      { q: "Vad är minsta beställning?", a: "Minsta beställningen är 1 st." },
       { q: "Hur lång tid tar produktionen?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Vilken kvalitet på choklad används?", a: "Premium belgisk choklad — mjölk, mörk och vit." },
       { q: "Kan jag beställa med fyrfärgstryck?", a: "Ja, fyrfärgstryck direkt på chokladen. Livsmedelssäkert." },
@@ -394,7 +394,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   no: {
     heading: "Ofte stilte spørsmål",
     items: [
-      { q: "Hva er minstebestillingen?", a: "Minstebestillingen er 50 stykker." },
+      { q: "Hva er minstebestillingen?", a: "Minstebestillingen er 1 stk." },
       { q: "Hvor lang tid tar produksjonen?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Hvilken kvalitet på sjokolade brukes?", a: "Premium belgisk sjokolade — melk, mørk og hvit." },
       { q: "Kan jeg bestille med fullfarge trykk?", a: "Ja, fullfarge trykk direkte på sjokoladen. Matsikkert." },
@@ -405,7 +405,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   fi: {
     heading: "Usein kysytyt kysymykset",
     items: [
-      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 50 kappaletta." },
+      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 1 kpl." },
       { q: "Kuinka kauan tuotanto kestää?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Mitä laatua suklaata käytetään?", a: "Premium belgialaista suklaata — maito, tumma ja valko." },
       { q: "Voinko tilata täysväripainatuksella?", a: "Kyllä, suoraan suklaan pinnalle. Elintarviketurvallista." },
@@ -416,7 +416,7 @@ export const faqContent: Record<Lang, { heading: string; items: { q: string; a: 
   da: {
     heading: "Ofte stilte spørsmål",
     items: [
-      { q: "Hva er minstebestillingen?", a: "Minstebestillingen er 50 stykker." },
+      { q: "Hva er minstebestillingen?", a: "Minstebestillingen er 1 stk." },
       { q: "Hvor lang tid tar produksjonen?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Hvilken kvalitet på sjokolade brukes?", a: "Premium belgisk sjokolade — melk, mørk og hvit." },
       { q: "Kan jeg bestille med fullfarge trykk?", a: "Ja, fullfarge trykk direkte på sjokoladen. Matsikkert." },

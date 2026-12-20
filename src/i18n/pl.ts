@@ -2,7 +2,7 @@
 
 export const plQuickFacts = {
   heading: "Dlaczego warto nas wybrać",
-  facts: ["Minimalne zamówienie: od 50 szt.", "Produkcja i dostawa po uzgodnieniu. W przypadku bardzo pilnych zamówień możliwa jest również produkcja i dostawa w ciągu jednego dnia — prosimy uzgodnić możliwość z nami.", "Premium belgijska czekolada", "Indywidualny projekt z Twoim logo"],
+  facts: ["Minimalne zamówienie: od 1 szt.", "Produkcja i dostawa po uzgodnieniu. W przypadku bardzo pilnych zamówień możliwa jest również produkcja i dostawa w ciągu jednego dnia — prosimy uzgodnić możliwość z nami.", "Premium belgijska czekolada", "Indywidualny projekt z Twoim logo"],
 };
 
 export const plClientExamples = {
@@ -44,7 +44,7 @@ export const plProducts = {
 export const plFaqContent = {
   heading: "Najczęściej zadawane pytania",
   items: [
-    { q: "Jakie jest minimalne zamówienie na spersonalizowaną czekoladę?", a: "Minimalne zamówienie to 50 sztuk. To wygodna ilość zarówno na mniejsze wydarzenia, jak i duże kampanie firmowe." },
+    { q: "Jakie jest minimalne zamówienie na spersonalizowaną czekoladę?", a: "Minimalne zamówienie to 1 szt. To wygodna ilość zarówno na mniejsze wydarzenia, jak i duże kampanie firmowe." },
     { q: "Jak długo trwa produkcja czekolady z logo?", a: "Produkcja i dostawa po uzgodnieniu. W przypadku bardzo pilnych zamówień możliwa jest również produkcja i dostawa w ciągu jednego dnia — prosimy uzgodnić możliwość z nami." },
     { q: "Jakiej jakości czekolada jest używana?", a: "Używamy wyłącznie premium belgijskiej czekolady — mlecznej, gorzkiej i białej od certyfikowanych producentów." },
     { q: "Czy mogę zamówić czekoladę z pełnokolorowym nadrukiem?", a: "Tak, oferujemy pełnokolorowy nadruk bezpośrednio na powierzchni czekolady — Twoje logo, projekt lub dowolny motyw graficzny. Nadruk jest bezpieczny dla żywności." },

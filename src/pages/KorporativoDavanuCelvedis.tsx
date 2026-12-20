@@ -80,7 +80,7 @@ const sections = [
 ];
 
 const faqs = [
-  { q: "Kāds ir minimālais pasūtījums korporatīvajām šokolādēm?", a: "Minimālais pasūtījums ir no 50 gabali. Tas piemērots gan nelieliem pasākumiem, gan lielām korporatīvām kampaņām." },
+  { q: "Kāds ir minimālais pasūtījums korporatīvajām šokolādēm?", a: "Minimālais pasūtījums ir no 1 gabala. Tas piemērots gan nelieliem pasākumiem, gan lielām korporatīvām kampaņām." },
   { q: "Cik ilgi aizņem personalizētu šokolāžu izgatavošana?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
   { q: "Vai iespējams pasūtīt dažādus dizainus vienā pasūtījumā?", a: "Jā, mēs piedāvājam gan universālu dizainu visam pasūtījumam, gan individuālu personalizāciju katrai dāvanai atsevišķi." },
   { q: "Kāda šokolāde tiek izmantota?", a: "Mēs izmantojam tikai premium Beļģu šokolādi — piena, tumšo un balto. Visas izejvielas ir sertificētas un augstākās kvalitātes." },

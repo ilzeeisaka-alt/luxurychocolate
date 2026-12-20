@@ -30,7 +30,7 @@ const SokoladesDarbiniekiem = () => (
       { q: "Vai var piegādāt šokolādi katram darbiniekam individuāli?", a: "Jā, piedāvājam individuālu piegādi katram darbiniekam uz mājas adresi vai biroju." },
       { q: "Vai var pievienot personalizētu apsveikuma kartīti?", a: "Jā, katrai dāvanai var pievienot personalizētu kartīti ar Jūsu vēlējumu un darbinieka vārdu." },
       { q: "Kādi dāvanu komplekti ir pieejami?", a: "Piedāvājam no nelielām šokolādes tāfelītēm līdz luksus dāvanu kastītēm ar praļiņu izlasi un personalizētu iepakojumu." },
-      { q: "Vai piemērots arī nelielām komandām?", a: "Jā, minimālais pasūtījums ir no 50 gab., bet varam piedāvāt risinājumus arī mazākām komandām." },
+      { q: "Vai piemērots arī nelielām komandām?", a: "Jā, minimālais pasūtījums ir no 1 gab., bet varam piedāvāt risinājumus arī mazākām komandām." },
       { q: "Cik ilgi pirms Ziemassvētkiem jāpasūta?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
     ]}
   />

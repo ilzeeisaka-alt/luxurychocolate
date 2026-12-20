@@ -13,7 +13,7 @@ const SokoladesIzstadem = () => (
       "Personalizēti cepumi, makarūni un kapkeiki ar Jūsu zīmola dizainu",
       "Laimes cepumi ar individuāliem vēstījumiem — interaktīvs mārketinga rīks",
       "Dizaina maketa izstrāde 24 stundu laikā. Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums.",
-      "Minimālais pasūtījums no 50 gab. — piemērots jebkura lieluma pasākumam",
+      "Minimālais pasūtījums no 1 gab. — piemērots jebkura lieluma pasākumam",
       "Droša piegāde ar temperatūras noturīgu iepakojumu visā Baltijā",
     ]}
     body={`
@@ -33,7 +33,7 @@ const SokoladesIzstadem = () => (
     ]}
     faqs={[
       { q: "Cik laicīgi jāveic pasūtījums pirms izstādes?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
-      { q: "Kāds ir minimālais pasūtījuma apjoms?", a: "Atkarīgs no produkta veida. Šokolāde ar logo pieejama no 50–100 vienībām." },
+      { q: "Kāds ir minimālais pasūtījuma apjoms?", a: "Atkarīgs no produkta veida. Šokolāde ar logo pieejama no 1 vienības." },
       { q: "Vai saldumi neizkusīs karstā izstāžu zālē?", a: "Izmantojam speciālu temperatūras noturīgu iepakojumu un sniedzam rekomendācijas uzglabāšanai stendā." },
       { q: "Vai var personalizēt arī iepakojumu?", a: "Jā, piedāvājam gan tiešo druku uz saldumiem, gan pilnībā pielāgotas kārbiņas, etiķetes un lentītes Jūsu zīmola krāsās." },
       { q: "Kādus saldumu veidus piedāvājat izstādēm?", a: "Šokolādes ar logo, personalizētus cepumus, makarūnus, kapkeikus un laimes cepumus ar individuāliem vēstījumiem." },

@@ -10,7 +10,7 @@ export const noPages: Record<string, PageContent> = {
     benefits: [
       "Premium belgisk sjokolade med personlig trykk",
       "Fullfarge logotrykk direkte på sjokoladeoverflaten",
-      "Minste bestilling fra 50 stk — perfekt også for mindre arrangementer",
+      "Minste bestilling fra 1 stk — perfekt også for mindre arrangementer",
       "Ulike former: klassiske plater, praliner, medaljonger",
       "Elegant emballasje med ditt merke",
     ],
@@ -26,7 +26,7 @@ export const noPages: Record<string, PageContent> = {
     faqs: [
       { q: "Hvordan trykkes logoen på sjokoladen?", a: "Logoen trykkes med mattrygg fullfarge-trykk direkte på sjokoladeoverflaten. Trykket er smakløst og helt trygt." },
       { q: "Hvilke sjokoladeformer er tilgjengelige?", a: "Vi tilbyr klassiske plater, praliner, medaljonger og spesialformer. Alle kan ha din logo." },
-      { q: "Hva er minste bestilling?", a: "Minste bestilling er 50 stykker — passer for både små arrangementer og store kampanjer." },
+      { q: "Hva er minste bestilling?", a: "Minste bestilling er 1 stk — passer for både små arrangementer og store kampanjer." },
       { q: "Hvor lang tid tar produksjonen?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Kan jeg legge til personlig emballasje?", a: "Ja, vi tilbyr fullt tilpasset emballasje med ditt merke — esker, bånd og innpakning." },
     ],
@@ -88,7 +88,7 @@ export const noPages: Record<string, PageContent> = {
       { q: "Passer reklamesjokolade for messer?", a: "Ja, små sjokoladeplater (5–10g) med logo er blant de mest populære reklameartiklene på messer." },
       { q: "Hvor raskt kan reklamesjokolade produseres?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Finnes det tilpasset emballasje?", a: "Ja, vi tilbyr fullt tilpasset emballasje med din reklamedesign, logo og kontaktinformasjon." },
-      { q: "Hva er minste kvantitet?", a: "Minste bestilling er 50 stykker, passer også for små arrangementer." },
+      { q: "Hva er minste kvantitet?", a: "Minste bestilling er 1 stk, passer også for små arrangementer." },
     ],
   },
   "gaver-kunder": {
@@ -132,7 +132,7 @@ export const noPages: Record<string, PageContent> = {
       "Fullfarge-trykk med konferanselogo eller temadesign",
       "Individuell emballasje med arrangementsprogram eller QR-kode",
       "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss.",
-      "Minste bestilling fra 50 stk",
+      "Minste bestilling fra 1 stk",
     ],
     body: `
       <h3 class="text-xl font-medium text-foreground mb-3">Hvorfor sjokolade for konferanser?</h3>
@@ -144,7 +144,7 @@ export const noPages: Record<string, PageContent> = {
     cta: "Bestill sjokolade for ditt arrangement",
     keywords: ["sjokolade konferanser", "konferansesjokolade", "arrangementssjokolade", "forretningsarrangement sjokolade"],
     faqs: [
-      { q: "Hvilke små sjokoladestørrelser finnes for konferanser?", a: "Vi tilbyr sjokolade fra 5g — perfekt for store arrangementer. Minste bestilling er 50 stk." },
+      { q: "Hvilke små sjokoladestørrelser finnes for konferanser?", a: "Vi tilbyr sjokolade fra 5g — perfekt for store arrangementer. Minste bestilling er 1 stk." },
       { q: "Kan konferanselogoen trykkes istedenfor firmalogoen?", a: "Ja, vi kan trykke hvilken som helst design — konferanselogo, temagrafik eller QR-kode." },
       { q: "Hvor raskt kan en konferansebestilling forberedes?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Kan individuell emballasje med arrangementsinfo legges til?", a: "Ja, vi tilbyr fullt tilpasset emballasje med konferanseprogram, dato eller QR-kode." },
@@ -177,7 +177,7 @@ export const noPages: Record<string, PageContent> = {
       { q: "Kan sjokoladen leveres individuelt til hver medarbeider?", a: "Ja, vi tilbyr individuell levering til hver medarbeiders hjemmeadresse eller kontor." },
       { q: "Kan et personlig hilsningskort legges til?", a: "Ja, hver gave kan inkludere et personlig kort med din melding og medarbeiderens navn." },
       { q: "Hvilke gavesett finnes?", a: "Vi tilbyr alt fra små sjokoladeplater til luksus gaveesker med pralinsorteringer." },
-      { q: "Passer det for små team også?", a: "Ja, minste bestilling er 50 stk, men vi kan tilby løsninger for mindre team." },
+      { q: "Passer det for små team også?", a: "Ja, minste bestilling er 1 stk, men vi kan tilby løsninger for mindre team." },
       { q: "Hvor tidlig bør jeg bestille til jul?", a: "Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
     ],
   },
@@ -240,7 +240,7 @@ export const noPages: Record<string, PageContent> = {
       { q: "Hva kan legges i esken?", a: "Inni kan man plassere et sjokolademaleri med trykk, fylte praliner eller sjokoladeplater." },
       { q: "Hvilke smaker finnes?", a: "Klassiske — hvit, melk og mørk sjokolade, samt spesialsmaker: appelsin, jordbær, karamell, honning, lime m.fl." },
       { q: "Passer det for bokkonkurranser?", a: "Ja, det er et av de mest populære formatene for bokkonkurranser og lesefremmende initiativer." },
-      { q: "Hva er minste bestilling?", a: "Minste bestilling er 50 stk. Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
+      { q: "Hva er minste bestilling?", a: "Minste bestilling er 1 stk. Produksjon og levering etter avtale. For svært hastende bestillinger kan produksjon og levering også være mulig innen én dag — avklar muligheten med oss." },
       { q: "Kan esken beholdes som suvenir?", a: "Ja, magnetlåset gjør det enkelt å åpne og lukke igjen. Mange mottakere beholder esken som dekorativ suvenir." },
     ],
   },

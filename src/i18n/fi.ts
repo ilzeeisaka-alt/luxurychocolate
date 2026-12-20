@@ -10,7 +10,7 @@ export const fiPages: Record<string, PageContent> = {
     benefits: [
       "Premium belgialainen suklaa personoidulla tulostuksella",
       "Täysvärilogon tulostus suoraan suklaan pintaan",
-      "Minimitilaus alkaen 50 kpl — sopii myös pienempiin tapahtumiin",
+      "Minimitilaus alkaen 1 kpl — sopii myös pienempiin tapahtumiin",
       "Erilaisia muotoja: klassiset levyt, pralineet, medaljonkit",
       "Tyylikäs pakkaus brändilläsi",
     ],
@@ -26,7 +26,7 @@ export const fiPages: Record<string, PageContent> = {
     faqs: [
       { q: "Miten logo tulostetaan suklaaseen?", a: "Logo tulostetaan elintarviketurvallisella täysväritulosteella suoraan suklaan pintaan. Tuloste on mauton ja täysin turvallinen." },
       { q: "Mitä suklaamuotoja on saatavilla?", a: "Tarjoamme klassisia levyjä, praliineja, medaljonkeja ja erikoismuotoja. Kaikissa voi olla logosi." },
-      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 50 kappaletta — sopii sekä pieniin tapahtumiin että suuriin kampanjoihin." },
+      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 1 kpl — sopii sekä pieniin tapahtumiin että suuriin kampanjoihin." },
       { q: "Kuinka kauan tuotanto kestää?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Voinko lisätä personoidun pakkauksen?", a: "Kyllä, tarjoamme täysin mukautettuja pakkauksia brändilläsi — laatikoita, nauhoja ja käärintää." },
     ],
@@ -88,7 +88,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Sopiiko mainossuklaa messuille?", a: "Kyllä, pienet suklaalevyt (5–10g) logolla ovat suosituimpia mainostuotteita messuilla." },
       { q: "Kuinka nopeasti mainossuklaata voidaan valmistaa?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Onko mukautettu pakkaus saatavilla?", a: "Kyllä, tarjoamme täysin mukautettuja pakkauksia mainossuunnittelullasi, logollasi ja yhteystiedoillasi." },
-      { q: "Mikä on minimikokoluokka?", a: "Minimitilaus on 50 kappaletta, sopii myös pienempiin tapahtumiin." },
+      { q: "Mikä on minimikokoluokka?", a: "Minimitilaus on 1 kpl, sopii myös pienempiin tapahtumiin." },
     ],
   },
   "lahjat-asiakkaille": {
@@ -132,7 +132,7 @@ export const fiPages: Record<string, PageContent> = {
       "Täysvärituloste konferenssilogolla tai temasuunnittelulla",
       "Yksilöllinen pakkaus tapahtumaohjelmalla tai QR-koodilla",
       "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä.",
-      "Minimitilaus alkaen 50 kpl",
+      "Minimitilaus alkaen 1 kpl",
     ],
     body: `
       <h3 class="text-xl font-medium text-foreground mb-3">Miksi suklaa konferensseihin?</h3>
@@ -144,7 +144,7 @@ export const fiPages: Record<string, PageContent> = {
     cta: "Tilaa suklaa tapahtumaasi",
     keywords: ["suklaa konferensseihin", "konferenssisuklaa", "tapahtumasuklaa", "liiketapahtuma suklaa"],
     faqs: [
-      { q: "Mitä pieniä suklaakokkoja on konferensseille?", a: "Tarjoamme suklaata alkaen 5g — sopii suuriin tapahtumiin. Minimitilaus on 50 kpl." },
+      { q: "Mitä pieniä suklaakokkoja on konferensseille?", a: "Tarjoamme suklaata alkaen 5g — sopii suuriin tapahtumiin. Minimitilaus on 1 kpl." },
       { q: "Voidaanko konferenssilogo tulostaa yrityslogon sijaan?", a: "Kyllä, voimme tulostaa minkä tahansa suunnittelun — konferenssilogon, teemagrafiikan tai QR-koodin." },
       { q: "Kuinka nopeasti konferenssitilaus voidaan valmistella?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Voidaanko yksilöllinen pakkaus tapahtumainfoilla lisätä?", a: "Kyllä, tarjoamme täysin mukautettuja pakkauksia konferenssiohjelmalla, päivämäärällä tai QR-koodilla." },
@@ -177,7 +177,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Voidaanko suklaa toimittaa yksilöllisesti jokaiselle työntekijälle?", a: "Kyllä, tarjoamme yksilöllisen toimituksen jokaisen työntekijän kotiosoitteeseen tai toimistolle." },
       { q: "Voinko lisätä personoidun tervehdyskortin?", a: "Kyllä, jokaiseen lahjaan voi sisällyttää personoidun kortin viestilläsi ja työntekijän nimellä." },
       { q: "Mitä lahjasetejä on tarjolla?", a: "Tarjoamme kaikkea pienistä suklaalevyistä luksuslahjalaatikoihin praliinilajitelmilla." },
-      { q: "Sopiiko se pienille tiimeille?", a: "Kyllä, minimitilaus on 50 kpl, mutta voimme tarjota ratkaisuja myös pienemmille tiimeille." },
+      { q: "Sopiiko se pienille tiimeille?", a: "Kyllä, minimitilaus on 1 kpl, mutta voimme tarjota ratkaisuja myös pienemmille tiimeille." },
       { q: "Kuinka aikaisin minun pitäisi tilata jouluun?", a: "Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
     ],
   },
@@ -240,7 +240,7 @@ export const fiPages: Record<string, PageContent> = {
       { q: "Mitä laatikon sisään voi laittaa?", a: "Sisään voi laittaa suklaamaalauksen tulosteella, täytettyjä praliineja tai suklaalevyjä." },
       { q: "Mitä makuja on tarjolla?", a: "Klassiset — valkoinen, maito ja tumma suklaa, sekä erikoismaut: appelsiini, mansikka, karamelli, hunaja, lime ym." },
       { q: "Sopiiko se kirjakilpailuihin?", a: "Kyllä, se on yksi suosituimmista muodoista kirjakilpailuihin ja lukemisen edistämisaloitteisiin." },
-      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 50 kpl. Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
+      { q: "Mikä on minimitilaus?", a: "Minimitilaus on 1 kpl. Tuotanto ja toimitus sopimuksen mukaan. Erittäin kiireelliset tilaukset voidaan mahdollisesti valmistaa ja toimittaa yhdessä päivässä — varmista mahdollisuus meiltä." },
       { q: "Voidaanko laatikko säilyttää muistona?", a: "Kyllä, magneettilukkio mahdollistaa helpon avaamisen ja sulkemisen uudelleen. Monet vastaanottajat säilyttävät laatikon koristeellisena muistona." },
     ],
   },

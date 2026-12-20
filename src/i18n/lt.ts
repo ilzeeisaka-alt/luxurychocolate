@@ -10,7 +10,7 @@ export const ltPages: Record<string, PageContent> = {
     benefits: [
       "Premium belgiškas šokoladas su personalizuotu spausdinamu",
       "Pilnos spalvos logotipo spausdinimas tiesiog ant šokolado paviršiaus",
-      "Minimalus užsakymas nuo 50 vnt. — tinka ir mažesniems renginiams",
+      "Minimalus užsakymas nuo 1 vnt. — tinka ir mažesniems renginiams",
       "Įvairios formos: klasikiniai plytelės, pralinė, medalionai",
       "Elegantiškas pakavimas su jūsų prekės ženklu",
     ],
@@ -26,7 +26,7 @@ export const ltPages: Record<string, PageContent> = {
     faqs: [
       { q: "Kaip logotipas spausdinamas ant šokolado?", a: "Logotipas spausdinamas maistui saugia pilnos spalvos spauda tiesiog ant šokolado paviršiaus. Spauda yra beskonė ir visiškai saugi." },
       { q: "Kokios šokolado formos galimos?", a: "Siūlome klasikines plyteles, pralinė, medalionus ir individualias formas. Kiekviena gali turėti jūsų logotipą." },
-      { q: "Koks minimalus užsakymas?", a: "Minimalus užsakymas — 50 vnt. Tinka tiek mažiems renginiams, tiek didelėms kampanijoms." },
+      { q: "Koks minimalus užsakymas?", a: "Minimalus užsakymas — 1 vnt. Tinka tiek mažiems renginiams, tiek didelėms kampanijoms." },
       { q: "Kiek laiko užtrunka gamyba?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima pridėti personalizuotą pakuotę?", a: "Taip, siūlome pilnai pritaikytą pakuotę su jūsų prekės ženklu — dėžutes, kaspinus ir įvyniojimą." },
     ],
@@ -88,7 +88,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Ar reklaminis šokoladas tinka parodoms?", a: "Taip, maži šokolado plyteliai (5–10g) su logotipu — vienas populiariausių reklaminių produktų parodose." },
       { q: "Kaip greitai galima pagaminti reklaminį šokoladą?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima individuali pakuotė?", a: "Taip, siūlome pilnai pritaikytą pakuotę su jūsų reklaminiu dizainu, logotipu ir kontaktine informacija." },
-      { q: "Koks minimalus kiekis?", a: "Minimalus užsakymas — 50 vnt., tinka ir mažesniems renginiams." },
+      { q: "Koks minimalus kiekis?", a: "Minimalus užsakymas — 1 vnt., tinka ir mažesniems renginiams." },
     ],
   },
   "dovanos-klientams": {
@@ -132,7 +132,7 @@ export const ltPages: Record<string, PageContent> = {
       "Pilnos spalvos spauda su konferencijos logotipu ar tematiniu dizainu",
       "Individuali pakuotė su renginio programa ar QR kodu",
       "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.",
-      "Minimalus užsakymas nuo 50 vnt.",
+      "Minimalus užsakymas nuo 1 vnt.",
     ],
     body: `
       <h3 class="text-xl font-medium text-foreground mb-3">Kodėl šokoladas konferencijoms?</h3>
@@ -144,7 +144,7 @@ export const ltPages: Record<string, PageContent> = {
     cta: "Užsakyti šokoladą savo renginiui",
     keywords: ["šokoladas konferencijoms", "konferencijos šokolado dovanos", "renginio firminis šokoladas", "verslo renginio šokoladas"],
     faqs: [
-      { q: "Kokie maži šokoladai konferencijoms yra galimi?", a: "Siūlome šokoladus nuo 5g — tinka dideliems renginiams. Minimalus užsakymas — 50 vnt." },
+      { q: "Kokie maži šokoladai konferencijoms yra galimi?", a: "Siūlome šokoladus nuo 5g — tinka dideliems renginiams. Minimalus užsakymas — 1 vnt." },
       { q: "Ar konferencijos logotipą galima spausdinti vietoj įmonės logotipo?", a: "Taip, galime spausdinti bet kokį dizainą — konferencijos logotipą, teminę grafiką ar net QR kodą." },
       { q: "Kaip greitai galima paruošti konferencijos užsakymą?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima individuali pakuotė su renginio info?", a: "Taip, siūlome pilnai pritaikytą pakuotę — su konferencijos programa, data ar QR kodu." },
@@ -177,7 +177,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Ar šokoladą galima pristatyti individualiai kiekvienam darbuotojui?", a: "Taip, siūlome individualų pristatymą kiekvieno darbuotojo namų adresu arba biurą." },
       { q: "Ar galima pridėti personalizuotą sveikinimo kortelę?", a: "Taip, prie kiekvienos dovanos galima pridėti personalizuotą kortelę su jūsų žinute ir darbuotojo vardu." },
       { q: "Kokius dovanų rinkinius siūlote?", a: "Siūlome viską nuo mažų šokoladų iki prabangių dovanų dėžučių su pralinė rinkiniais." },
-      { q: "Ar tinka ir mažoms komandoms?", a: "Taip, minimalus užsakymas — 50 vnt., bet galime pasiūlyti sprendimus ir mažesnėms komandoms." },
+      { q: "Ar tinka ir mažoms komandoms?", a: "Taip, minimalus užsakymas — 1 vnt., bet galime pasiūlyti sprendimus ir mažesnėms komandoms." },
       { q: "Kada turėčiau užsakyti Kalėdoms?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
     ],
   },
@@ -240,7 +240,7 @@ export const ltPages: Record<string, PageContent> = {
       { q: "Ką galima įdėti į dėžutę?", a: "Viduje galima įdėti šokolado \"paveikslą\" su spauda, saldainius su įdaru ar šokolado plyteles." },
       { q: "Kokie skoniai galimi?", a: "Klasikiniai — baltas, pieninis ir tamsus šokoladas, taip pat specialūs skoniai: apelsinų, braškių, karamelės, medaus, laimų ir kt." },
       { q: "Ar tinka knygų konkursams?", a: "Taip, tai vienas populiariausių formatų knygų konkursams ir skaitymo skatinimo iniciatyvoms." },
-      { q: "Koks minimalus užsakymas?", a: "Minimalus užsakymas — 50 vnt. Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
+      { q: "Koks minimalus užsakymas?", a: "Minimalus užsakymas — 1 vnt. Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
       { q: "Ar galima dėžutę saugoti kaip suvenyrą?", a: "Taip, magnetinis užsegimas leidžia lengvai atidaryti ir uždaryti pakartotinai. Daugelis gavėjų saugo dėžutę kaip dekoratyvinį suvenyrą." },
     ],
   },
@@ -255,7 +255,7 @@ export const ltPages: Record<string, PageContent> = {
       "Personalizuoti sausainiai, makaronai ir keksiukai su jūsų prekės ženklo dizainu",
       "Laimės sausainiai su individualiais pranešimais — interaktyvus rinkodaros įrankis",
       "Dizaino maketas per 24 valandas. Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis.",
-      "Minimalus užsakymas nuo 50 vnt. — tinka bet kokio dydžio renginiui",
+      "Minimalus užsakymas nuo 1 vnt. — tinka bet kokio dydžio renginiui",
       "Saugus pristatymas su temperatūrai atspariu pakuote visoje Baltijoje",
     ],
     body: `
@@ -268,7 +268,7 @@ export const ltPages: Record<string, PageContent> = {
     keywords: ["saldumynai parodoms", "šokoladas su logotipu konferencijoms", "reklaminiai saldumynai", "parodų rinkodara", "sausainiai su logotipu", "laimės sausainiai", "makaronai su logotipu"],
     faqs: [
       { q: "Kiek iš anksto reikia užsakyti prieš parodą?", a: "Gamyba ir pristatymas pagal susitarimą. Labai skubiems užsakymams galima pagaminti ir pristatyti per vieną dieną — galimybę suderinkite su mumis." },
-      { q: "Koks minimalus užsakymas?", a: "Priklauso nuo produkto tipo. Šokoladas su logotipu prieinamas nuo 50–100 vienetų." },
+      { q: "Koks minimalus užsakymas?", a: "Priklauso nuo produkto tipo. Šokoladas su logotipu prieinamas nuo 1 vnt.." },
       { q: "Ar saldumynai neištirps šiltoje parodų salėje?", a: "Naudojame specialią temperatūrai atsparią pakuotę ir pateikiame rekomendacijas dėl laikymo stende." },
       { q: "Ar galima personalizuoti ir pakuotę?", a: "Taip, siūlome tiesioginį spausdinimą ant saldumynų ir visiškai pritaikytas dėžutes, etiketes bei juosteles jūsų prekės ženklo spalvomis." },
       { q: "Kokius saldumynų tipus siūlote parodoms?", a: "Šokoladus su logotipu, personalizuotus sausainius, makaronus, keksiukus ir laimės sausainius su individualiais pranešimais." },

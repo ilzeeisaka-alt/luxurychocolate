@@ -2,7 +2,7 @@
 
 export const nlQuickFacts = {
   heading: "Waarom voor ons kiezen",
-  facts: ["Minimale bestelling: vanaf 50 stuks", "Productie en levering in overleg. Bij zeer dringende bestellingen kunnen productie en levering ook binnen één dag mogelijk zijn — bevestig de mogelijkheid met ons.", "Premium Belgische chocolade", "Op maat ontworpen met uw logo"],
+  facts: ["Minimale bestelling: vanaf 1 stuk", "Productie en levering in overleg. Bij zeer dringende bestellingen kunnen productie en levering ook binnen één dag mogelijk zijn — bevestig de mogelijkheid met ons.", "Premium Belgische chocolade", "Op maat ontworpen met uw logo"],
 };
 
 export const nlClientExamples = {
@@ -44,7 +44,7 @@ export const nlProducts = {
 export const nlFaqContent = {
   heading: "Veelgestelde vragen",
   items: [
-    { q: "Wat is de minimale bestelling voor gepersonaliseerde chocolade?", a: "De minimale bestelling is 50 stuks. Dit is een handige hoeveelheid voor zowel kleinere evenementen als grote bedrijfscampagnes." },
+    { q: "Wat is de minimale bestelling voor gepersonaliseerde chocolade?", a: "De minimale bestelling is 1 stuk. Dit is een handige hoeveelheid voor zowel kleinere evenementen als grote bedrijfscampagnes." },
     { q: "Hoe lang duurt de productie van chocolade met logo?", a: "Productie en levering in overleg. Bij zeer dringende bestellingen kunnen productie en levering ook binnen één dag mogelijk zijn — bevestig de mogelijkheid met ons." },
     { q: "Welke kwaliteit chocolade wordt gebruikt?", a: "Wij gebruiken uitsluitend premium Belgische chocolade — melk, puur en wit van gecertificeerde producenten." },
     { q: "Kan ik chocolade met fullcolor druk bestellen?", a: "Ja, wij bieden fullcolor druk direct op het chocolade-oppervlak — uw logo, ontwerp of elk grafisch motief. De druk is voedselveilig." },

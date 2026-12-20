@@ -9,7 +9,7 @@ const SokoladesArLogo = () => (
     benefits={[
       "Premium Beļģu šokolāde ar individuālu apdruku",
       "Pilnkrāsu logo apdruka tieši uz šokolādes virsmas",
-      "Izgatavošana no 50 gab. — ideāli arī mazākiem pasūtījumiem",
+      "Izgatavošana no 1 gab. — ideāli arī mazākiem pasūtījumiem",
       "Dažādas formas: klasiskā tāfelīte, konfektes, medaljoni",
       "Elegants iepakojums ar Jūsu brendingu",
     ]}
@@ -29,7 +29,7 @@ const SokoladesArLogo = () => (
     faqs={[
       { q: "Kā logo tiek uzdrukāts uz šokolādes?", a: "Logo tiek uzdrukāts ar pārtikas drošu pilnkrāsu apdruku tieši uz šokolādes virsmas. Apdruka ir bez garšas un pilnībā droša." },
       { q: "Kādas šokolādes formas ir pieejamas?", a: "Piedāvājam klasiskās tāfelītes, konfektes, medaljonus un individuālas formas. Katru var papildināt ar Jūsu logo." },
-      { q: "Kāds ir minimālais pasūtījums?", a: "Minimālais pasūtījums ir no 50 gab. — piemērots gan mazākiem pasākumiem, gan lielām kampaņām." },
+      { q: "Kāds ir minimālais pasūtījums?", a: "Minimālais pasūtījums ir no 1 gab. — piemērots gan mazākiem pasākumiem, gan lielām kampaņām." },
       { q: "Cik ilgi aizņem izgatavošana?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Vai var pievienot arī personalizētu iepakojumu?", a: "Jā, piedāvājam pilnībā personalizētus iepakojumus ar Jūsu brendingu — kastītes, lentītes un iesaiņojumu." },
     ]}

@@ -10,7 +10,7 @@ export const enPages: Record<string, PageContent> = {
     benefits: [
       "Premium Belgian chocolate with personalized printing",
       "Full-color logo printing directly on the chocolate surface",
-      "Minimum order from 50 pcs — ideal for smaller events too",
+      "Minimum order from 1 pc — ideal for smaller events too",
       "Various shapes: classic bars, pralines, medallions",
       "Elegant packaging with your branding",
     ],
@@ -26,7 +26,7 @@ export const enPages: Record<string, PageContent> = {
     faqs: [
       { q: "How is the logo printed on the chocolate?", a: "The logo is printed with food-safe full-color printing directly on the chocolate surface. The print is tasteless and completely safe." },
       { q: "What chocolate shapes are available?", a: "We offer classic bars, pralines, medallions, and custom shapes. Each can feature your logo." },
-      { q: "What is the minimum order?", a: "The minimum order is 50 pieces — suitable for both small events and large campaigns." },
+      { q: "What is the minimum order?", a: "The minimum order is 1 piece — suitable for both small events and large campaigns." },
       { q: "How long does production take?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Can I add personalized packaging?", a: "Yes, we offer fully customized packaging with your branding — boxes, ribbons, and wrapping." },
     ],
@@ -88,7 +88,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "Is promotional chocolate suitable for exhibitions?", a: "Yes, small chocolate bars (5–10g) with a logo are one of the most popular promo products at exhibitions and conferences." },
       { q: "How quickly can promotional chocolate be made?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Is custom packaging available?", a: "Yes, we offer fully customized packaging with your promotional design, logo, and contact information." },
-      { q: "What is the minimum quantity?", a: "The minimum order is 50 pieces, suitable for small events as well." },
+      { q: "What is the minimum quantity?", a: "The minimum order is 1 piece, suitable for small events as well." },
     ],
   },
   "client-gifts": {
@@ -132,7 +132,7 @@ export const enPages: Record<string, PageContent> = {
       "Full-color printing with conference logo or themed design",
       "Individual packaging with event program or QR code",
       "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.",
-      "Minimum order from 50 pcs — suitable for any event size",
+      "Minimum order from 1 pc — suitable for any event size",
     ],
     body: `
       <h3 class="text-xl font-medium text-foreground mb-3">Why chocolate for conferences?</h3>
@@ -144,7 +144,7 @@ export const enPages: Record<string, PageContent> = {
     cta: "Order chocolate for your event",
     keywords: ["chocolate for conferences", "conference chocolate gifts", "event branded chocolate", "chocolate for business events", "conference gifts", "event chocolate with logo"],
     faqs: [
-      { q: "What small chocolate sizes are available for conferences?", a: "We offer chocolates from 5g — perfect for distribution at large events. Minimum order is 50 pcs." },
+      { q: "What small chocolate sizes are available for conferences?", a: "We offer chocolates from 5g — perfect for distribution at large events. Minimum order is 1 pc." },
       { q: "Can the conference logo be printed instead of a company logo?", a: "Yes, we can print any design — conference logo, themed graphics, or even a QR code." },
       { q: "How quickly can a conference order be prepared?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Can individual packaging with event info be added?", a: "Yes, we offer fully customized packaging — with the conference program, date, or QR code." },
@@ -177,7 +177,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "Can chocolate be delivered individually to each employee?", a: "Yes, we offer individual delivery to each employee's home address or office." },
       { q: "Can a personalized greeting card be added?", a: "Yes, each gift can include a personalized card with your message and the employee's name." },
       { q: "What gift sets are available?", a: "We offer everything from small chocolate bars to luxury gift boxes with praline assortments and personalized packaging." },
-      { q: "Is it suitable for small teams too?", a: "Yes, the minimum order is 50 pcs, but we can offer solutions for smaller teams as well." },
+      { q: "Is it suitable for small teams too?", a: "Yes, the minimum order is 1 pc, but we can offer solutions for smaller teams as well." },
       { q: "How early should I order for Christmas?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
     ],
   },
@@ -240,7 +240,7 @@ export const enPages: Record<string, PageContent> = {
       { q: "What can be placed inside the box?", a: "Inside you can place a chocolate painting with detailed print, filled chocolate pralines or chocolate bars — content is tailored to your event or purpose." },
       { q: "What flavors are available?", a: "We offer classic — white, milk and dark chocolate, as well as special flavors: orange, strawberry, caramel, honey, lime and more." },
       { q: "Is it suitable for book competitions and libraries?", a: "Yes, this is one of the most popular formats for book and reading promotion initiatives — it serves as both a prize and a keepsake." },
-      { q: "What is the minimum order?", a: "Minimum order is 50 pcs. Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
+      { q: "What is the minimum order?", a: "Minimum order is 1 pc. Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
       { q: "Can the box be kept as a keepsake?", a: "Yes, the magnetic closure allows easy reopening and resealing. Many recipients keep the box as a decorative keepsake." },
     ],
   },
@@ -255,7 +255,7 @@ export const enPages: Record<string, PageContent> = {
       "Personalized cookies, macarons and cupcakes with your brand design",
       "Fortune cookies with custom messages — an interactive marketing tool",
       "Design mockup within 24 hours. Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us.",
-      "Minimum order from 50 pcs — suitable for any event size",
+      "Minimum order from 1 pc — suitable for any event size",
       "Safe delivery with temperature-resistant packaging across the Baltics",
     ],
     body: `
@@ -268,7 +268,7 @@ export const enPages: Record<string, PageContent> = {
     keywords: ["exhibition stand chocolate", "personalized sweets for conferences", "branded chocolate events", "trade show marketing sweets", "logo cookies", "fortune cookies branding", "macarons with logo", "cupcakes exhibitions", "lead generation exhibition"],
     faqs: [
       { q: "How early should I order before the exhibition?", a: "Production and delivery by agreement. For very urgent orders, production and delivery may also be possible within one day — please confirm availability with us." },
-      { q: "What is the minimum order?", a: "Depends on product type. Logo chocolate is available from 50–100 units." },
+      { q: "What is the minimum order?", a: "Depends on product type. Logo chocolate is available from 1 unit." },
       { q: "Won't the sweets melt in a warm exhibition hall?", a: "We use special temperature-resistant packaging and provide storage recommendations for your stand." },
       { q: "Can you personalize the packaging too?", a: "Yes, we offer direct printing on sweets as well as fully customized boxes, labels and ribbons in your brand colors." },
       { q: "What types of sweets do you offer for exhibitions?", a: "Logo chocolates, personalized cookies, macarons, cupcakes and fortune cookies with custom messages." },

@@ -31,7 +31,7 @@ const ReklamasSokolade = () => (
       { q: "Vai reklāmas šokolāde ir piemērota izstādēm?", a: "Jā, mazās šokolādes tāfelītes (5–10g) ar logo ir viens no populārākajiem promo produktiem izstādēs un konferencēs." },
       { q: "Cik ātri var izgatavot reklāmas šokolādi?", a: "Izgatavošana un piegāde pēc vienošanās. Ļoti steidzamiem pasūtījumiem iespējama arī izgatavošana un piegāde vienas dienas laikā — lūdzu, saskaņojiet iespēju ar mums." },
       { q: "Vai ir iespējams individuāls iepakojums?", a: "Jā, piedāvājam pilnībā personalizētus iepakojumus — ar Jūsu reklāmas dizainu, logo un kontaktinformāciju." },
-      { q: "Kāds ir minimālais daudzums?", a: "Minimālais pasūtījums ir no 50 gab., kas ir piemērots arī nelieliem pasākumiem." },
+      { q: "Kāds ir minimālais daudzums?", a: "Minimālais pasūtījums ir no 1 gab., kas ir piemērots arī nelieliem pasākumiem." },
     ]}
   />
 );

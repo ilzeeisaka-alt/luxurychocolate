@@ -21,7 +21,7 @@ const ideas = [
 
 const faqs = [
   { q: "Milline on parim korporatiivkingitus klientidele?", a: "Personaliseeritud šokolaad ettevõtte logoga on üks tõhusamaid korporatiivkingitusi — universaalselt hinnatud, elegantne ja loob positiivse maitsemälestuse." },
-  { q: "Milline on minimaalne tellimus korporatiivkingitusteks?", a: "Minimaalne tellimus on 50 tükki — sobib nii väiksematele üritustele kui ka suurtele kampaaniatele." },
+  { q: "Milline on minimaalne tellimus korporatiivkingitusteks?", a: "Minimaalne tellimus on 1 tk — sobib nii väiksematele üritustele kui ka suurtele kampaaniatele." },
   { q: "Millal peaksin korporatiivkingitusi planeerima?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
   { q: "Kas saan tellida individuaalse disainiga kingitusi?", a: "Jah, pakume nii universaalset logotrükki kui ka individuaalset personaliseerimist igale kingitusele eraldi." },
   { q: "Millised on populaarseimad puhused korporatiivkingitusteks?", a: "Jõulud, aastaloppu tunnustus, konverentsid, lepingute allkirjastamine, ettevõtte aastapäevad ja VIP-külalislahkus." },

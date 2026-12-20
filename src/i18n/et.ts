@@ -10,7 +10,7 @@ export const etPages: Record<string, PageContent> = {
     benefits: [
       "Premium Belgia šokolaad personaalse trükiga",
       "Täisvärviline logo trükk otse šokolaadi pinnale",
-      "Minimaalne tellimus alates 50 tk — sobib ka väiksematele üritustele",
+      "Minimaalne tellimus alates 1 tk — sobib ka väiksematele üritustele",
       "Erinevad kujud: klassikalised tahvlid, pralineed, medaljonid",
       "Elegantne pakend teie brändinguga",
     ],
@@ -26,7 +26,7 @@ export const etPages: Record<string, PageContent> = {
     faqs: [
       { q: "Kuidas logo šokolaadile trükitakse?", a: "Logo trükitakse toiduohutu täisvärvilise trükiga otse šokolaadi pinnale. Trükk on maitsetu ja täiesti ohutu." },
       { q: "Millised šokolaadi kujud on saadaval?", a: "Pakume klassikalisi tahvleid, pralineesid, medaljoneid ja eritellimuse kujusid. Igaühele saab lisada teie logo." },
-      { q: "Milline on minimaalne tellimus?", a: "Minimaalne tellimus on 50 tükki — sobib nii väikestele üritustele kui ka suurtele kampaaniatele." },
+      { q: "Milline on minimaalne tellimus?", a: "Minimaalne tellimus on 1 tk — sobib nii väikestele üritustele kui ka suurtele kampaaniatele." },
       { q: "Kui kaua tootmine aega võtab?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
       { q: "Kas saan lisada personaalse pakendi?", a: "Jah, pakume täielikult kohandatud pakendeid teie brändinguga — karbid, lindid ja ümbrikud." },
     ],
@@ -88,7 +88,7 @@ export const etPages: Record<string, PageContent> = {
       { q: "Kas reklaamšokolaad sobib messidele?", a: "Jah, väikesed šokolaadid (5–10g) logoga on üks populaarsemaid reklaamtooteid messidel." },
       { q: "Kui kiiresti saab reklaamšokolaadi valmistada?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
       { q: "Kas eritellimuse pakend on saadaval?", a: "Jah, pakume täielikult kohandatud pakendeid teie reklaamdisaini, logo ja kontaktandmetega." },
-      { q: "Milline on minimaalne kogus?", a: "Minimaalne tellimus on 50 tükki, sobib ka väiksematele üritustele." },
+      { q: "Milline on minimaalne kogus?", a: "Minimaalne tellimus on 1 tk, sobib ka väiksematele üritustele." },
     ],
   },
   "kingitused-klientidele": {
@@ -132,7 +132,7 @@ export const etPages: Record<string, PageContent> = {
       "Täisvärviline trükk konverentsi logo või teemadisainiga",
       "Individuaalne pakend ürituse programmi või QR-koodiga",
       "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega.",
-      "Minimaalne tellimus alates 50 tk",
+      "Minimaalne tellimus alates 1 tk",
     ],
     body: `
       <h3 class="text-xl font-medium text-foreground mb-3">Miks šokolaad konverentsidele?</h3>
@@ -144,7 +144,7 @@ export const etPages: Record<string, PageContent> = {
     cta: "Telli šokolaad oma üritusele",
     keywords: ["šokolaad konverentsidele", "konverentsi šokolaadikingitused", "ürituse bränditud šokolaad", "äriürituse šokolaad"],
     faqs: [
-      { q: "Millised väikesed šokolaadid on konverentsidele saadaval?", a: "Pakume šokolaade alates 5g — sobivad suurte ürituste jaoks. Minimaalne tellimus on 50 tk." },
+      { q: "Millised väikesed šokolaadid on konverentsidele saadaval?", a: "Pakume šokolaade alates 5g — sobivad suurte ürituste jaoks. Minimaalne tellimus on 1 tk." },
       { q: "Kas konverentsi logo saab trükkida ettevõtte logo asemel?", a: "Jah, saame trükkida mis tahes disaini — konverentsi logo, teemagraafika või isegi QR-koodi." },
       { q: "Kui kiiresti saab konverentsi tellimust valmistada?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
       { q: "Kas ürituse infoga individuaalne pakend on võimalik?", a: "Jah, pakume täielikult kohandatud pakendeid — konverentsi programmi, kuupäeva või QR-koodiga." },
@@ -177,7 +177,7 @@ export const etPages: Record<string, PageContent> = {
       { q: "Kas šokolaadi saab tarnida individuaalselt igale töötajale?", a: "Jah, pakume individuaalset tarnet iga töötaja koduaadressile või kontorisse." },
       { q: "Kas personaalse tervituskaardi saab lisada?", a: "Jah, igale kingitusele saab lisada personaalse kaardi teie sõnumi ja töötaja nimega." },
       { q: "Milliseid kinkekomplekte pakute?", a: "Pakume kõike alates väikestest šokolaadidest kuni luksuslike kinkekarpideni pralinee valikutega." },
-      { q: "Kas see sobib ka väikestele meeskondadele?", a: "Jah, minimaalne tellimus on 50 tk, kuid pakume lahendusi ka väiksematele meeskondadele." },
+      { q: "Kas see sobib ka väikestele meeskondadele?", a: "Jah, minimaalne tellimus on 1 tk, kuid pakume lahendusi ka väiksematele meeskondadele." },
       { q: "Kui varakult peaksin jõuludeks tellima?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
     ],
   },
@@ -240,7 +240,7 @@ export const etPages: Record<string, PageContent> = {
       { q: "Mida saab karbi sisse panna?", a: "Sisse saab panna šokolaadi \"maali\" detailse trükiga, täidistega pralineesid või šokolaadotahvleid." },
       { q: "Millised maitsed on saadaval?", a: "Klassikalised — valge, piima ja tume šokolaad, samuti erimaitsed: apelsin, maasikas, karamell, mesi, laim jm." },
       { q: "Kas sobib raamatukonkurssidele?", a: "Jah, see on üks populaarsemaid formaate raamatukonkurssidele ja lugemise edendamise algatustele." },
-      { q: "Milline on minimaalne tellimus?", a: "Minimaalne tellimus on 50 tk. Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
+      { q: "Milline on minimaalne tellimus?", a: "Minimaalne tellimus on 1 tk. Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
       { q: "Kas karpi saab hoida mälestusesemena?", a: "Jah, magnetiline sulguir võimaldab kerget avamist ja sulgemist. Paljud saajad hoiavad karpi dekoratiivse mälestusesemena." },
     ],
   },
@@ -255,7 +255,7 @@ export const etPages: Record<string, PageContent> = {
       "Personaliseeritud küpsised, makroonid ja cupcake'id teie brändi disainiga",
       "Õnneküpsised individuaalsete sõnumitega — interaktiivne turundusvahend",
       "Disainimaketi valmistamine 24 tunni jooksul. Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega.",
-      "Minimaalne tellimus alates 50 tk — sobib igale ürituse suurusele",
+      "Minimaalne tellimus alates 1 tk — sobib igale ürituse suurusele",
       "Turvaline tarne temperatuurikindla pakendiga üle kogu Baltikumi",
     ],
     body: `
@@ -268,7 +268,7 @@ export const etPages: Record<string, PageContent> = {
     keywords: ["maiustused messidele", "logoga šokolaad konverentsidele", "reklaam maiustused", "messturundus", "logoga küpsised", "õnneküpsised", "makroonid logoga"],
     faqs: [
       { q: "Kui varakult tuleb enne messi tellida?", a: "Valmistamine ja tarne kokkuleppel. Väga kiireloomuliste tellimuste puhul on võimalik ka valmistamine ja tarne ühe päeva jooksul — palun kinnitage võimalus meiega." },
-      { q: "Milline on minimaalne tellimus?", a: "Sõltub toote tüübist. Logoga šokolaad on saadaval alates 50–100 ühikust." },
+      { q: "Milline on minimaalne tellimus?", a: "Sõltub toote tüübist. Logoga šokolaad on saadaval alates 1 ühikust." },
       { q: "Kas maiustused ei sula soojeas messisaalis?", a: "Kasutame spetsiaalset temperatuurikindlat pakendit ja anname soovitusi stendil hoiustamiseks." },
       { q: "Kas saab personaliseerida ka pakendit?", a: "Jah, pakume otsetrükki maiustustele ja täielikult kohandatud karbikesi, etikette ja paelaid teie brändi värvides." },
       { q: "Milliseid maiustusi pakute messidele?", a: "Logoga šokolaade, personaliseeritud küpsiseid, makroone, cupcake'e ja õnneküpsiseid individuaalsete sõnumitega." },

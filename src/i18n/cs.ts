@@ -2,7 +2,7 @@
 
 export const csQuickFacts = {
   heading: "Proč si vybrat nás",
-  facts: ["Minimální objednávka: od 50 ks", "Výroba a doručení po dohodě. U velmi naléhavých objednávek může být výroba a doručení možné i během jednoho dne — ověřte si možnost u nás.", "Premium belgická čokoláda", "Individuální design s vaším logem"],
+  facts: ["Minimální objednávka: od 1 ks", "Výroba a doručení po dohodě. U velmi naléhavých objednávek může být výroba a doručení možné i během jednoho dne — ověřte si možnost u nás.", "Premium belgická čokoláda", "Individuální design s vaším logem"],
 };
 
 export const csClientExamples = {
@@ -44,7 +44,7 @@ export const csProducts = {
 export const csFaqContent = {
   heading: "Často kladené otázky",
   items: [
-    { q: "Jaká je minimální objednávka pro personalizovanou čokoládu?", a: "Minimální objednávka je 50 kusů. To je pohodlné množství jak pro menší akce, tak pro velké firemní kampaně." },
+    { q: "Jaká je minimální objednávka pro personalizovanou čokoládu?", a: "Minimální objednávka je 1 kus. To je pohodlné množství jak pro menší akce, tak pro velké firemní kampaně." },
     { q: "Jak dlouho trvá výroba čokolády s logem?", a: "Výroba a doručení po dohodě. U velmi naléhavých objednávek může být výroba a doručení možné i během jednoho dne — ověřte si možnost u nás." },
     { q: "Jaká kvalita čokolády se používá?", a: "Používáme výhradně premium belgickou čokoládu — mléčnou, hořkou a bílou od certifikovaných výrobců." },
     { q: "Mohu objednat čokoládu s plnobarevným tiskem?", a: "Ano, nabízíme plnobarevný tisk přímo na povrch čokolády — vaše logo, design nebo jakýkoliv grafický motiv. Tisk je bezpečný pro potraviny." },

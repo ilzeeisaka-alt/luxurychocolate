@@ -10,7 +10,7 @@ export const svPages: Record<string, PageContent> = {
     benefits: [
       "Premium belgisk choklad med personligt tryck",
       "Fullfärgstryck direkt på chokladytan",
-      "Minsta beställning från 50 st — perfekt även för mindre evenemang",
+      "Minsta beställning från 1 st — perfekt även för mindre evenemang",
       "Olika former: klassiska kakor, praliner, medaljonger",
       "Elegant förpackning med ditt varumärke",
     ],
@@ -26,7 +26,7 @@ export const svPages: Record<string, PageContent> = {
     faqs: [
       { q: "Hur trycks logotypen på chokladen?", a: "Logotypen trycks med livsmedelssäkert fullfärgstryck direkt på chokladytan. Trycket är smaklöst och helt säkert." },
       { q: "Vilka chokladformer finns tillgängliga?", a: "Vi erbjuder klassiska kakor, praliner, medaljonger och specialformer. Alla kan ha din logotyp." },
-      { q: "Vad är minsta beställning?", a: "Minsta beställning är 50 stycken — lämplig för både små evenemang och stora kampanjer." },
+      { q: "Vad är minsta beställning?", a: "Minsta beställning är 1 st — lämplig för både små evenemang och stora kampanjer." },
       { q: "Hur lång tid tar produktionen?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Kan jag lägga till personlig förpackning?", a: "Ja, vi erbjuder helt anpassade förpackningar med ditt varumärke — lådor, band och inslagning." },
     ],
@@ -88,7 +88,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Passar reklamchoklad för mässor?", a: "Ja, små chokladkakor (5–10g) med logotyp är bland de populäraste reklamartiklarna på mässor." },
       { q: "Hur snabbt kan reklamchoklad produceras?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Finns anpassad förpackning?", a: "Ja, vi erbjuder helt anpassade förpackningar med din reklamdesign, logotyp och kontaktuppgifter." },
-      { q: "Vad är minsta kvantitet?", a: "Minsta beställning är 50 stycken, passar även för mindre evenemang." },
+      { q: "Vad är minsta kvantitet?", a: "Minsta beställning är 1 st, passar även för mindre evenemang." },
     ],
   },
   "presenter-kunder": {
@@ -132,7 +132,7 @@ export const svPages: Record<string, PageContent> = {
       "Fullfärgstryck med konferenslogotyp eller temadesign",
       "Individuell förpackning med evenemangsprogram eller QR-kod",
       "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss.",
-      "Minsta beställning från 50 st",
+      "Minsta beställning från 1 st",
     ],
     body: `
       <h3 class="text-xl font-medium text-foreground mb-3">Varför choklad för konferenser?</h3>
@@ -144,7 +144,7 @@ export const svPages: Record<string, PageContent> = {
     cta: "Beställ choklad för ditt evenemang",
     keywords: ["choklad konferenser", "konferenschoklad", "evenemangschoklad", "affärsevenemang choklad"],
     faqs: [
-      { q: "Vilka små chokladstorlekar finns för konferenser?", a: "Vi erbjuder choklad från 5g — perfekt för stora evenemang. Minsta beställning är 50 st." },
+      { q: "Vilka små chokladstorlekar finns för konferenser?", a: "Vi erbjuder choklad från 5g — perfekt för stora evenemang. Minsta beställning är 1 st." },
       { q: "Kan konferenslogotypen tryckas istället för företagslogotyp?", a: "Ja, vi kan trycka valfri design — konferenslogotyp, temagrafik eller QR-kod." },
       { q: "Hur snabbt kan en konferensbeställning förberedas?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Kan individuell förpackning med evenemangsinfo läggas till?", a: "Ja, vi erbjuder helt anpassade förpackningar med konferensprogram, datum eller QR-kod." },
@@ -177,7 +177,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Kan chokladen levereras individuellt till varje medarbetare?", a: "Ja, vi erbjuder individuell leverans till varje medarbetares hemadress eller kontor." },
       { q: "Kan ett personligt hälsningskort läggas till?", a: "Ja, varje present kan inkludera ett personligt kort med ditt meddelande och medarbetarens namn." },
       { q: "Vilka presentset finns?", a: "Vi erbjuder allt från små chokladkakor till lyxiga presentlådor med pralinsorteringar." },
-      { q: "Passar det för små team också?", a: "Ja, minsta beställning är 50 st, men vi kan erbjuda lösningar för mindre team." },
+      { q: "Passar det för små team också?", a: "Ja, minsta beställning är 1 st, men vi kan erbjuda lösningar för mindre team." },
       { q: "Hur tidigt bör jag beställa till jul?", a: "Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
     ],
   },
@@ -240,7 +240,7 @@ export const svPages: Record<string, PageContent> = {
       { q: "Vad kan läggas i lådan?", a: "Inuti kan man placera en chokladmålning med tryck, fyllda praliner eller chokladkakor." },
       { q: "Vilka smaker finns?", a: "Klassiska — vit, mjölk och mörk choklad, samt specialsmaker: apelsin, jordgubb, karamell, honung, lime m.fl." },
       { q: "Passar det för boktävlingar?", a: "Ja, det är ett av de mest populära formaten för boktävlingar och läsfrämjande initiativ." },
-      { q: "Vad är minsta beställning?", a: "Minsta beställning är 50 st. Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
+      { q: "Vad är minsta beställning?", a: "Minsta beställning är 1 st. Produktion och leverans enligt överenskommelse. Vid mycket brådskande beställningar kan produktion och leverans även vara möjlig inom en dag — bekräfta möjligheten med oss." },
       { q: "Kan lådan sparas som souvenir?", a: "Ja, magnetlåset gör det enkelt att öppna och stänga igen. Många mottagare sparar lådan som dekorativ souvenir." },
     ],
   },
