@@ -1,3 +1,7 @@
+# Published delivery information
+- [x] Show all eight existing shop delivery prices on every product; supply the same tariffs to the assistant and include chosen delivery in estimates.
+- [x] Tariffs match cart, proforma and checkout; 17 tests pass, product notices checked in lv/en/ru/et and mobile; completed Russian Riga estimate EUR 408.75 and pickup EUR 378.50 verified. Assistant deployed; review clean. Product notices require publishing.
+
 # Act-now assistant and product deadline notice
 - [x] Assistant combines known details at once, links the visualization form (?vizualizacija=1 opens it), asks for the needed date; every product page shows the deadline notice (lv/en/ru/et, English fallback elsewhere).
 - [x] ai-chat deployed; 13 tests passed; real Russian replies verified, including after the customer says they will ask Ilze. Assistant links target the published site, so the auto-opening form needs publishing.
