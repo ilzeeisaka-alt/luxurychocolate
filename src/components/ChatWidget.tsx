@@ -8,6 +8,10 @@ import type { ChatAttachment } from "../../supabase/functions/ai-chat/attachment
 import { useCurrentLang } from "@/i18n/useCurrentLang";
 import { getChatWidgetStrings } from "@/i18n/chatWidget";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
+import ProductVisualization from "@/components/ProductVisualization";
+import { chatVisualizationSource, type ChatVisualizationSource } from "@/lib/chatVisualization";
+import { pickI18n } from "@/i18n/useCurrentLang";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -29,6 +33,37 @@ function getSessionToken(): string {
   return token;
 }
 
+function ChatVisualizationPage({ source, lang, onDraft }: { source: ChatVisualizationSource; lang: string; onDraft: (draft: { name: string; email: string; idea: string }) => void }) {
+  const { data, isError } = useQuery({
+    queryKey: ['chat-visualization-product', source.slug],
+    queryFn: async () => {
+      const { data: product, error } = await supabase.from('products').select('id, name, name_i18n').eq('slug', source.slug).eq('published', true).single();
+      if (error) throw error;
+      const { data: images, error: imageError } = await supabase.from('product_images').select('url').eq('product_id', product.id).order('is_primary', { ascending: false }).order('sort_order').limit(1);
+      if (imageError) throw imageError;
+      return { product, imageUrl: images?.[0]?.url ?? null };
+    },
+  });
+  const loadFiles = async () => {
+    const files: File[] = [];
+    for (const attachment of source.attachments) {
+      const response = await fetch(FUNCTION_URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+        body: JSON.stringify({ action: 'download', sessionToken: getSessionToken(), lang, path: attachment.path }),
+      });
+      if (!response.ok) throw new Error('Private attachment unavailable');
+      const { url } = await response.json();
+      const download = await fetch(url);
+      if (!download.ok) throw new Error('Private attachment unavailable');
+      files.push(new File([await download.blob()], attachment.name));
+    }
+    return files;
+  };
+  if (isError) return <p role="alert" className="text-sm text-destructive">{getChatWidgetStrings(lang).fileError}</p>;
+  if (!data) return null;
+  return <ProductVisualization productId={data.product.id} productName={pickI18n(data.product.name_i18n as Record<string, unknown>, lang, data.product.name)} imageUrl={data.imageUrl} chatSource={source} loadChatFiles={loadFiles} onChatDraft={onDraft} />;
+}
+
 export default function ChatWidget() {
   const lang = useCurrentLang();
   const t = getChatWidgetStrings(lang);
@@ -43,6 +78,8 @@ export default function ChatWidget() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [navigationHeight, setNavigationHeight] = useState(56);
+  const [visualization, setVisualization] = useState<ChatVisualizationSource | null>(null);
+  const visualizationDraft = useRef<{ name: string; email: string; idea: string } | null>(null);
 
   useEffect(() => {
     let navigation: Element | null = null;
@@ -145,6 +182,7 @@ export default function ChatWidget() {
       const decoder = new TextDecoder();
       let buffer = "";
       let failed = false;
+      let assistantText = "";
 
       for (;;) {
         const { done, value } = await reader.read();
@@ -158,6 +196,7 @@ export default function ChatWidget() {
             const evt = JSON.parse(line.slice(6)) as { type: string; text?: string };
             if (evt.type === "delta" && evt.text) {
               const delta = evt.text;
+              assistantText += delta;
               setMessages((prev) => {
                 const next = [...prev];
                 const last = next[next.length - 1];
@@ -176,6 +215,12 @@ export default function ChatWidget() {
       }
 
       if (failed) throw new Error("stream error");
+      const source = chatVisualizationSource([...messages, { role: 'user', content: text, attachments }, { role: 'assistant', content: assistantText }], t.filesMessage);
+      if (source && JSON.stringify(source) !== JSON.stringify(visualization)) {
+        const draft = visualizationDraft.current;
+        setVisualization({ ...source, customerName: draft?.name || source.customerName, customerEmail: draft?.email || source.customerEmail,
+          idea: draft && visualization && draft.idea !== visualization.idea ? `${draft.idea}\n${source.idea}`.slice(-2000) : source.idea });
+      }
     } catch {
       setMessages((prev) => {
         const next = [...prev];
@@ -207,6 +252,7 @@ export default function ChatWidget() {
 
   return (
     <>
+      {visualization && <div className="fixed right-3 bottom-3 z-30 max-w-[calc(100vw-1.5rem)] print:hidden"><ChatVisualizationPage key={JSON.stringify(visualization)} source={visualization} lang={lang} onDraft={draft => { visualizationDraft.current = draft; }} /></div>}
       {/* Assistant entry directly below navigation */}
       {!open && (
         <Button

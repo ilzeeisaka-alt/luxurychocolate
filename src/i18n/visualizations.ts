@@ -1,10 +1,12 @@
 const lv = {
+  chatNote: 'Jūsu čata logo un vēlmes jau pievienoti. Pārbaudiet datus un atzīmējiet piekrišanu — tiklīdz viss aizpildīts, vizualizācija sāks veidoties automātiski.',
   designFiles: 'Logo un dizaina ideju faili', removeFile: 'Noņemt failu',
   edit: 'Mainīt šo vizualizāciju', editing: 'Izvēlētā versija labošanai', changes: 'Jaunās instrukcijas', generateRevision: 'Ģenerēt laboto versiju', startOver: 'Sākt no produkta foto',
   logoFile: 'SVG, PDF, PNG, JPG, WebP, GIF, BMP, AVIF, TIFF vai ICO. PDF un TIFF — pirmā lapa.', preparingLogo: 'Sagatavo logo…', logoError: 'Logo failu neizdevās nolasīt. Izvēlieties citu failu vai eksportējiet logo kā SVG, PDF vai PNG.',
   button: 'Vizualizēt ar manu logo', title: 'Mana produkta vizualizācija', name: 'Vārds / uzņēmums', email: 'E-pasts', logo: 'Klienta logo', photo: 'Produkta foto', idea: 'Jūsu ideja', placeholder: 'Logo novietojums, krāsas, teksts, noformējums…', generate: 'Ģenerēt vizualizāciju', loading: 'Top jūsu vizualizācija…', download: 'Saglabāt attēlu', history: 'Manas vizualizācijas', consent: 'Piekrītu, ka mans vārds, e-pasts, logo un ideja tiek izmantoti vizualizācijai un nosūtīti Luxury Chocolate.', note: 'AI vizualizācija — gala dizains jāsaskaņo pirms ražošanas.', file: 'PNG, JPG vai WebP, līdz 5 MB.', error: 'Neizdevās izveidot vizualizāciju. Jūsu ievadītā informācija ir saglabāta formā.', limit: 'Šobrīd sasniegts vizualizāciju limits. Mēģiniet vēlāk.', failed: 'Vizualizāciju neizdevās pabeigt.', privacy: 'Privātuma politika', saved: 'Vizualizācija saglabāta; Luxury Chocolate saņem paziņojumu.', emailFailed: 'Vizualizācija saglabāta, bet e-pasta paziņojumu neizdevās nosūtīt.',
 }
 const en: typeof lv = {
+  chatNote: 'Your chat logo and wishes are already included. Check your details and give consent — the visualization starts automatically as soon as everything is complete.',
   designFiles: 'Logo and design reference files', removeFile: 'Remove file',
   edit: 'Edit this visualization', editing: 'Selected version for editing', changes: 'New instructions', generateRevision: 'Generate revised version', startOver: 'Start from product photo',
   logoFile: 'SVG, PDF, PNG, JPG, WebP, GIF, BMP, AVIF, TIFF or ICO. PDF and TIFF: first page.', preparingLogo: 'Preparing logo…', logoError: 'Could not read the logo file. Choose another file or export your logo as SVG, PDF or PNG.',

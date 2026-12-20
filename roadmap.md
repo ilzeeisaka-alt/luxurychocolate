@@ -1,3 +1,8 @@
+# Immediate visualization from chat uploads
+- [x] Reuse the existing shop visualization form with private chat attachments and customer wishes; retain required contact fields and explicit consent, and start automatically once complete. Assistant supplies the real product visualization link.
+- [x] 30 focused tests pass; ai-chat deployed.
+- [x] Real chat SVG upload and wishes opened the existing form with supplied contacts, logo and instructions; no generation before consent, exactly one generation after consent, completed private image and actual PNG download verified. Existing form checked at 390px. Review findings fixed: later wishes/product changes refresh the form with edits preserved and fresh consent; unreadable references block generation until removed. Frontend requires publishing.
+
 # Immediate mockup wording
 - [x] Treat the mockup as the immediate visualization; invite logo upload and a description of wishes instead of a separate 24-hour sketch. Product notices updated in lv/en/ru/et (English fallback elsewhere).
 - [x] ai-chat deployed; 14 focused tests pass. Browser checked Latvian/Russian notices and a completed Russian reply with the real visualization link, logo/wishes invitation and no separate sketch offer. Product notice requires publishing.

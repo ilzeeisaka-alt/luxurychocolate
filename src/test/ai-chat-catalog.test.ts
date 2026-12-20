@@ -10,6 +10,11 @@ describe('Assistant business rules', () => {
     expect(SYSTEM_PROMPT).not.toContain('Free design sketch within 24 hours')
     expect(SYSTEM_PROMPT).not.toContain('A free design sketch from us within 24 hours remains available')
   })
+  it('reuses supplied chat files and wishes in the shop form without claiming an image already exists', () => {
+    expect(SYSTEM_PROMPT).toContain('Do not ask them to upload again or repeat their wishes')
+    expect(SYSTEM_PROMPT).toContain('explicit consent are complete')
+    expect(SYSTEM_PROMPT).toContain('Do not claim a completed image exists before generation succeeds')
+  })
   it('requires itemized price calculations with a total and all applicable extras', () => {
     expect(SYSTEM_PROMPT).toContain('price, cost, a price range or an estimate')
     expect(SYSTEM_PROMPT).toContain('quantity × catalog unit price = line subtotal')
