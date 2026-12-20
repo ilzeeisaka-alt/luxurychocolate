@@ -1,3 +1,7 @@
+# Preparation fee explanation
+- [x] Added the five manufacturing steps to assistant and persistent preparation notices in existing printed-chocolate categories and the preparation service; checkout unchanged.
+- [x] Eleven tests passed; checked Latvian/English/Russian product notices and completed Russian assistant answer listing all five steps. Other languages use English fallback; website notice requires publishing.
+
 # Chat attachments
 - [x] Added private cumulative logo/file uploads without a count cap, 2 GB technical size limit, assistant invitation and session/admin-protected links.
 - [x] Eleven focused tests passed; verified 12-file cumulative selection, real upload, complete Russian assistant invitation, reload and fresh-download original bytes, foreign-session 403 and anonymous-admin 401. Signed-in admin screen not exercised; requires preview admin sign-in.

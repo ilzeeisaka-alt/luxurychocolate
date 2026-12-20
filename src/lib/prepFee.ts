@@ -31,6 +31,10 @@ const PRINTED_CATEGORY_SLUGS = new Set([
   "korporativu-davanu-sokolade",
 ]);
 
+export function showsPreparationInfo(item: Parameters<typeof isPrepFeeProduct>[0] & { categorySlug?: string | null }) {
+  return isPrepFeeProduct(item) || PRINTED_CATEGORY_SLUGS.has(item.categorySlug ?? "");
+}
+
 /**
  * If the just-added product is a printed chocolate AND its name does NOT contain
  * "regulāri", automatically add one unit of the prep-fee product to the cart
