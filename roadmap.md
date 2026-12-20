@@ -1,3 +1,7 @@
+# Immediate mockup wording
+- [x] Treat the mockup as the immediate visualization; invite logo upload and a description of wishes instead of a separate 24-hour sketch. Product notices updated in lv/en/ru/et (English fallback elsewhere).
+- [x] ai-chat deployed; 14 focused tests pass. Browser checked Latvian/Russian notices and a completed Russian reply with the real visualization link, logo/wishes invitation and no separate sketch offer. Product notice requires publishing.
+
 # Chocolate choice surcharge
 - [x] Show the live catalog price and dark-chocolate choice link on chocolate product pages in all 55 languages; assistant adds the charge separately once per order and asks white/dark choice. Checkout unchanged.
 - [x] Owner confirmed 302.50 EUR once per order; show separate white/dark totals and retain the extra for repeat orders.

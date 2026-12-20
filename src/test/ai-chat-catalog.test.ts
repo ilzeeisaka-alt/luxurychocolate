@@ -3,6 +3,13 @@ import { catalogProduct, loadCatalogContext, productDimensionsMm } from '../../s
 import { SYSTEM_PROMPT } from '../../supabase/functions/ai-chat/policy'
 
 describe('Assistant business rules', () => {
+  it('treats the mockup as an immediate visualization with logo and wishes, not a later sketch', () => {
+    expect(SYSTEM_PROMPT).toContain('mockup/design sketch IS this visualization')
+    expect(SYSTEM_PROMPT).toContain('upload their logo in the visualization form and describe what they want')
+    expect(SYSTEM_PROMPT).toContain('Do not suggest waiting 24 hours for a separate sketch')
+    expect(SYSTEM_PROMPT).not.toContain('Free design sketch within 24 hours')
+    expect(SYSTEM_PROMPT).not.toContain('A free design sketch from us within 24 hours remains available')
+  })
   it('requires itemized price calculations with a total and all applicable extras', () => {
     expect(SYSTEM_PROMPT).toContain('price, cost, a price range or an estimate')
     expect(SYSTEM_PROMPT).toContain('quantity × catalog unit price = line subtotal')
