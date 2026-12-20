@@ -3,6 +3,29 @@ import { catalogProduct, loadCatalogContext, productDimensionsMm } from '../../s
 import { SYSTEM_PROMPT } from '../../supabase/functions/ai-chat/policy'
 
 describe('Assistant business rules', () => {
+  it('requires itemized price calculations with a total and all applicable extras', () => {
+    expect(SYSTEM_PROMPT).toContain('price, cost, a price range or an estimate')
+    expect(SYSTEM_PROMPT).toContain('quantity × catalog unit price = line subtotal')
+    expect(SYSTEM_PROMPT).toContain('sum of ALL known line amounts')
+    expect(SYSTEM_PROMPT).toContain('Calculate in cents')
+    expect(SYSTEM_PROMPT).toContain('100 × 0.76 EUR = 76.00 EUR')
+    expect(SYSTEM_PROMPT).toContain('Known-cost total including VAT: 378.50 EUR')
+    expect(SYSTEM_PROMPT).toContain('190.00 EUR + 302.50 EUR = 492.50 EUR')
+  })
+  it('does not double-charge preparation, mould creation or VAT in estimates', () => {
+    expect(SYSTEM_PROMPT).toContain('not per item, design or piece')
+    expect(SYSTEM_PROMPT).toContain('unless the customer actually requests a new custom mould')
+    expect(SYSTEM_PROMPT).toContain('eligible repeat order excludes preparation')
+    expect(SYSTEM_PROMPT).toContain('do not add VAT again')
+    expect(SYSTEM_PROMPT).toContain('separate itemized calculation for each scenario')
+  })
+  it('keeps missing quantities and unknown extra costs out of final totals', () => {
+    expect(SYSTEM_PROMPT).toContain('never invent a quantity')
+    expect(SYSTEM_PROMPT).toContain('NEVER zero or an invented amount')
+    expect(SYSTEM_PROMPT).toContain('known-cost subtotal when any applicable cost is unknown')
+    expect(SYSTEM_PROMPT).toContain('Do not manufacture a numerical grand total')
+    expect(SYSTEM_PROMPT).toContain("a customer's proposed price is not a confirmed rate")
+  })
   it('answers contact timing with daily round-the-clock hours and unrestricted calls', () => {
     expect(SYSTEM_PROMPT).toContain('every day 00:00–24:00, Latvia time')
     expect(SYSTEM_PROMPT).toContain('no prior arrangement is required for phone calls')

@@ -1,3 +1,7 @@
+# Assistant itemized estimates
+- [x] Require quantity × unit price, preparation once, applicable extras and a known-cost total for price questions; mark unknown costs separately without inventing rates.
+- [x] Deployed ai-chat; 12 focused tests passed. Verified completed Russian answers: first 100 × EUR 0.76 + EUR 302.50 = EUR 378.50 excluding unpriced delivery; repeat 250 × its published EUR 0.61 rate = EUR 152.50 without preparation; unspecified quantity prompts for details without inventing a grand total.
+
 # Preparation fee explanation
 - [x] Added the five manufacturing steps to assistant and persistent preparation notices in existing printed-chocolate categories and the preparation service; checkout unchanged.
 - [x] Eleven tests passed; checked Latvian/English/Russian product notices and completed Russian assistant answer listing all five steps. Other languages use English fallback; website notice requires publishing.
