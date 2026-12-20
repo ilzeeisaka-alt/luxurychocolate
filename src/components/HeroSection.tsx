@@ -4,6 +4,7 @@ import logo from "@/assets/logo-hero-gold-center.webp.asset.json";
 import chocoTimeLogo from "@/assets/its-choco-time-gold.webp.asset.json";
 import chocolatePrintingTitle from "@/assets/hero-chocolate-printing.webp.asset.json";
 import chocolatePrintingTitleEn from "@/assets/hero-chocolate-printing-en.webp.asset.json";
+import chocolatePrintingTitleRu from "@/assets/hero-chocolate-printing-ru.webp.asset.json";
 import heroPoster from "@/assets/hero-poster.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { heroChocolateTitles, heroChocolateRtlLanguages } from "@/i18n/heroChocolateTitle";
@@ -194,15 +195,15 @@ const HeroSection = ({
 
         {/* Augšējais teksts uz video */}
         <div className="absolute top-[16%] sm:top-[12%] left-0 right-0 z-10 text-center px-4">
-          {lang === "lv" || lang === "en" ? (
+          {lang === "lv" || lang === "en" || lang === "ru" ? (
             <h1 className="m-0">
               <span className="sr-only">{heroChocolateTitles[lang]}</span>
               <img
-                src={lang === "lv" ? chocolatePrintingTitle.url : chocolatePrintingTitleEn.url}
+                src={lang === "lv" ? chocolatePrintingTitle.url : lang === "ru" ? chocolatePrintingTitleRu.url : chocolatePrintingTitleEn.url}
                 alt=""
                 aria-hidden="true"
-                width={1884}
-                height={320}
+                width={lang === "ru" ? 2155 : 1884}
+                height={lang === "ru" ? 282 : 320}
                 fetchPriority="high"
                 className="mx-auto h-auto w-full max-w-[620px] object-contain"
               />
