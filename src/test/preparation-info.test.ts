@@ -11,4 +11,8 @@ describe('Preparation explanation', () => {
     for (const step of ['starting the chocolate machine', 'melting the chocolate', 'tempering the chocolate', 'filling the moulds', 'removing the chocolates from the moulds']) expect(SYSTEM_PROMPT).toContain(step);
     expect(SYSTEM_PROMPT).toContain('do not say the technical work list is unknown');
   });
+  it('keeps the one-piece preparation notice visible for other chocolate categories', () => {
+    for (const categorySlug of ['ipasu-formu-sokolades', 'sokolades-oskara-statuete', 'sokolades-sirds', 'sokolazu-davanu-kastes']) expect(showsPreparationInfo({ categorySlug })).toBe(true);
+    expect(showsPreparationInfo({ categorySlug: 'piparkukas' })).toBe(false);
+  });
 });

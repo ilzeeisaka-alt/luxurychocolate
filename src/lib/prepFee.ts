@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { showsChocolateChoice } from "../../supabase/functions/ai-chat/chocolate-choice";
 
 // Product ID for "Sagatavošana šokolādes ražošanai" (302.50 EUR)
 const PREP_FEE_PRODUCT_ID = "006bc6f2-bbb0-4b9e-992f-40b195b641ed";
@@ -32,7 +33,7 @@ const PRINTED_CATEGORY_SLUGS = new Set([
 ]);
 
 export function showsPreparationInfo(item: Parameters<typeof isPrepFeeProduct>[0] & { categorySlug?: string | null }) {
-  return isPrepFeeProduct(item) || PRINTED_CATEGORY_SLUGS.has(item.categorySlug ?? "");
+  return isPrepFeeProduct(item) || PRINTED_CATEGORY_SLUGS.has(item.categorySlug ?? "") || showsChocolateChoice(item);
 }
 
 /**
