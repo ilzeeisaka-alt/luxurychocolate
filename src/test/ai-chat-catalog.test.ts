@@ -3,6 +3,13 @@ import { catalogProduct, loadCatalogContext, productDimensionsMm } from '../../s
 import { SYSTEM_PROMPT } from '../../supabase/functions/ai-chat/policy'
 
 describe('Assistant business rules', () => {
+  it('answers contact timing with daily round-the-clock hours and unrestricted calls', () => {
+    expect(SYSTEM_PROMPT).toContain('every day 00:00–24:00, Latvia time')
+    expect(SYSTEM_PROMPT).toContain('no prior arrangement is required for phone calls')
+    expect(SYSTEM_PROMPT).toContain('Never say the phone schedule is unknown or unconfirmed')
+    expect(SYSTEM_PROMPT).toContain('In-person meetings should be arranged separately')
+    expect(SYSTEM_PROMPT).toContain('звоните в любое удобное время')
+  })
   it('prefers the company email while accepting the valid private email', () => {
     expect(SYSTEM_PROMPT).toContain('email info@luxurychocolate.lv')
     expect(SYSTEM_PROMPT).toContain('private email ilze.eisaka@gmail.com is also correct and valid')
