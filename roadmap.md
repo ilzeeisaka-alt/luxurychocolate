@@ -1,3 +1,7 @@
+# All-language chocolate artwork
+- [ ] Generate remaining localized transparent chocolate-letter images using the approved Latvian style; retain approved LV/EN/RU. Waiting for batch spending approval.
+- [ ] Check inscriptions, connect all 55 language homepages, and verify desktop/mobile image loading and unchanged approved artwork.
+
 # Immediate visualization from chat uploads
 - [x] Reuse the existing shop visualization form with private chat attachments and customer wishes; retain required contact fields and explicit consent, and start automatically once complete. Assistant supplies the real product visualization link.
 - [x] 30 focused tests pass; ai-chat deployed.
