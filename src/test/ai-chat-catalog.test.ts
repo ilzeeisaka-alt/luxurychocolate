@@ -60,7 +60,7 @@ describe('Assistant business rules', () => {
     expect(SYSTEM_PROMPT).toContain('restaurants use them on cakes and desserts')
     expect(SYSTEM_PROMPT).toContain('a similar example, not an exact match')
     const row = catalogProduct({ slug: 'cake-chocolate', name: 'Šokolāde', name_i18n: { ru: 'Шоколад' }, price_cents: 50, currency: 'EUR' }, 'ru')
-    expect(row).toEqual({ name: 'Шоколад', originalName: 'Šokolāde', url: 'https://luxurychocolate.lv/veikals/cake-chocolate?lang=ru', price: '0.50', currency: 'EUR' })
+    expect(row).toEqual({ name: 'Шоколад', originalName: 'Šokolāde', url: 'https://luxurychocolate.lv/veikals/cake-chocolate?lang=ru', visualizationUrl: 'https://luxurychocolate.lv/veikals/cake-chocolate?lang=ru&vizualizacija=1', price: '0.50', currency: 'EUR' })
   })
   it('continues loading the category after a short API page', async () => {
     const rows = [0, 1].map(i => ({ slug: `cake-${i}`, name: 'Cake', name_i18n: {}, price_cents: 50, currency: 'EUR' }))
@@ -86,5 +86,13 @@ describe('Assistant business rules', () => {
     expect(productDimensionsMm({ name: '2.8 x 1.2 x 0.3 cm' })).toEqual([12, 28])
     expect(productDimensionsMm({ name: '38 × 24 mm' })).toEqual([24, 38])
     expect(productDimensionsMm({ name: '3.8 cm šokolāde' })).toBeUndefined()
+  })
+  it('acts at once: combines known details, links the visualization form and asks for the needed date', () => {
+    expect(SYSTEM_PROMPT).toContain('DO EVERYTHING POSSIBLE IMMEDIATELY')
+    expect(SYSTEM_PROMPT).toContain('Never reply with only a referral to Ilze')
+    expect(SYSTEM_PROMPT).toContain('supplied visualizationUrl')
+    expect(SYSTEM_PROMPT).toContain('ask them to state the date by which they need it')
+    expect(SYSTEM_PROMPT).toContain('we will do everything we can to make it in time')
+    expect(SYSTEM_PROMPT).toContain('never a guarantee')
   })
 })

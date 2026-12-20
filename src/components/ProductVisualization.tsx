@@ -17,7 +17,8 @@ import ProductImageViewer, { imageViewerLabels } from '@/components/ProductImage
 
 export default function ProductVisualization({ productId, productName, imageUrl, compact = false }: { productId: string; productName: string; imageUrl: string | null; compact?: boolean }) {
   const lang = useCurrentLang(); const t = visualizationText(lang); const prefix = useId()
-  const [open, setOpen] = useState(false)
+  // Assistant links add ?vizualizacija=1 so the customer lands directly in the visualization form.
+  const [open, setOpen] = useState(() => !compact && new URLSearchParams(window.location.search).get('vizualizacija') === '1')
   const [name, setName] = useState(''); const [email, setEmail] = useState(''); const [idea, setIdea] = useState('')
   const [designFiles, setDesignFiles] = useState<{ id: string; name: string; file: File }[]>([]); const [photo, setPhoto] = useState<File | null>(null)
   const [consent, setConsent] = useState(false); const [submitting, setSubmitting] = useState(false); const [error, setError] = useState('')

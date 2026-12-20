@@ -24,6 +24,7 @@ import { productSeo, productStructuredData } from "@/lib/productSeo";
 import { formatWeightKg } from "@/lib/weight";
 import { isPrepFeeProduct, showsPreparationInfo } from "@/lib/prepFee";
 import PreparationFeeNote from "@/components/PreparationFeeNote";
+import OrderNowNote from "@/components/OrderNowNote";
 
 
 const formatPrice = (cents: number, currency = "EUR") =>
@@ -325,6 +326,8 @@ const VeikalsProduct = () => {
             }) && <FortuneCookieTextNote lang={lang} />}
 
             {showsPreparationInfo({ id: product.id, slug: product.slug, name: product.name, categorySlug: product.product_categories?.slug }) && <PreparationFeeNote lang={lang} />}
+
+            <OrderNowNote lang={lang} />
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
               <Check className="w-4 h-4 text-primary" />

@@ -1,3 +1,7 @@
+# Act-now assistant and product deadline notice
+- [x] Assistant combines known details at once, links the visualization form (?vizualizacija=1 opens it), asks for the needed date; every product page shows the deadline notice (lv/en/ru/et, English fallback elsewhere).
+- [x] ai-chat deployed; 13 tests passed; real Russian replies verified, including after the customer says they will ask Ilze. Assistant links target the published site, so the auto-opening form needs publishing.
+
 # Assistant itemized estimates
 - [x] Require quantity × unit price, preparation once, applicable extras and a known-cost total for price questions; mark unknown costs separately without inventing rates.
 - [x] Deployed ai-chat; 12 focused tests passed. Verified completed Russian answers: first 100 × EUR 0.76 + EUR 302.50 = EUR 378.50 excluding unpriced delivery; repeat 250 × its published EUR 0.61 rate = EUR 152.50 without preparation; unspecified quantity prompts for details without inventing a grand total.
