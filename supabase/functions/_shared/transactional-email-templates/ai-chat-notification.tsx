@@ -12,7 +12,7 @@ interface Props {
 
 const ChatNotification = ({ conversationId, question, answer, lang, occurredAt }: Props) => (
   <Html lang="lv">
-    <Head />
+    <Head><meta charSet="utf-8" /></Head>
     <Preview>Klients jautāja: {question || 'Jauna AI saruna'}</Preview>
     <Body style={{ backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif', color: '#222222' }}>
       <Container style={{ padding: '24px', maxWidth: '600px' }}>
