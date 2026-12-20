@@ -3,9 +3,12 @@ import { catalogProduct, loadCatalogContext, productDimensionsMm } from '../../s
 import { SYSTEM_PROMPT } from '../../supabase/functions/ai-chat/policy'
 
 describe('Assistant business rules', () => {
-  it('uses the requested customer contact email, not the old Gmail address', () => {
+  it('prefers the company email while accepting the valid private email', () => {
     expect(SYSTEM_PROMPT).toContain('email info@luxurychocolate.lv')
-    expect(SYSTEM_PROMPT).not.toContain('ilze.eisaka@gmail.com')
+    expect(SYSTEM_PROMPT).toContain('private email ilze.eisaka@gmail.com is also correct and valid')
+    expect(SYSTEM_PROMPT).toContain('Never call ilze.eisaka@gmail.com incorrect, invalid or a mistake')
+    expect(SYSTEM_PROMPT).toContain('never apologize for previously providing it')
+    expect(SYSTEM_PROMPT).toContain('both emails are valid and the company email is preferred')
   })
   it('adds 302.50 EUR once on the first chocolate-printing order, separate from pieces', () => {
     expect(SYSTEM_PROMPT).toContain('FIRST chocolate-printing order')
