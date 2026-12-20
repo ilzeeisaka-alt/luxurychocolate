@@ -1,3 +1,8 @@
+# Chocolate choice surcharge
+- [x] Show the live catalog price and dark-chocolate choice link on chocolate product pages in all 55 languages; assistant adds the charge separately once per order and asks white/dark choice. Checkout unchanged.
+- [x] Owner confirmed 302.50 EUR once per order; show separate white/dark totals and retain the extra for repeat orders.
+- [x] 21 focused tests pass; browser verified all 55 notices, mobile layout, and completed Russian estimates: first dark/Riga 711.25 EUR, repeat dark/pickup 455.00 EUR, first white/Riga 408.75 EUR. Assistant deployed; product notices require publishing. Review language finding fixed.
+
 # Published delivery information
 - [x] Show all eight existing shop delivery prices on every product; supply the same tariffs to the assistant and include chosen delivery in estimates.
 - [x] Tariffs match cart, proforma and checkout; 17 tests pass, product notices checked in lv/en/ru/et and mobile; completed Russian Riga estimate EUR 408.75 and pickup EUR 378.50 verified. Assistant deployed; review clean. Product notices require publishing.
