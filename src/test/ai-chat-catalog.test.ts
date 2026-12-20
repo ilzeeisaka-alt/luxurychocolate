@@ -107,4 +107,13 @@ describe('Assistant business rules', () => {
     expect(SYSTEM_PROMPT).toContain('we will do everything we can to make it in time')
     expect(SYSTEM_PROMPT).toContain('never a guarantee')
   })
+  it('completes the order in the chat without deferring decisions to Ilze', () => {
+    expect(SYSTEM_PROMPT).toContain('COMPLETE THE ORDER HERE AND NOW')
+    expect(SYSTEM_PROMPT).toContain('nothing is left to be agreed with Ilze later')
+    expect(SYSTEM_PROMPT).toContain('ask in ONE numbered list for ALL details still missing')
+    expect(SYSTEM_PROMPT).toContain('Never say an order is placed before the customer explicitly confirms the complete summary')
+    expect(SYSTEM_PROMPT).not.toContain('with Ilze confirming')
+    expect(SYSTEM_PROMPT).not.toContain("subject to Ilze's confirmation")
+    expect(SYSTEM_PROMPT).not.toContain('subject to confirmation with Ilze')
+  })
 })

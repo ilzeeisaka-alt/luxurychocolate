@@ -168,3 +168,6 @@
 ## ASB Professional mini chocolate
 - [x] Copied the Power & Beauty Studio product as a separate ASB Professional 7 g white-chocolate product using the supplied PDF logo artwork; retained the confirmed EUR 2.42 source price/category, added complete Latvian and English content, SEO and catalog links, passed two focused tests and verified both languages on preview and the live site with the 1536px photo and no runtime errors.
 - [x] Moved the ASB Professional product to sort_order 2, making it the third visible product in Personalized Promotional Chocolate; verified the first three names on preview and live, with three focused tests passing and no runtime errors.
+
+## Assistant completes orders in chat
+- [x] Assistant asks for all missing order details at once, offers to place the order in the chat, shows a final summary and confirms the order after the customer's explicit confirmation; no deferral to Ilze.
