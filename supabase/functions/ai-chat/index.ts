@@ -235,10 +235,10 @@ Deno.serve(async (req) => {
               const result = await placeChatOrder(supabase, { conversationId, userId: visitorId, lang, rawArguments: orderArguments })
               if (result.ok) {
                 placedOrder = { id: result.orderId, number: result.orderNumber }
-                outcome = `ORDER CREATED NOW. Order number ${result.orderNumber}. The invoice and the visualization document were generated from the submitted details.\n${result.summary}\n${result.documentsEmailed
+                outcome = `ORDER CREATED NOW, awaiting payment; production has NOT started. Order number ${result.orderNumber}. The invoice and the visualization document were generated from the submitted details.\n${result.summary}\n${result.documentsEmailed
                   ? `Links to the invoice and visualization were emailed to the customer and are in their account: https://luxurychocolate.lv/account/orders/${result.orderId}`
                   : visitorId ? `The documents are in the customer's account: https://luxurychocolate.lv/account/orders/${result.orderId}`
-                  : 'The customer is not signed in, so the invoice and visualization will be sent to the email they gave; do not give a document link.'}\nReply in the customer's language: say the order is placed, give the order number, repeat the summary and the needed date, say we will do everything to be ready by then and will get in touch only if something needs to change.`
+                  : 'The customer is not signed in, so the invoice and visualization will be sent to the email they gave; do not give a document link.'}\nReply in the customer's language: say the order is placed, give the order number, repeat the summary and the needed date, explicitly say we start fulfillment only after payment has been received, say we will do everything to be ready by then and will get in touch only if something needs to change. Never say production has already started or the order has been sent to production.`
               } else {
                 outcome = `ORDER NOT CREATED. ${result.reason} Never say the order is placed.`
               }

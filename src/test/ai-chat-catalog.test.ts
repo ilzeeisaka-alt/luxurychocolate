@@ -3,6 +3,13 @@ import { catalogProduct, loadCatalogContext, productDimensionsMm } from '../../s
 import { SYSTEM_PROMPT } from '../../supabase/functions/ai-chat/policy'
 
 describe('Assistant business rules', () => {
+  it('discloses fulfillment after received payment without delaying invoice or visualization preparation', () => {
+    expect(SYSTEM_PROMPT).toContain('In every final order summary and every successful order confirmation')
+    expect(SYSTEM_PROMPT).toContain('Pasūtījuma izpildi sākam pēc samaksas saņemšanas.')
+    expect(SYSTEM_PROMPT).toContain('Мы приступаем к выполнению заказа после получения оплаты.')
+    expect(SYSTEM_PROMPT).toContain('Placing or confirming an order is NOT payment')
+    expect(SYSTEM_PROMPT).toContain('The invoice and visualization can still be prepared immediately before payment')
+  })
   it('treats the mockup as an immediate visualization with logo and wishes, not a later sketch', () => {
     expect(SYSTEM_PROMPT).toContain('mockup/design sketch IS this visualization')
     expect(SYSTEM_PROMPT).toContain('upload their logo in the visualization form and describe what they want')
