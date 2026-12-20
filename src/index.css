@@ -20,6 +20,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Hero Chocolate Cyrillic';
+  src: url('/__l5e/assets-v1/d2defe0e-aa79-468f-a84b-9d6a910b4be3/hero-rubik-black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -66,6 +74,9 @@
     --chocolate-letter-depth: #4c230e;
     --chocolate-letter-shadow: rgba(0,0,0,.7);
     --chocolate-letter-texture: url('./assets/hero-letter-chocolate-texture.jpg');
+    --chocolate-letter-glaze: #c88a55;
+    --chocolate-letter-ridge: #8b4b24;
+    --chocolate-letter-base: #351709;
   }
 }
 
@@ -133,8 +144,40 @@
   -webkit-text-stroke: .6px var(--chocolate-letter-edge);
 }
 
+/* Thick Cyrillic chocolate pieces, with a rounded glazed face and solid depth. */
+.hero-chocolate-title:lang(ru) {
+  font-family: 'Hero Chocolate Cyrillic', sans-serif;
+  font-size: clamp(30px, 5.2vw, 64px);
+  line-height: 1.12;
+  letter-spacing: .015em;
+  max-width: 900px;
+  padding-bottom: 12px;
+}
+
+.hero-chocolate-title:lang(ru) .hero-chocolate-title-depth {
+  -webkit-text-stroke: 2px var(--chocolate-letter-ridge);
+  text-shadow: 0 1px var(--chocolate-letter-glaze),
+    1px 2px var(--chocolate-letter-ridge), 2px 3px var(--chocolate-letter-ridge),
+    3px 4px var(--chocolate-letter-depth), 4px 5px var(--chocolate-letter-depth),
+    5px 6px var(--chocolate-letter-base), 6px 7px var(--chocolate-letter-base),
+    0 10px 10px var(--chocolate-letter-shadow);
+}
+
+.hero-chocolate-title:lang(ru) .hero-chocolate-title-face {
+  background-image: linear-gradient(175deg,
+    var(--chocolate-letter-glaze) 0%, var(--chocolate-letter-edge) 12%,
+    var(--chocolate-letter-face) 30%, var(--chocolate-letter-ridge) 55%,
+    var(--chocolate-letter-glaze) 72%, var(--chocolate-letter-depth) 100%),
+    var(--chocolate-letter-texture);
+  background-blend-mode: soft-light;
+  background-size: 100% 100%, 320px 160px;
+  -webkit-text-stroke: .8px var(--chocolate-letter-ridge);
+  filter: drop-shadow(0 -1px 0 var(--chocolate-letter-edge));
+}
+
 @media (max-width: 639px) {
   .hero-chocolate-title { font-size: 30px; max-width: 360px; }
+  .hero-chocolate-title:lang(ru) { font-size: clamp(25px, 7.4vw, 42px); max-width: 520px; }
 }
 
 /* ── Premium photo effects ── */
