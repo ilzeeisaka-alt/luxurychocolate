@@ -4,6 +4,9 @@ import { Mail, Loader2, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { tUI } from "@/i18n/uiStrings";
+import { autoT } from "@/i18n/autoTranslate";
+
+const copy = { heading: "Jaunumi e-pastā", text: "Saņem idejas, akcijas un jaunumus par šokolādes apdruku." };
 
 const emailSchema = z.string().trim().email({ message: "Lūdzu, ievadi derīgu e-pasta adresi" }).max(255);
 
@@ -15,6 +18,7 @@ interface NewsletterSignupProps {
 
 const NewsletterSignup = ({ lang = "lv", source = "footer", compact = false }: NewsletterSignupProps) => {
   const ui = tUI(lang);
+  const t = autoT(copy, lang);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
@@ -84,9 +88,9 @@ const NewsletterSignup = ({ lang = "lv", source = "footer", compact = false }: N
 
   return (
     <div>
-      <p className="text-sm font-medium text-foreground mb-2">Jaunumi e-pastā</p>
+      <p className="text-sm font-medium text-foreground mb-2">{t.heading}</p>
       <p className="text-xs text-muted-foreground mb-3">
-        Saņem idejas, akcijas un jaunumus par šokolādes apdruku.
+        {t.text}
       </p>
       {done ? (
         <div className="inline-flex items-center gap-2 text-sm text-primary">

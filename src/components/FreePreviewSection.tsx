@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Palette } from "lucide-react";
 import type { Lang } from "@/i18n/types";
 import { uiStrings } from "@/i18n/ui-strings";
+import { autoT } from "@/i18n/autoTranslate";
 
 const vp = { once: true, margin: "-50px" as const };
 
@@ -11,7 +12,7 @@ interface FreePreviewSectionProps {
 }
 
 const FreePreviewSection = ({ onCtaClick, lang = "lv" }: FreePreviewSectionProps) => {
-  const ui = uiStrings[lang] || uiStrings.lv;
+  const ui = uiStrings[lang] || autoT(uiStrings.en, lang);
 
   return (
     <section className="py-20 bg-foreground" aria-labelledby="free-preview-heading">

@@ -1,5 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCurrentLang } from "@/i18n/useCurrentLang";
+import { autoT } from "@/i18n/autoTranslate";
+
+const copy = {
+  title: "Sīkdatņu iestatījumi",
+  text: "Mēs izmantojam sīkdatnes, lai uzlabotu Jūsu pieredzi un analizētu vietnes apmeklējumu. Nospiežot \"Pieņemt\", Jūs piekrītat sīkdatņu izmantošanai.",
+  decline: "Noraidīt",
+  accept: "Pieņemt",
+};
 
 const GA_ID = "G-72FX1S590Z";
 
@@ -46,6 +55,7 @@ declare global {
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
+  const t = autoT(copy, useCurrentLang());
 
   useEffect(() => {
     setConsentDefaults();
@@ -83,24 +93,21 @@ const CookieConsent = () => {
           <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card/95 backdrop-blur-md p-5 sm:p-6 shadow-2xl">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <div className="flex-1 text-sm text-muted-foreground leading-relaxed">
-                <p className="font-medium text-foreground mb-1">🍪 Sīkdatņu iestatījumi</p>
-                <p>
-                  Mēs izmantojam sīkdatnes, lai uzlabotu Jūsu pieredzi un analizētu vietnes apmeklējumu.
-                  Nospiežot "Pieņemt", Jūs piekrītat sīkdatņu izmantošanai.
-                </p>
+                <p className="font-medium text-foreground mb-1">🍪 {t.title}</p>
+                <p>{t.text}</p>
               </div>
               <div className="flex gap-3 shrink-0">
                 <button
                   onClick={decline}
                   className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-accent transition-colors"
                 >
-                  Noraidīt
+                  {t.decline}
                 </button>
                 <button
                   onClick={accept}
                   className="rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
-                  Pieņemt
+                  {t.accept}
                 </button>
               </div>
             </div>

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useCurrentLang } from "@/i18n/useCurrentLang";
+import { autoT } from "@/i18n/autoTranslate";
 
 const pages = [
   { to: "/sokolades-ar-logo", label: "Šokolādes ar logo", desc: "Personalizēta apdruka ar Jūsu uzņēmuma logo uz premium šokolādes" },
@@ -9,9 +11,13 @@ const pages = [
   { to: "/sokolades-gramata", label: "Šokolādes grāmata", desc: "Dāvanu kastīte grāmatas formā ar magnētisku aizdari" },
 ];
 
+const copy = { heading: "Izpētiet mūsu risinājumus", pages };
+
 const vp = { once: true, margin: "-50px" as const };
 
-const RelatedPagesSection = () => (
+const RelatedPagesSection = () => {
+  const t = autoT(copy, useCurrentLang());
+  return (
   <section className="py-16 bg-secondary/50">
     <div className="container mx-auto max-w-5xl px-4">
       <motion.div
@@ -21,10 +27,10 @@ const RelatedPagesSection = () => (
         transition={{ duration: 0.4 }}
       >
         <h2 className="text-2xl sm:text-3xl text-foreground mb-8 text-center">
-          Izpētiet mūsu risinājumus
+          {t.heading}
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {pages.map((page) => (
+          {t.pages.map((page) => (
             <Link
               key={page.to}
               to={page.to}
@@ -42,6 +48,7 @@ const RelatedPagesSection = () => (
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default RelatedPagesSection;

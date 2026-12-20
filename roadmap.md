@@ -1,3 +1,6 @@
+# Translate all language homepages
+- [ ] Route untranslated homepage/interface copy (English fallback, Latvian-only footer, cookie notice, enquiry form) through per-language generated dictionaries; generate for all 54 non-Latvian languages; verify in browser.
+
 # All-language chocolate artwork
 - [x] Generate remaining localized transparent chocolate-letter images using the approved Latvian style; retain approved LV/EN/RU. 51 unique new inscriptions cover 52 languages (SR/BS share identical wording).
 - [x] Reviewed all generated inscription contact sheets and connected all 55 language homepages; browser verified the expected image loads on every language, unchanged LV/EN/RU sources, and mobile fit in FR/AR/ZH/BN/KM/SW. Native-language linguistic review of all generated scripts is not independently verified. Frontend requires publishing.

@@ -1,3 +1,4 @@
+import { autoT } from "./autoTranslate";
 export interface ChatWidgetStrings {
   title: string;
   subtitle: string;
@@ -90,5 +91,5 @@ const et: ChatWidgetStrings = {
 const map: Record<string, ChatWidgetStrings> = { lv, en, ru, et };
 
 export function getChatWidgetStrings(lang: string): ChatWidgetStrings {
-  return map[lang] ?? en;
+  return map[lang] ?? autoT(en, lang);
 }

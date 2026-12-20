@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Youtube, Linkedin } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
+import { useCurrentLang } from "@/i18n/useCurrentLang";
+import { autoT } from "@/i18n/autoTranslate";
 
 const footerLinks = [
   { to: "/katalogs", label: "Pilns produktu katalogs" },
@@ -14,17 +16,31 @@ const footerLinks = [
   { to: "/korporativo-davanu-idejas", label: "Dāvanu idejas" },
 ];
 
+const copy = {
+  popular: "Populārākās lapas",
+  list: "Produktu un rakstu saraksts",
+  links: footerLinks,
+  contacts: "Kontakti",
+  allContacts: "Visi kontakti un rekvizīti →",
+  social: "Sociālie tīkli",
+  company: "Uzņēmums",
+  vat: "PVN Reģ.nr.",
+  rights: "Visas tiesības aizsargātas.",
+};
+
 const FooterSection = () => {
+  const lang = useCurrentLang();
+  const t = autoT(copy, lang);
   return (
     <footer className="border-t border-border py-10">
       <div className="container mx-auto flex flex-col gap-6">
         <div className="grid sm:grid-cols-3 gap-6">
           {/* Links */}
-          <nav aria-label="Populārākās lapas">
-            <p className="text-sm font-medium text-foreground mb-3">Populārākās lapas</p>
+          <nav aria-label={t.popular}>
+            <p className="text-sm font-medium text-foreground mb-3">{t.popular}</p>
             <ul className="space-y-1.5">
-              <li><a href="/katalogs.html" className="text-sm text-muted-foreground hover:text-primary transition-colors">Produktu un rakstu saraksts</a></li>
-              {footerLinks.map((link) => (
+              <li><a href="/katalogs.html" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t.list}</a></li>
+              {t.links.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
@@ -39,7 +55,7 @@ const FooterSection = () => {
 
           {/* Contact */}
           <div>
-            <p className="text-sm font-medium text-foreground mb-3">Kontakti</p>
+            <p className="text-sm font-medium text-foreground mb-3">{t.contacts}</p>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
               <li>
                 <a href="tel:+37126177853" className="hover:text-primary transition-colors duration-200">
@@ -54,12 +70,12 @@ const FooterSection = () => {
               <li>Kandavas iela 29a, Rīga, LV-1083</li>
               <li>
                 <Link to="/kontakti" className="hover:text-primary transition-colors duration-200 font-medium">
-                  Visi kontakti un rekvizīti →
+                  {t.allContacts}
                 </Link>
               </li>
             </ul>
             <div className="mt-4">
-              <p className="text-sm font-medium text-foreground mb-2">Sociālie tīkli</p>
+              <p className="text-sm font-medium text-foreground mb-2">{t.social}</p>
               <ul className="space-y-1.5 text-sm text-muted-foreground">
                 <li>
                   <a
@@ -91,21 +107,21 @@ const FooterSection = () => {
 
           {/* Company */}
           <div>
-            <p className="text-sm font-medium text-foreground mb-3">Uzņēmums</p>
+            <p className="text-sm font-medium text-foreground mb-3">{t.company}</p>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
               <li>Luxury Chocolate SIA</li>
-              <li>PVN Reģ.nr. LV40103921954</li>
+              <li>{t.vat} LV40103921954</li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-border pt-6">
-          <NewsletterSignup />
+          <NewsletterSignup lang={lang} />
         </div>
 
         <div className="border-t border-border pt-6">
           <p className="text-sm text-muted-foreground text-center">
-            © {new Date().getFullYear()} Luxury Chocolate SIA. Visas tiesības aizsargātas.
+            © {new Date().getFullYear()} Luxury Chocolate SIA. {t.rights}
           </p>
         </div>
       </div>

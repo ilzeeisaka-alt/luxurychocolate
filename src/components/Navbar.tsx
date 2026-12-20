@@ -7,6 +7,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import type { Lang } from "@/i18n/types";
 import { expandLangs } from "@/i18n/expandLangs";
+import { autoT } from "@/i18n/autoTranslate";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { tUI } from "@/i18n/uiStrings";
@@ -39,7 +40,7 @@ const infoLabelsByLang: Record<string, InfoLabels & { thanks?: string }> = {
 };
 
 function getInfoPages(lang: string): { label: string; to: string }[] {
-  const L = infoLabelsByLang[lang] ?? infoLabelsByLang.en;
+  const L = infoLabelsByLang[lang] ?? autoT(infoLabelsByLang.en, lang);
   const q = lang && lang !== "lv" ? `?lang=${lang}` : "";
   return [
     { label: L.about, to: `/par-mums${q}` },

@@ -42,3 +42,4 @@
 
 - Keep production and delivery copy agreement-based in every language, AI instructions, customer emails and structured data; one-day urgent fulfillment is a possibility requiring confirmation, never a fixed standard or guaranteed duration.
 - Keep chat attachments in the private chat-attachments bucket, accessed through session-scoped or verified-admin handlers; sequential signed uploads avoid exposing visitor files and have no file-count cap.
+- Languages without hand-written interface copy read the English (or Latvian-only) source through `autoT`/`expandLangs` and a lazily loaded per-language dictionary in `src/i18n/auto`, gated before render; new shared copy must go through them so it never ships untranslated, and hand-written entries always win.

@@ -1,3 +1,4 @@
+import { autoT } from "./autoTranslate";
 type GingerbreadContent = { title: string; description: string; shop: string };
 
 const content: Record<string, GingerbreadContent> = {
@@ -12,7 +13,7 @@ const content: Record<string, GingerbreadContent> = {
   es: { title: "Pan de jengibre", description: "Galletas de jengibre con chocolate impreso y su logotipo. Para regalos de Navidad y Año Nuevo.", shop: "Ver galletas en la tienda" },
 };
 
-export const gingerbreadContent = (lang: string): GingerbreadContent => content[lang] ?? content.en;
+export const gingerbreadContent = (lang: string): GingerbreadContent => content[lang] ?? autoT(content.en, lang);
 
 const photoCaptions: Record<string, { title: string; description: string }[]> = {
   lv: [
@@ -44,4 +45,4 @@ const photoCaptions: Record<string, { title: string; description: string }[]> = 
   ],
 };
 
-export const gingerbreadPhotoCaptions = (lang: string) => photoCaptions[lang] ?? photoCaptions.en;
+export const gingerbreadPhotoCaptions = (lang: string) => photoCaptions[lang] ?? autoT(photoCaptions.en, lang);

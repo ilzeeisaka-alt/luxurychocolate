@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { useCurrentLang } from "@/i18n/useCurrentLang";
+import { autoT } from "@/i18n/autoTranslate";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -27,6 +28,39 @@ interface OfferModalProps {
   initialFile?: File | null;
 }
 
+const copy = {
+  formats: "Atbalstītie formāti:",
+  tooLarge: "Fails nedrīkst pārsniegt 20MB",
+  uploadFailed: "Neizdevās augšupielādēt logo:",
+  thanks: "Paldies! Mēs ar Jums sazināsimies tuvākajā laikā.",
+  sendError: "Kļūda nosūtot pieprasījumu. Lūdzu mēģiniet vēlreiz.",
+  title: "Saņemt piedāvājumu",
+  intro: "Aizpildiet formu — mēs sagatavosim individuālu piedāvājumu",
+  quantity: "Aptuvenais skaits (neobligāti, piem., 250)",
+  name: "Jūsu vārds",
+  company: "Uzņēmums",
+  email: "E-pasts",
+  phone: "Telefona numurs (neobligāti)",
+  size: "Vēlamais izmērs cm (piem., 10×5 cm)",
+  packaging: "Vēlamais iepakojums (piem., kastīte, maisiņš)",
+  usage: "Paredzētā pielietošana",
+  event: "Pasākumam",
+  regular: "Ikdienas lietošanai",
+  eventDate: "Pasākuma datums",
+  pickDate: "Izvēlieties datumu",
+  message: "Ziņojums (neobligāti)",
+  logo: "Jūsu logo (neobligāti)",
+  upload: "Augšupielādēt logo",
+  maxSize: "maks. 20MB",
+  preview: "Priekšskatījums:",
+  removeFile: "Noņemt failu",
+  pdfPreview: "PDF priekšskatījums",
+  noPreviewBefore: "Šim formātam",
+  noPreviewAfter: "nav iespējams parādīt priekšskatījumu pārlūkā. Fails tiks nosūtīts mūsu dizaina komandai apstrādei.",
+  sending: "Nosūta…",
+  submit: "Nosūtīt pieprasījumu",
+};
+
 const inputClasses =
   "w-full rounded-lg bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_hsl(var(--ring))]";
 
@@ -38,6 +72,7 @@ const quantityOptions = [
 
 const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferModalProps) => {
   const lang = useCurrentLang();
+  const t = autoT(copy, lang);
   const [loading, setLoading] = useState(false);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
@@ -104,13 +139,13 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
     const allowedExtensions = ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.pdf', '.cdr', '.eps', '.ai', '.tiff', '.tif', '.bmp', '.psd', '.heic', '.heif'];
     const ext = '.' + (file.name.split('.').pop()?.toLowerCase() ?? '');
     if (!allowedExtensions.includes(ext)) {
-      toast.error("Atbalstītie formāti: PNG, JPG, GIF, SVG, WebP, PDF, CDR, EPS, AI, TIFF, BMP, PSD");
+      toast.error(`${t.formats} PNG, JPG, GIF, SVG, WebP, PDF, CDR, EPS, AI, TIFF, BMP, PSD`);
       return;
     }
 
     // Validate file size (max 20MB)
     if (file.size > 20 * 1024 * 1024) {
-      toast.error("Fails nedrīkst pārsniegt 20MB");
+      toast.error(t.tooLarge);
       return;
     }
 
@@ -164,7 +199,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
 
         if (uploadError) {
           console.error('Upload error:', uploadError);
-          toast.error(`Neizdevās augšupielādēt logo: ${uploadError.message}`);
+          toast.error(`${t.uploadFailed} ${uploadError.message}`);
           setLoading(false);
           return;
         }
@@ -187,7 +222,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
       }
 
       onOpenChange(false);
-      toast.success("Paldies! Mēs ar Jums sazināsimies tuvākajā laikā.");
+      toast.success(t.thanks);
       
       // Reset form
       removeLogo();
@@ -195,7 +230,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
       setEventDate(undefined);
     } catch (err) {
       console.error('Submit error:', err);
-      toast.error("Kļūda nosūtot pieprasījumu. Lūdzu mēģiniet vēlreiz.");
+      toast.error(t.sendError);
     } finally {
       setLoading(false);
     }
@@ -205,16 +240,16 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md bg-card border-border max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-foreground">Saņemt piedāvājumu</DialogTitle>
+          <DialogTitle className="text-2xl text-foreground">{t.title}</DialogTitle>
           <p className="text-sm text-muted-foreground mt-1">
-            Aizpildiet formu — mēs sagatavosim individuālu piedāvājumu
+            {t.intro}
           </p>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-2">
               <input
                 name="quantity"
                 type="text"
-                placeholder="Aptuvenais skaits (neobligāti, piem., 250)"
+                placeholder={t.quantity}
                 maxLength={50}
                 className={inputClasses}
                 style={{ boxShadow: "0 0 0 1px hsl(var(--border))" }}
@@ -222,7 +257,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               <input
                 name="name"
                 type="text"
-                placeholder="Jūsu vārds"
+                placeholder={t.name}
                 required
                 maxLength={100}
                 className={inputClasses}
@@ -231,7 +266,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               <input
                 name="company"
                 type="text"
-                placeholder="Uzņēmums"
+                placeholder={t.company}
                 required
                 maxLength={100}
                 className={inputClasses}
@@ -240,7 +275,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               <input
                 name="email"
                 type="email"
-                placeholder="E-pasts"
+                placeholder={t.email}
                 required
                 maxLength={255}
                 className={inputClasses}
@@ -249,7 +284,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               <input
                 name="phone"
                 type="tel"
-                placeholder="Telefona numurs (neobligāti)"
+                placeholder={t.phone}
                 maxLength={20}
                 className={inputClasses}
                 style={{ boxShadow: "0 0 0 1px hsl(var(--border))" }}
@@ -257,7 +292,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               <input
                 name="size"
                 type="text"
-                placeholder="Vēlamais izmērs cm (piem., 10×5 cm)"
+                placeholder={t.size}
                 maxLength={50}
                 className={inputClasses}
                 style={{ boxShadow: "0 0 0 1px hsl(var(--border))" }}
@@ -265,14 +300,14 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               <input
                 name="packaging"
                 type="text"
-                placeholder="Vēlamais iepakojums (piem., kastīte, maisiņš)"
+                placeholder={t.packaging}
                 maxLength={200}
                 className={inputClasses}
                 style={{ boxShadow: "0 0 0 1px hsl(var(--border))" }}
               />
               <div>
                 <label className="text-sm font-medium text-muted-foreground mb-2 block">
-                  Paredzētā pielietošana
+                  {t.usage}
                 </label>
                 <div className="flex gap-3">
                   <button
@@ -286,7 +321,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                     )}
                     style={{ boxShadow: "0 0 0 1px hsl(var(--border))" }}
                   >
-                    🎉 Pasākumam
+                    🎉 {t.event}
                   </button>
                   <button
                     type="button"
@@ -299,14 +334,14 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                     )}
                     style={{ boxShadow: "0 0 0 1px hsl(var(--border))" }}
                   >
-                    🏢 Ikdienas lietošanai
+                    🏢 {t.regular}
                   </button>
                 </div>
               </div>
               {usageType === "event" && (
                 <div>
                   <label className="text-sm font-medium text-muted-foreground mb-2 block">
-                    Pasākuma datums
+                    {t.eventDate}
                   </label>
                   <Popover>
                     <PopoverTrigger asChild>
@@ -319,7 +354,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                         )}
                       >
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {eventDate ? format(eventDate, "dd.MM.yyyy") : "Izvēlieties datumu"}
+                        {eventDate ? format(eventDate, "dd.MM.yyyy") : t.pickDate}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
@@ -337,7 +372,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               )}
               <textarea
                 name="message"
-                placeholder="Ziņojums (neobligāti)"
+                placeholder={t.message}
                 rows={3}
                 maxLength={1000}
                 className={`${inputClasses} resize-none`}
@@ -347,7 +382,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
               {/* Logo upload */}
               <div>
                 <label className="text-sm font-medium text-muted-foreground mb-2 block">
-                  Jūsu logo (neobligāti)
+                  {t.logo}
                 </label>
                 {!logoFile ? (
                   <button
@@ -356,12 +391,12 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                     className="w-full rounded-lg border-2 border-dashed border-border px-4 py-6 flex flex-col items-center gap-2 text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors"
                   >
                     <Upload className="w-6 h-6" />
-                    <span className="text-sm">Augšupielādēt logo</span>
-                    <span className="text-xs">PNG, JPG, GIF, SVG, WebP, PDF, CDR, EPS, AI, TIFF, BMP, PSD — maks. 20MB</span>
+                    <span className="text-sm">{t.upload}</span>
+                    <span className="text-xs">PNG, JPG, GIF, SVG, WebP, PDF, CDR, EPS, AI, TIFF, BMP, PSD — {t.maxSize}</span>
                   </button>
                 ) : (
                   <div className="rounded-lg border border-border p-3">
-                    <p className="text-xs text-muted-foreground mb-2">Priekšskatījums:</p>
+                    <p className="text-xs text-muted-foreground mb-2">{t.preview}</p>
                     <div className="flex items-center gap-3">
                       {logoPreview ? (
                         <div className="w-16 h-16 rounded bg-background flex items-center justify-center overflow-hidden shrink-0">
@@ -388,7 +423,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                         type="button"
                         onClick={removeLogo}
                         className="p-1.5 rounded-full hover:bg-muted transition-colors text-muted-foreground hover:text-foreground shrink-0"
-                        title="Noņemt failu"
+                        title={t.removeFile}
                       >
                        <X className="w-4 h-4" />
                       </button>
@@ -397,7 +432,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                       <div className="mt-3 rounded overflow-hidden border border-border bg-background">
                         <iframe
                           src={logoPdfPreview}
-                          title="PDF priekšskatījums"
+                          title={t.pdfPreview}
                           className="w-full h-64"
                         />
                       </div>
@@ -410,7 +445,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                           className="w-full h-64"
                         >
                           <div className="p-4 text-xs text-muted-foreground text-center">
-                            Šim formātam ({logoFile.name.split('.').pop()?.toUpperCase()}) nav iespējams parādīt priekšskatījumu pārlūkā. Fails tiks nosūtīts mūsu dizaina komandai apstrādei.
+                            {t.noPreviewBefore} ({logoFile.name.split('.').pop()?.toUpperCase()}) {t.noPreviewAfter}
                           </div>
                         </object>
                       </div>
@@ -432,7 +467,7 @@ const OfferModal = ({ open, onOpenChange, autoOpenUpload, initialFile }: OfferMo
                 className="rounded-lg bg-primary text-primary-foreground px-6 py-3 font-medium tracking-wide transition-all duration-200 active:scale-[0.98] disabled:opacity-60"
                 style={{ boxShadow: "var(--shadow-button)" }}
               >
-                {loading ? "Nosūta…" : "Nosūtīt pieprasījumu"}
+                {loading ? t.sending : t.submit}
               </button>
             </form>
       </DialogContent>

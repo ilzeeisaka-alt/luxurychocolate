@@ -1,4 +1,5 @@
 import HomepageProductLink from "@/components/HomepageProductLink";
+import { autoT } from "@/i18n/autoTranslate";
 import type { Lang } from "@/i18n/types";
 import gift01 from "@/assets/christmas-gallery/gift-01.webp.asset.json";
 import gift02 from "@/assets/christmas-gallery/gift-02.webp.asset.json";
@@ -57,10 +58,10 @@ const mixMediaCaptions = {
 
 export default function ChristmasGiftGallery({ lang = "lv" }: { lang?: Lang }) {
   const titles = [
-    ...(captions[lang as keyof typeof captions] ?? captions.en),
-    ...(additionalCaptions[lang as keyof typeof additionalCaptions] ?? additionalCaptions.en),
-    ...(latestCaptions[lang as keyof typeof latestCaptions] ?? latestCaptions.en),
-    ...(mixMediaCaptions[lang as keyof typeof mixMediaCaptions] ?? mixMediaCaptions.en),
+    ...(captions[lang as keyof typeof captions] ?? autoT(captions.en, lang)),
+    ...(additionalCaptions[lang as keyof typeof additionalCaptions] ?? autoT(additionalCaptions.en, lang)),
+    ...(latestCaptions[lang as keyof typeof latestCaptions] ?? autoT(latestCaptions.en, lang)),
+    ...(mixMediaCaptions[lang as keyof typeof mixMediaCaptions] ?? autoT(mixMediaCaptions.en, lang)),
   ];
 
   return (

@@ -9,6 +9,7 @@ import CookieConsent from "./components/CookieConsent.tsx";
 import ChatWidget from "./components/ChatWidget.tsx";
 
 import { AuthProvider } from "./hooks/useAuth";
+import AutoTranslationGate from "./components/AutoTranslationGate";
 import { OrderNotificationsListener } from "./hooks/useOrderNotifications";
 import ReferralTracker from "./components/ReferralTracker";
 
@@ -113,16 +114,7 @@ const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AuthProvider>
-        <OrderNotificationsListener />
-        <ReferralTracker />
-        <Suspense fallback={
+const pageFallback = (
           <div className="min-h-screen bg-background text-foreground px-6 py-16">
             <div className="mx-auto max-w-xl">
               <p className="text-primary text-3xl font-bold mb-6">Luxury Chocolate</p>
@@ -133,7 +125,19 @@ const App = () => (
               <div role="progressbar" className="mt-8 h-1 w-24 bg-primary motion-safe:animate-pulse" />
             </div>
           </div>
-        }>
+);
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <AuthProvider>
+        <OrderNotificationsListener />
+        <ReferralTracker />
+        <AutoTranslationGate fallback={pageFallback}>
+        <Suspense fallback={pageFallback}>
           <Routes>
             {Object.entries(seoAliases).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
             <Route path="/sv/:slug" element={<LangPage lang="sv" />} />
@@ -373,9 +377,10 @@ const App = () => (
           </Routes>
         </Suspense>
         <ChatWidget />
+        <CookieConsent />
+        </AutoTranslationGate>
         </AuthProvider>
       </BrowserRouter>
-      <CookieConsent />
 
     </TooltipProvider>
   </QueryClientProvider>
