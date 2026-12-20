@@ -41,3 +41,4 @@
 - Invoices/proformas switch to English labels and catalog English product names when the buyer VAT number is non-LV; Latvian stays default.
 
 - Keep production and delivery copy agreement-based in every language, AI instructions, customer emails and structured data; one-day urgent fulfillment is a possibility requiring confirmation, never a fixed standard or guaranteed duration.
+- Keep chat attachments in the private chat-attachments bucket, accessed through session-scoped or verified-admin handlers; sequential signed uploads avoid exposing visitor files and have no file-count cap.

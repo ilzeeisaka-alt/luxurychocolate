@@ -326,6 +326,7 @@ export type Database = {
       }
       chat_messages: {
         Row: {
+          attachments: NonNullable<Json>
           content: string
           conversation_id: string
           created_at: string
@@ -334,6 +335,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          attachments?: NonNullable<Json>
           content: string
           conversation_id: string
           created_at?: string
@@ -341,6 +343,7 @@ export type Database = {
           role: string
         }
         Update: {
+          attachments?: NonNullable<Json>
           content?: string
           conversation_id?: string
           created_at?: string

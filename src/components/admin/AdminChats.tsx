@@ -12,7 +12,7 @@ interface Conversation {
   updated_at: string;
   question: string;
 }
-interface Message { id: string; role: string; content: string; created_at: string }
+interface Message { id: string; role: string; content: string; created_at: string; attachments?: { name: string; url: string }[] }
 const date = (iso: string) => new Date(iso).toLocaleString("lv-LV", { timeZone: "Europe/Riga", dateStyle: "short", timeStyle: "short" });
 
 export default function AdminChats() {
@@ -79,6 +79,7 @@ export default function AdminChats() {
                     <time className="text-muted-foreground">{date(message.created_at)}</time>
                   </div>
                   <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.content}</p>
+                  {message.attachments?.map((file, index) => <a key={index} href={file.url} target="_blank" rel="noopener noreferrer" className="mt-2 block break-all text-sm text-primary underline">{file.name}</a>)}
                 </article>
               ))}
             </div>

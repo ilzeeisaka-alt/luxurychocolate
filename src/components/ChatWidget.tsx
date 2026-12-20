@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, Paperclip } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { validAttachmentSize } from "../../supabase/functions/ai-chat/attachments";
+import type { ChatAttachment } from "../../supabase/functions/ai-chat/attachments";
 import { useCurrentLang } from "@/i18n/useCurrentLang";
 import { getChatWidgetStrings } from "@/i18n/chatWidget";
 import { Button } from "@/components/ui/button";
@@ -9,6 +12,7 @@ import { Button } from "@/components/ui/button";
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  attachments?: ChatAttachment[];
 }
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
@@ -32,6 +36,9 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [fileError, setFileError] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -88,11 +95,33 @@ export default function ChatWidget() {
   }, [open, busy]);
 
   const send = async () => {
-    const text = input.trim();
+    const text = input.trim() || (files.length ? t.filesMessage : "");
     if (!text || busy) return;
-    setInput("");
+    setFileError("");
     setBusy(true);
-    setMessages((prev) => [...prev, { role: "user", content: text }, { role: "assistant", content: "" }]);
+
+    const attachments: ChatAttachment[] = [];
+    try {
+      for (const file of files) {
+        if (!validAttachmentSize(file.size)) throw new Error("Invalid size");
+        const response = await fetch(FUNCTION_URL, {
+          method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
+          body: JSON.stringify({ action: "upload", sessionToken: getSessionToken(), lang, file: { name: file.name, size: file.size } }),
+        });
+        if (!response.ok) throw new Error("Upload preparation failed");
+        const prepared: { path: string; token: string } = await response.json();
+        const { error } = await supabase.storage.from("chat-attachments").uploadToSignedUrl(prepared.path, prepared.token, file, { contentType: "application/octet-stream" });
+        if (error) throw error;
+        attachments.push({ path: prepared.path, name: file.name, size: file.size });
+      }
+    } catch {
+      setFileError(t.fileError);
+      setBusy(false);
+      return;
+    }
+    setInput("");
+    setFiles([]);
+    setMessages((prev) => [...prev, { role: "user", content: text, attachments }, { role: "assistant", content: "" }]);
 
     try {
       const res = await fetch(FUNCTION_URL, {
@@ -106,6 +135,7 @@ export default function ChatWidget() {
           sessionToken: getSessionToken(),
           lang,
           message: text,
+          attachments,
         }),
       });
 
@@ -158,6 +188,21 @@ export default function ChatWidget() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const downloadAttachment = async (file: ChatAttachment) => {
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    try {
+      const response = await fetch(FUNCTION_URL, {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
+        body: JSON.stringify({ action: "download", sessionToken: getSessionToken(), lang, path: file.path }),
+      });
+      if (!response.ok) throw new Error("Download failed");
+      const data: { url: string } = await response.json();
+      if (tab) tab.location.href = data.url;
+      else window.location.assign(data.url);
+    } catch { tab?.close(); setFileError(t.fileError); }
   };
 
   return (
@@ -214,6 +259,7 @@ export default function ChatWidget() {
                   className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-sm text-primary-foreground"
                 >
                   {m.content}
+                  {m.attachments?.map((file, index) => <div key={index} className="mt-1 break-all text-xs"><a href={file.url ?? "#"} onClick={event => { event.preventDefault(); void downloadAttachment(file); }} className="underline">{file.name}</a></div>)}
                 </div>
               ) : (
                 <div
@@ -235,7 +281,18 @@ export default function ChatWidget() {
             )}
           </div>
 
-          <div className="flex items-end gap-2 border-t border-border bg-card p-3">
+          <div className="border-t border-border bg-card p-3">
+            <p className="mb-2 text-xs text-muted-foreground">{t.fileHint}</p>
+            {files.length > 0 && <div className="mb-2 max-h-24 overflow-y-auto">{files.map((file, index) => <div key={index} className="flex items-center gap-2 text-xs"><span className="min-w-0 flex-1 truncate">{file.name}</span><button type="button" disabled={busy} aria-label={`${t.removeFile}: ${file.name}`} onClick={() => setFiles(current => current.filter((_, i) => i !== index))}><X className="h-4 w-4" /></button></div>)}</div>}
+            {fileError && <p role="alert" className="mb-2 text-xs text-destructive">{fileError}</p>}
+            <input ref={fileRef} type="file" multiple className="hidden" aria-label={t.attach} onChange={event => {
+              const selected = Array.from(event.target.files ?? []);
+              if (selected.some(file => !validAttachmentSize(file.size))) setFileError(t.fileError);
+              else { setFiles(current => [...current, ...selected]); setFileError(""); }
+              event.target.value = "";
+            }} />
+            <div className="flex items-end gap-2">
+            <Button type="button" variant="outline" size="icon" disabled={busy} aria-label={t.attach} onClick={() => fileRef.current?.click()}><Paperclip className="h-4 w-4" /></Button>
             <textarea
               ref={inputRef}
               value={input}
@@ -255,12 +312,13 @@ export default function ChatWidget() {
               size="icon"
               type="button"
               onClick={() => void send()}
-              disabled={busy || !input.trim()}
+              disabled={busy || (!input.trim() && !files.length)}
               aria-label={t.send}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </Button>
+            </div>
           </div>
         </div>
       )}
