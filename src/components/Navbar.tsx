@@ -906,7 +906,7 @@ const Navbar = ({ lang: langProp }: NavbarProps) => {
   const homePath = homePaths[lang];
   const shopItem = allItems.find((i) => i.to === "/veikals");
   const infoPages = getInfoPages(lang);
-  const infoLabel = (infoLabelsByLang[lang] ?? infoLabelsByLang.en).info;
+  const infoLabel = (infoLabelsByLang[lang] ?? autoT(infoLabelsByLang.en, lang)).info;
   const ui = tUI(lang);
   const shopHref = lang && lang !== "lv" ? `/veikals?lang=${lang}` : "/veikals";
   const cartHref = lang && lang !== "lv" ? `/grozs?lang=${lang}` : "/grozs";

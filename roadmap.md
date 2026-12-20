@@ -2,7 +2,7 @@
 - [x] Replace outdated 50-piece / 50–100-unit editorial minimums with one piece in homepage sources, localized CTA copy, FAQs and related landing pages; prices and checkout rules unchanged.
 
 # Translate all language homepages
-- [ ] Route untranslated homepage/interface copy (English fallback, Latvian-only footer, cookie notice, enquiry form) through per-language generated dictionaries; generate for all 54 non-Latvian languages; verify in browser.
+- [x] Routed untranslated homepage/interface copy (English fallback, Latvian-only footer, cookie notice, enquiry form) through per-language generated dictionaries for all 54 non-Latvian languages. Browser check of every language homepage: no source string left untranslated, no page errors; enquiry form checked in German. Machine translation, not reviewed by native speakers. Requires publishing.
 
 # All-language chocolate artwork
 - [x] Generate remaining localized transparent chocolate-letter images using the approved Latvian style; retain approved LV/EN/RU. 51 unique new inscriptions cover 52 languages (SR/BS share identical wording).

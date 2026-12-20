@@ -12,7 +12,16 @@ interface FreePreviewSectionProps {
 }
 
 const FreePreviewSection = ({ onCtaClick, lang = "lv" }: FreePreviewSectionProps) => {
-  const ui = uiStrings[lang] || autoT(uiStrings.en, lang);
+  // Some languages carry an English copy of these strings; translate those too.
+  const own = uiStrings[lang];
+  const en = uiStrings.en;
+  const ui = !own
+    ? autoT(en, lang)
+    : lang === "en"
+      ? own
+      : (Object.fromEntries(
+          Object.entries(own).map(([k, v]) => [k, v === en[k as keyof typeof en] ? autoT(v, lang) : v]),
+        ) as typeof own);
 
   return (
     <section className="py-20 bg-foreground" aria-labelledby="free-preview-heading">
