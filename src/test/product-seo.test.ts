@@ -44,4 +44,11 @@ describe("Product SEO", () => {
     expect(doc.querySelector("img[onerror]")).toBeNull();
     expect(MAX_PRODUCT_PAGES).toBeLessThan(50000);
   });
+  it("renders saved Latvian SEO translations in the published HTML snapshot", () => {
+    const translated = { ...product, seo_title_i18n: { lv: "Personalizētas šokolādes medaļas" }, seo_description_i18n: { lv: "Šokolādes medaļas ar klienta logo svētkiem." } };
+    const html = renderProductHtml('<head><title>Old</title></head><div id="root"></div>', translated);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.title).toBe(translated.seo_title_i18n.lv);
+    expect(doc.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(translated.seo_description_i18n.lv);
+  });
 });

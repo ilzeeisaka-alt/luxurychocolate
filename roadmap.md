@@ -1,6 +1,6 @@
 # Cake chocolate, fortune cookie and cupcake SEO
-- [ ] Generate and save missing TITLE/META for all 121 published products in the requested categories, in all 55 languages; preserve existing manual values, prices and product descriptions.
-- [ ] Verify every saved language field and representative live product metadata; refresh published HTML on next publish.
+- [x] Generated and saved missing TITLE/META for all 121 published products in the requested categories, in all 55 languages; existing manual values preserved, prices and product descriptions unchanged. Machine-translated, not reviewed by native speakers.
+- [x] Verified all 13,310 saved fields (121 exact import matches; no blank or overlength fields) and three representative product pages in each of 55 languages in the browser. Seven SEO tests pass; published HTML now reads saved SEO translation fields and refreshes on next publish.
 
 # Minimum order wording
 - [x] Replace outdated 50-piece / 50–100-unit editorial minimums with one piece in homepage sources, localized CTA copy, FAQs and related landing pages; prices and checkout rules unchanged.

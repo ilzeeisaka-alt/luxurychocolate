@@ -13,7 +13,7 @@ export function productSeoPlugin(connection: { url: string; key: string }): Plug
       if (!connection.url || !connection.key) throw new Error("Product SEO: public catalog connection is missing.");
       const headers = { apikey: connection.key, Authorization: `Bearer ${connection.key}` };
       const products: Array<SeoProduct & { product_images: Array<{ url: string; is_primary: boolean; sort_order: number }> }> = [];
-      const select = "id,slug,name,name_i18n,short_description,description,seo_title,seo_description,price_cents,currency,in_stock,product_images(url,is_primary,sort_order)";
+      const select = "id,slug,name,name_i18n,short_description,description,seo_title,seo_description,seo_title_i18n,seo_description_i18n,price_cents,currency,in_stock,product_images(url,is_primary,sort_order)";
       for (let offset = 0; ; offset += 500) {
         const response = await fetch(`${connection.url}/rest/v1/products?published=eq.true&select=${encodeURIComponent(select)}&order=id&limit=500&offset=${offset}`, { headers, signal: AbortSignal.timeout(30000) });
         if (!response.ok) throw new Error(`Product SEO: public catalog request failed (${response.status}).`);

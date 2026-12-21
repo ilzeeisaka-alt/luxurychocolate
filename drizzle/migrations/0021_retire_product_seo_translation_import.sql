@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.product_seo_translation_import IS 'DEPRECATED: completed one-off import of requested product SEO translations; retained privately with no application access.';
