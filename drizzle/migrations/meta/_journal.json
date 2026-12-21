@@ -141,6 +141,13 @@
       "when": 1797777949548,
       "tag": "0019_chat_message_attachments",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797896364112,
+      "tag": "0020_product_seo_translation_import",
+      "breakpoints": true
     }
   ]
 }

@@ -1008,6 +1008,25 @@ export type Database = {
           },
         ]
       }
+      product_seo_translation_import: {
+        Row: {
+          id: string
+          seo_description_i18n: NonNullable<Json>
+          seo_title_i18n: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          seo_description_i18n: NonNullable<Json>
+          seo_title_i18n: NonNullable<Json>
+        }
+        Update: {
+          id?: string
+          seo_description_i18n?: NonNullable<Json>
+          seo_title_i18n?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       product_visualizations: {
         Row: {
           created_at: string
