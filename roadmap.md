@@ -1,3 +1,7 @@
+# Splendid chocolate for glasses
+- [x] Move “Šokolādes glāzēm” to the second category position, preserving remaining category order.
+- [ ] Await Splendid logo attachment with all variants; copy the supplied 4 × 4 cm, 8 g product, preserve its price and place the new product first; generate and verify each logo preview and catalog entry. No Splendid attachment available in current uploads.
+
 # Dark chocolate portrait gift
 - [x] Confirmed one product with two separate print examples, rounded 83 × 123 mm chocolate, gold box without ribbon; generated and visually checked both previews.
 - [x] Copied the EUR 20 source into the same category at sort_order 4 with dimensions in its name, two gallery images and 55-language text/SEO; original untouched. AI-generated preview images and machine translations.
