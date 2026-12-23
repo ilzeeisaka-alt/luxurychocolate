@@ -27,6 +27,8 @@ import PreparationFeeNote from "@/components/PreparationFeeNote";
 import OrderNowNote from "@/components/OrderNowNote";
 import ProductDeliveryNote from "@/components/ProductDeliveryNote";
 import ChocolateChoiceNote from "@/components/ChocolateChoiceNote";
+import ChocolatePrintingNote from "@/components/ChocolatePrintingNote";
+import { showsChocolatePrinting } from "@/lib/chocolatePrinting";
 import { showsChocolateChoice } from "../../supabase/functions/ai-chat/chocolate-choice";
 
 
@@ -331,6 +333,8 @@ const VeikalsProduct = () => {
             {showsPreparationInfo({ id: product.id, slug: product.slug, name: product.name, categorySlug: product.product_categories?.slug }) && <PreparationFeeNote lang={lang} />}
 
             {showsChocolateChoice({ slug: product.slug, categorySlug: product.product_categories?.slug }) && <ChocolateChoiceNote lang={lang} />}
+
+            {showsChocolatePrinting({ slug: product.slug, name: product.name, categorySlug: product.product_categories?.slug }) && <ChocolatePrintingNote lang={lang} />}
 
             <OrderNowNote lang={lang} />
             <ProductDeliveryNote lang={lang} />
