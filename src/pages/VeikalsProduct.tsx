@@ -259,7 +259,7 @@ const VeikalsProduct = () => {
             </div>
             {images.length > 1 && (
               <div className="grid grid-cols-5 gap-2">
-                {images.slice(0, 10).map((img, i) => (
+                {images.map((img, i) => (
                   <button
                     key={i}
                     type="button"
