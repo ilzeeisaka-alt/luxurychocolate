@@ -127,7 +127,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
           }
           if (m.storage_path.endsWith("-all-variants-16.png")) {
             const pages = await Promise.all(VARIANT_SHEET_LABELS.map(async (label, idx) => {
-              const suffix = idx === 1 ? "-variant-2-gold.png" : `-variant-${idx + 1}.png`;
+              const suffix = idx === 1 ? "-variant-2-warmgold.png" : `-variant-${idx + 1}.png`;
               const { data, error } = await supabase.storage.from("customer-logos").createSignedUrl(m.storage_path.replace(/-all-variants-16\.png$/, suffix), 3600);
               return error || !data?.signedUrl ? null : { label, src: data.signedUrl };
             }));
