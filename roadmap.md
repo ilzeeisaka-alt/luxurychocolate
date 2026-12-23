@@ -1,3 +1,7 @@
+# Round Splendid chocolate
+- [x] Created separate 38 × 39 × 4 mm round white Splendid chocolate, EUR 9.45 per piece; four AI serving previews, LV/EN text and SEO; original unchanged.
+- [x] Browser verified category link, dimensions, EUR 9.45 and all four loaded gallery photos; sitemap/catalog updated. Instagram restricted, Facebook unavailable; not real venue photos.
+
 # Splendid chocolate for glasses
 - [x] Move “Šokolādes glāzēm” to the second category position, preserving remaining category order.
 - [x] Copied the 4 × 4 cm, 8 g product at EUR 9.45 with all three supplied Splendid logo previews, LV/EN text and SEO; placed first (sort_order -1). Correct uploaded SVG found as logo-2.svg; original untouched.
