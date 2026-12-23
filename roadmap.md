@@ -1,3 +1,7 @@
+# Personalized Christmas chocolate gift
+- [x] Uploaded the supplied gold-box product photo and confirmed the new product name, category and EUR 20 unit price including VAT.
+- [ ] Create the published product with translations and SEO, synchronize catalog/sitemap links, and verify category/product display in the browser.
+
 # Cake chocolate, fortune cookie and cupcake SEO
 - [x] Generated and saved missing TITLE/META for all 121 published products in the requested categories, in all 55 languages; existing manual values preserved, prices and product descriptions unchanged. Machine-translated, not reviewed by native speakers.
 - [x] Verified all 13,310 saved fields (121 exact import matches; no blank or overlength fields) and three representative product pages in each of 55 languages in the browser. Seven SEO tests pass; published HTML now reads saved SEO translation fields and refreshes on next publish.
