@@ -49,6 +49,7 @@ function ContactDetails({ name, title, company, website, email, phone, address, 
 export default function OrderVisualizationDocument({ order: fullOrder, date, registrationNumber, eventName, eventDate, contactPhoto, clientLogo, onLanguageChange, onProductNamesChange }: Props) {
   const order = useMemo(() => ({ ...fullOrder, order_items: fullOrder.order_items.filter(needsOrderSheet) }), [fullOrder]);
   const [photos, setPhotos] = useState<Record<string, string>>({});
+  const [photoPairs, setPhotoPairs] = useState<Record<string, string[]>>({});
   const [logoUrls, setLogoUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -104,11 +105,20 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
         // Client-logo mockups replace the catalog photo as the large image; generate missing ones once.
         const itemIds = order.order_items.map(item => item.id);
         const { data: mockups } = await supabase.from("order_item_mockups").select("order_item_id,storage_path").in("order_item_id", itemIds);
+        const nextPairs: Record<string, string[]> = {};
         for (const m of mockups ?? []) {
           const { data } = await supabase.storage.from("customer-logos").createSignedUrl(m.storage_path, 3600);
           if (data?.signedUrl) nextPhotos[m.order_item_id] = data.signedUrl;
+          // This saved pair has separate private originals alongside its legacy composite.
+          if (m.storage_path.endsWith("-irina-edik.png")) {
+            const pair = await Promise.all(["irina", "edik"].map(async name => {
+              const { data, error } = await supabase.storage.from("customer-logos").createSignedUrl(m.storage_path.replace(/-irina-edik\.png$/, `-${name}.png`), 3600);
+              return error ? null : data?.signedUrl;
+            }));
+            if (pair.every(Boolean)) nextPairs[m.order_item_id] = pair as string[];
+          }
         }
-        if (active) { setPhotos(nextPhotos); setLogoUrls(nextLogos); }
+        if (active) { setPhotos(nextPhotos); setPhotoPairs(nextPairs); setLogoUrls(nextLogos); }
         const missing = itemIds.filter(id => !(mockups ?? []).some(m => m.order_item_id === id) && nextPhotos[id] && !mockupAttempts.has(`${id}:${clientLogo ? 1 : 0}`));
         for (const id of missing) {
           mockupAttempts.add(`${id}:${clientLogo ? 1 : 0}`);
@@ -175,7 +185,9 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
       <div><h2 className="order-sheet-product-title">{names[item.id] ?? item.product_name}</h2><p className="order-sheet-product-meta">{(item.width_mm || item.height_mm) ? `${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
       {(() => { const parts = (item.notes ?? "").split("\n").map(l => l.trim()).filter(l => /^(Sadalījums|Breakdown):/i.test(l)).flatMap(l => l.replace(/^(Sadalījums|Breakdown):\s*/i, "").split("·").map(x => x.trim()).filter(Boolean));
         return parts.length > 0 && <div className="order-sheet-quantity-breakdown" style={{ gridTemplateColumns: `repeat(${parts.length}, 1fr)` }}>{parts.map(x => <p key={x}>{x}</p>)}</div>; })()}
-      {photos[item.id] ? <DocumentImage unavailable={tx.imageUnavailable} src={photos[item.id]} alt={names[item.id] ?? item.product_name} className="order-sheet-product-image" /> : !loading && <p className="text-sm text-muted-foreground">{tx.imageUnavailable}</p>}
+      {photoPairs[item.id] ? <div className="order-sheet-product-pair">
+        {photoPairs[item.id].map((src, index) => <DocumentImage key={src} unavailable={tx.imageUnavailable} src={src} alt={`${names[item.id] ?? item.product_name} — ${index === 0 ? "Irina" : "Ediks"}`} className="order-sheet-product-image" />)}
+      </div> : photos[item.id] ? <DocumentImage unavailable={tx.imageUnavailable} src={photos[item.id]} alt={names[item.id] ?? item.product_name} className="order-sheet-product-image" /> : !loading && <p className="text-sm text-muted-foreground">{tx.imageUnavailable}</p>}
       {/* Client files and comments steer the mockup only; they are not printed on the Order Sheet. */}
       {eventName && <div className="order-sheet-notes"><p><b>{tx.event}:</b> {eventName}</p></div>}
       <footer className="order-sheet-footer"><DocumentImage unavailable={tx.imageUnavailable} src={brandFooter.url} alt="It's Choco Time · Royal Luxury Chocolate · Handmade from Belgian chocolate · Luxury Chocolate.lv" className="object-contain" /></footer>

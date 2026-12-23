@@ -1,3 +1,7 @@
+# Two separate order photos
+- [x] Irina and Edik saved as separate private images; shown side by side on the same Order Sheet, retaining legacy composite and order values.
+- [x] Owner browser verified two loaded 1100px originals side by side; print PDF generated and checked.
+
 # Round Splendid chocolate
 - [x] Created separate 38 × 39 × 4 mm round white Splendid chocolate, EUR 9.45 per piece; four AI serving previews, LV/EN text and SEO; original unchanged.
 - [x] Browser verified category link, dimensions, EUR 9.45 and all four loaded gallery photos; sitemap/catalog updated. Instagram restricted, Facebook unavailable; not real venue photos.
