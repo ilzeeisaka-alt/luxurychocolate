@@ -1,3 +1,8 @@
+# Dark chocolate portrait gift
+- [x] Confirmed one product with two separate print examples, rounded 83 × 123 mm chocolate, gold box without ribbon; generated and visually checked both previews.
+- [x] Copied the EUR 20 source into the same category at sort_order 4 with dimensions in its name, two gallery images and 55-language text/SEO; original untouched. AI-generated preview images and machine translations.
+- [x] Synchronized catalog links; browser verified category navigation, heading, EUR 20 price, both loaded gallery images and EN/RU/DE headings/meta. All 55 stored SEO maps verified; seven SEO tests pass. Static catalog/HTML refresh requires publishing.
+
 # Personalized Christmas chocolate gift
 - [x] Uploaded the supplied gold-box product photo and confirmed the new product name, category and EUR 20 unit price including VAT.
 - [x] Created the published EUR 20 gift with 55-language text/SEO and supplied photo; browser verified it as the fourth visible category product, with correct price, image and localized pages.
