@@ -22,6 +22,12 @@ interface Props {
 }
 
 const mockupAttempts = new Set<string>();
+const VARIANT_SHEET_LABELS = [
+  "Baltā šokolāde · bordo apdruka",
+  "Tumšā šokolāde · zelta burti",
+  "Baltā šokolāde · melni burti",
+  "Baltā šokolāde · tumši sarkani burti",
+] as const;
 
 function DocumentImage({ src, alt, className, unavailable }: { src: string; alt: string; className: string; unavailable: string }) {
   const [failed, setFailed] = useState(false);
@@ -50,6 +56,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
   const order = useMemo(() => ({ ...fullOrder, order_items: fullOrder.order_items.filter(needsOrderSheet) }), [fullOrder]);
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [photoPairs, setPhotoPairs] = useState<Record<string, string[]>>({});
+  const [variantSheets, setVariantSheets] = useState<Record<string, { label: string; src: string }[]>>({});
   const [logoUrls, setLogoUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -106,6 +113,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
         const itemIds = order.order_items.map(item => item.id);
         const { data: mockups } = await supabase.from("order_item_mockups").select("order_item_id,storage_path").in("order_item_id", itemIds);
         const nextPairs: Record<string, string[]> = {};
+        const nextVariants: Record<string, { label: string; src: string }[]> = {};
         for (const m of mockups ?? []) {
           const { data } = await supabase.storage.from("customer-logos").createSignedUrl(m.storage_path, 3600);
           if (data?.signedUrl) nextPhotos[m.order_item_id] = data.signedUrl;
@@ -117,8 +125,15 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
             }));
             if (pair.every(Boolean)) nextPairs[m.order_item_id] = pair as string[];
           }
+          if (m.storage_path.endsWith("-all-variants-16.png")) {
+            const pages = await Promise.all(VARIANT_SHEET_LABELS.map(async (label, idx) => {
+              const { data, error } = await supabase.storage.from("customer-logos").createSignedUrl(m.storage_path.replace(/-all-variants-16\.png$/, `-variant-${idx + 1}.png`), 3600);
+              return error || !data?.signedUrl ? null : { label, src: data.signedUrl };
+            }));
+            if (pages.every(Boolean)) nextVariants[m.order_item_id] = pages as { label: string; src: string }[];
+          }
         }
-        if (active) { setPhotos(nextPhotos); setPhotoPairs(nextPairs); setLogoUrls(nextLogos); }
+        if (active) { setPhotos(nextPhotos); setPhotoPairs(nextPairs); setVariantSheets(nextVariants); setLogoUrls(nextLogos); }
         const missing = itemIds.filter(id => !(mockups ?? []).some(m => m.order_item_id === id) && nextPhotos[id] && !mockupAttempts.has(`${id}:${clientLogo ? 1 : 0}`));
         for (const id of missing) {
           mockupAttempts.add(`${id}:${clientLogo ? 1 : 0}`);
@@ -143,10 +158,15 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
   const clientAddress = contactAddress(order.shipping_address, order.shipping_city, order.shipping_postal_code, order.shipping_country);
   const clientRegistration = contactRegistrationNumber(registrationNumber, order.vat_number);
   const headerLogo = orderHeaderLogo(clientLogo, order.order_items, logoUrls);
+  const sheets = order.order_items.flatMap(item =>
+    variantSheets[item.id]?.length
+      ? variantSheets[item.id].map((variant, idx) => ({ key: `${item.id}-v${idx + 1}`, item, variant }))
+      : [{ key: item.id, item, variant: null as { label: string; src: string } | null }]
+  );
 
   return <div className="order-design order-sheet" lang={language} dir={["ar", "he", "fa", "ur"].includes(language) ? "rtl" : "ltr"}>
     {loading && <p role="status">{tx.loading}</p>}{generating && <p role="status" className="text-sm text-muted-foreground print:hidden">…</p>}{error && <p role="alert" className="text-destructive">{tx.imageUnavailable}</p>}
-    {order.order_items.map((item, itemIndex) => <article key={item.id} className="order-design-item order-sheet-page">
+    {sheets.map(({ key, item, variant }, sheetIndex) => <article key={key} className="order-design-item order-sheet-page">
       <header className="order-sheet-header">
         <section>
           <h2 className="order-sheet-party-title">{tx.manufacturer}</h2>
@@ -178,14 +198,18 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
         </section>
       </header>
       <div className="order-sheet-title-row">
-        {itemIndex === 0 ? <h1 className="order-sheet-title">{tx.visualization}</h1> : <h2 className="order-sheet-title">{tx.visualization}</h2>}
+        {sheetIndex === 0 ? <h1 className="order-sheet-title">{tx.visualization}</h1> : <h2 className="order-sheet-title">{tx.visualization}</h2>}
         <p className="order-sheet-quantity">{tx.quantity}: {item.quantity} {tx.pieces}</p>
         <div className="order-sheet-dates"><p>{order.order_number}</p><p>{tx.prepared}: <span>{date}</span></p>{eventDate && <p>{tx.eventDate}: <span>{eventDate}</span></p>}</div>
       </div>
-      <div><h2 className="order-sheet-product-title">{names[item.id] ?? item.product_name}</h2><p className="order-sheet-product-meta">{(item.width_mm || item.height_mm) ? `${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p></div>
+      <div>
+        <h2 className="order-sheet-product-title">{names[item.id] ?? item.product_name}</h2>
+        {variant && <p className="order-sheet-variant-label">{variant.label}</p>}
+        <p className="order-sheet-product-meta">{(item.width_mm || item.height_mm) ? `${tx.size}: ${item.width_mm ?? "—"} × ${item.height_mm ?? "—"} mm` : ""}</p>
+      </div>
       {(() => { const parts = (item.notes ?? "").split("\n").map(l => l.trim()).filter(l => /^(Sadalījums|Breakdown):/i.test(l)).flatMap(l => l.replace(/^(Sadalījums|Breakdown):\s*/i, "").split("·").map(x => x.trim()).filter(Boolean));
         return parts.length > 0 && <div className="order-sheet-quantity-breakdown" style={{ gridTemplateColumns: `repeat(${parts.length}, 1fr)` }}>{parts.map(x => <p key={x}>{x}</p>)}</div>; })()}
-      {photoPairs[item.id] ? <div className="order-sheet-product-pair">
+      {variant ? <DocumentImage unavailable={tx.imageUnavailable} src={variant.src} alt={`${names[item.id] ?? item.product_name} — ${variant.label}`} className="order-sheet-product-image order-sheet-variant-image" /> : photoPairs[item.id] ? <div className="order-sheet-product-pair">
         {photoPairs[item.id].map((src, index) => <DocumentImage key={src} unavailable={tx.imageUnavailable} src={src} alt={`${names[item.id] ?? item.product_name} — ${index === 0 ? "Irina" : "Ediks"}`} className="order-sheet-product-image" />)}
       </div> : photos[item.id] ? <DocumentImage unavailable={tx.imageUnavailable} src={photos[item.id]} alt={names[item.id] ?? item.product_name} className="order-sheet-product-image" /> : !loading && <p className="text-sm text-muted-foreground">{tx.imageUnavailable}</p>}
       {/* Client files and comments steer the mockup only; they are not printed on the Order Sheet. */}
