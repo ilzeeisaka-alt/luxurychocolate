@@ -112,7 +112,7 @@ export default function OrderVisualizationDocument({ order: fullOrder, date, reg
           // This saved pair has separate private originals alongside its legacy composite.
           if (m.storage_path.endsWith("-irina-edik.png")) {
             const pair = await Promise.all(["irina", "edik"].map(async name => {
-              const { data, error } = await supabase.storage.from("customer-logos").createSignedUrl(m.storage_path.replace(/-irina-edik\.png$/, `-${name}.png`), 3600);
+              const { data, error } = await supabase.storage.from("customer-logos").createSignedUrl(m.storage_path.replace(/-irina-edik\.png$/, `-${name}-equal.png`), 3600);
               return error ? null : data?.signedUrl;
             }));
             if (pair.every(Boolean)) nextPairs[m.order_item_id] = pair as string[];
