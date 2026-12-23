@@ -1,3 +1,7 @@
+# Darbi
+- [x] Sagatavot 16 Splendid vizualizācijas 1,2 × 2,8 cm taisnstūra formā pēc pievienotā CDR parauga.
+- [x] Pievienot tās papildus esošajām apaļā Splendid produkta bildēm un pārbaudīt galeriju.
+
 # Two separate order photos
 - [x] Irina and Edik saved as separate private images; shown side by side on the same Order Sheet, retaining legacy composite and order values.
 - [x] Owner browser verified two loaded 1100px originals side by side; print PDF generated and checked.
