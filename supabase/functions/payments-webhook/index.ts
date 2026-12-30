@@ -3,7 +3,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { checkoutShipping, paymentIsSettled } from "../_shared/order-notifications.ts";
 import { sendOrderDocuments } from "../_shared/order-documents.ts";
-import { canCompleteShopPayment, shopPaymentDetails } from "../_shared/shop-payment-details.ts";
+import { canCompleteShopPayment, includedVatCents, shopPaymentDetails } from "../_shared/shop-payment-details.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { type StripeEnv, createStripeClient, verifyWebhook } from "../_shared/stripe.ts";
@@ -128,7 +128,7 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
       currency: (fullSession.currency || "eur").toUpperCase(),
       subtotal_cents: subtotalCents,
       total_cents: totalCents,
-      tax_cents: fullSession.total_details?.amount_tax || 0,
+      tax_cents: fullSession.total_details?.amount_tax || includedVatCents(totalCents),
       shipping_cents: fullSession.total_details?.amount_shipping || 0,
       shipping_address: shippingAddr?.line1
         ? [shippingAddr.line1, shippingAddr.line2].filter(Boolean).join(", ")
@@ -189,7 +189,7 @@ async function handleShopOrderCompleted(session: any, env: StripeEnv) {
   // Idempotency
   const { data: existing } = await supabase
     .from("orders")
-    .select("id, status, stripe_session_id, customer_email, customer_name, customer_phone, subtotal_cents, shipping_cents, shipping_address, shipping_city, shipping_postal_code, shipping_country, notes")
+    .select("id, status, stripe_session_id, customer_email, customer_name, customer_phone, subtotal_cents, shipping_cents, shipping_address, shipping_city, shipping_postal_code, shipping_country, notes, vat_number")
     .eq("id", orderId)
     .maybeSingle();
   if (!existing) {
@@ -225,7 +225,7 @@ async function handleShopOrderCompleted(session: any, env: StripeEnv) {
       customer_name: cd?.name || shipping?.name || existing.customer_name || null,
       customer_phone: cd?.phone || existing.customer_phone || null,
       total_cents: fullSession.amount_total || 0,
-      tax_cents: fullSession.total_details?.amount_tax || 0,
+      tax_cents: fullSession.total_details?.amount_tax || includedVatCents(fullSession.amount_total || 0, existing.vat_number),
       ...savedPaymentDetails,
       paid_at: new Date().toISOString(),
     })

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { includedVatCents, isForeignVatNumber } from "../../supabase/functions/_shared/shop-payment-details";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Printer, ChevronLeft, Loader2, Download } from "lucide-react";
 import jsPDF from "jspdf";
@@ -82,6 +83,9 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
   const invoiceVat = (order?.vat_number ?? "").replace(/\s+/g, "").toUpperCase();
   const en = docType !== "visualization" && /^[A-Z]{2}/.test(invoiceVat) && !invoiceVat.startsWith("LV");
   const L = (lv: string, enText: string) => (en ? enText : lv);
+  // Latvian buyers always carry 21% VAT; saved zero tax is valid only for a foreign VAT number.
+  const foreignVat = isForeignVatNumber(order?.vat_number);
+  const vatCents = order ? order.tax_cents || includedVatCents(order.total_cents, order.vat_number) : 0;
   const [invoiceNames, setInvoiceNames] = useState<Record<string, string>>({});
   useEffect(() => {
     const nameLang = en ? "en" : docType === "visualization" && visualizationLanguage !== "lv" ? visualizationLanguage : "";
@@ -504,7 +508,7 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
             </div>
             <div>
               <p className="font-bold mb-1 text-xs uppercase text-gray-500">{L("Pircējs", "Buyer")}</p>
-              <p className="font-medium">{order.company_name || order.customer_name || "—"}</p>
+              <p className="font-medium">{order.company_name || order.customer_name || order.customer_email || (order.status === "pending" ? L("Pircēja dati nav ievadīti — maksājums nav pabeigts", "Buyer details not provided — payment not completed") : L("Privātpersona", "Private individual"))}</p>
               {regNr && <p>{L("Reģ. Nr.", "Reg. no.")} {regNr}</p>}
               {order.vat_number && <p>{L("PVN", "VAT")}: {order.vat_number}</p>}
               
@@ -561,8 +565,8 @@ const AdminInvoice = ({ customerView = false }: { customerView?: boolean }) => {
 
           <div className="flex justify-end mt-6">
             <div className="w-72 text-sm">
-              <div className="flex justify-between py-1"><span>{L("Summa bez PVN", "Subtotal excl. VAT")}:</span><span>{fmt(order.total_cents - order.tax_cents, currency)}</span></div>
-              <div className="flex justify-between py-1"><span>{L("PVN", "VAT")} 21%:</span><span>{fmt(order.tax_cents, currency)}</span></div>
+              <div className="flex justify-between py-1"><span>{L("Summa bez PVN", "Subtotal excl. VAT")}:</span><span>{fmt(order.total_cents - vatCents, currency)}</span></div>
+              <div className="flex justify-between py-1"><span>{L("PVN", "VAT")} {foreignVat ? "0%" : "21%"}:</span><span>{fmt(vatCents, currency)}</span></div>
               <div className="flex justify-between py-2 border-t-2 border-black font-bold text-base mt-1">
                 <span>{L("Kopā", "Total")}:</span><span>{fmt(order.total_cents, currency)}</span>
               </div>

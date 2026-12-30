@@ -32,3 +32,14 @@ export function shopPaymentDetails(saved: SavedShopDetails, shippingAddress?: Ad
 export function canCompleteShopPayment(status: string) {
   return status === "pending";
 }
+
+// Shop prices include Latvian VAT. Only a buyer with a non-Latvian EU VAT number is invoiced without it.
+export function isForeignVatNumber(vatNumber?: string | null) {
+  const vat = (vatNumber ?? "").replace(/\s+/g, "").toUpperCase();
+  return /^[A-Z]{2}/.test(vat) && !vat.startsWith("LV");
+}
+
+export function includedVatCents(totalCents: number, vatNumber?: string | null) {
+  if (totalCents <= 0 || isForeignVatNumber(vatNumber)) return 0;
+  return totalCents - Math.round(totalCents / 1.21);
+}

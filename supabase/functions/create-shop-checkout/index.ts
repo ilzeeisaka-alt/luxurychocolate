@@ -5,6 +5,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
+import { includedVatCents } from "../_shared/shop-payment-details.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -172,6 +173,7 @@ serve(async (req) => {
         shipping_cents: shipping.cents,
         shipping_method: shippingLabel,
         total_cents: totalCents,
+        tax_cents: includedVatCents(totalCents),
         affiliate_id: affiliate?.id ?? null,
         affiliate_code: affiliate?.code ?? null,
         affiliate_discount_cents: affDiscountCents,

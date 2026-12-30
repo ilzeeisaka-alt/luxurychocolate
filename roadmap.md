@@ -220,3 +220,6 @@
 # Direct chocolate printing information
 - [x] Add shared white/dark printing information to chocolate product pages, preserving descriptions and pricing.
 - [x] Translate the notice into all 55 languages; browser verified every language on Splendid and the chocolate gift page. Two eligibility tests pass; frontend requires publishing.
+
+# Invoice VAT and buyer
+- [x] Latvian buyers always get 21% included VAT (checkout, payment, invoice; old zero-VAT orders corrected); the invoice buyer field is never blank.

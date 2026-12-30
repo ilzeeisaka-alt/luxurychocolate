@@ -45,3 +45,4 @@
 - Languages without hand-written interface copy read the English (or Latvian-only) source through `autoT`/`expandLangs` and a lazily loaded per-language dictionary in `src/i18n/auto`, gated before render; new shared copy must go through them so it never ships untranslated, and hand-written entries always win.
 
 - Send order notifications from the shared protected order-document flow to fixed staff inboxes independently of customer mail; use per-order/stage/recipient idempotency keys and propagate transient failures to Stripe retries so paid orders cannot silently skip staff notifications.
+- Derive included VAT through `includedVatCents` in shared shop-payment-details for checkout, webhook and invoice rendering; Stripe reports no tax for VAT-inclusive prices, and only a non-LV VAT number may yield zero.

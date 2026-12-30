@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canCompleteShopPayment, shopPaymentDetails } from "../../supabase/functions/_shared/shop-payment-details";
+import { canCompleteShopPayment, includedVatCents, shopPaymentDetails } from "../../supabase/functions/_shared/shop-payment-details";
 
 const saved = { subtotal_cents: 8000, shipping_cents: 3025, shipping_address: "Event venue 1", shipping_city: null, shipping_postal_code: null, shipping_country: null };
 describe("Shop payment preserves buyer choices", () => {
@@ -21,5 +21,12 @@ describe("Shop payment preserves buyer choices", () => {
   it("never completes settled or cancelled orders again", () => {
     for (const status of ["paid", "in_production", "shipped", "delivered", "refunded", "cancelled"]) expect(canCompleteShopPayment(status)).toBe(false);
     expect(canCompleteShopPayment("pending")).toBe(true);
+  });
+  it("always includes 21% VAT for a Latvian buyer, with or without a VAT number", () => {
+    expect(includedVatCents(4500)).toBe(781);
+    expect(includedVatCents(4500, "LV40003980114")).toBe(781);
+  });
+  it("leaves VAT at zero only for a foreign VAT number", () => {
+    expect(includedVatCents(4500, "EE101234567")).toBe(0);
   });
 });
