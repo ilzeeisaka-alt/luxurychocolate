@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { syncGuestCart } from "@/lib/guestCart";
 
 interface AuthContextValue {
   user: User | null;
@@ -27,12 +28,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setSession(newSession);
       setUser(newSession?.user ?? null);
       setLoading(false);
+      syncGuestCart(newSession);
     });
 
     supabase.auth.getSession().then(({ data: { session: existingSession } }) => {
       setSession(existingSession);
       setUser(existingSession?.user ?? null);
       setLoading(false);
+      syncGuestCart(existingSession);
     });
 
     return () => subscription.unsubscribe();

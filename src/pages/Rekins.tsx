@@ -597,6 +597,11 @@ const Rekins = () => {
   }, [user]);
 
   useEffect(() => { if (user) load(); }, [user, load]);
+  useEffect(() => {
+    // A guest cart moved to this account after sign-in arrives a moment later.
+    window.addEventListener("cart-moved", load);
+    return () => window.removeEventListener("cart-moved", load);
+  }, [load]);
 
   const validItems = items.filter((i) => i.product);
   // "Sagatavošana šokolādes ražošanai" is a service — it never gets a logo slot.

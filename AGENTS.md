@@ -46,3 +46,4 @@
 
 - Send order notifications from the shared protected order-document flow to fixed staff inboxes independently of customer mail; use per-order/stage/recipient idempotency keys and propagate transient failures to Stripe retries so paid orders cannot silently skip staff notifications.
 - Derive included VAT through `includedVatCents` in shared shop-payment-details for checkout, webhook and invoice rendering; Stripe reports no tax for VAT-inclusive prices, and only a non-LV VAT number may yield zero.
+- Move a guest's cart to the signed-in account only through merge-guest-cart, which requires the account JWT plus the anonymous guest's own token and merges plain same-product lines; cart ownership never changes from the browser.

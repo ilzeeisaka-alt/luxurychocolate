@@ -196,6 +196,13 @@ const Grozs = () => {
     else setLoading(false);
   }, [load, user, authLoading]);
 
+  useEffect(() => {
+    // A guest cart moved to this account after sign-in arrives a moment later.
+    const onMoved = () => { if (user) load(); };
+    window.addEventListener("cart-moved", onMoved);
+    return () => window.removeEventListener("cart-moved", onMoved);
+  }, [load, user]);
+
   const updateQty = async (id: string, qty: number) => {
     if (qty < 1) return;
     setBusyId(id);
