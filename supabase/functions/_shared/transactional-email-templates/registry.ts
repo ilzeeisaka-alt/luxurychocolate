@@ -1,4 +1,5 @@
 import { template as orderDocumentsTemplate } from './order-documents.tsx'
+import { infoTemplate, ilzeTemplate } from './order-admin.tsx'
 import type { ComponentType } from 'npm:react@18.3.1'
 import { template as offerRequestTemplate } from './offer-request.tsx'
 import { template as shopLogoUploadTemplate } from './shop-logo-upload.tsx'
@@ -25,6 +26,8 @@ export interface TemplateEntry {
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'order-admin-info': infoTemplate,
+  'order-admin-ilze': ilzeTemplate,
   'order-documents': orderDocumentsTemplate,
   'product-price-proposal': productPriceProposalTemplate,
   'product-visualization': productVisualizationTemplate,

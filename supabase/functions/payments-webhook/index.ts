@@ -1,5 +1,7 @@
 // Stripe webhook handler — creates orders + order_items after successful payment.
 // Auto-registered by Lovable Cloud for both sandbox and live (?env=sandbox|live).
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { checkoutShipping, paymentIsSettled } from "../_shared/order-notifications.ts";
 import { sendOrderDocuments } from "../_shared/order-documents.ts";
 import { canCompleteShopPayment, shopPaymentDetails } from "../_shared/shop-payment-details.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -19,19 +21,42 @@ const TIER_LABELS: Record<string, string> = {
 };
 
 serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") {
-    return new Response("Method not allowed", { status: 405 });
+    return new Response("Method not allowed", { status: 405, headers: corsHeaders });
   }
 
   const url = new URL(req.url);
-  const env = (url.searchParams.get("env") || "sandbox") as StripeEnv;
+  const rawEnv = url.searchParams.get("env");
+  if (rawEnv !== "sandbox" && rawEnv !== "live") return new Response("Invalid environment", { status: 400, headers: corsHeaders });
+  const env: StripeEnv = rawEnv;
 
   try {
+    // Recovery is admin-only and re-reads Stripe; never accepts a claimed payment from a browser.
+    if (url.searchParams.get("reconcile") === "1") {
+      const token = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+      if (!token) return new Response("Unauthorized", { status: 401, headers: corsHeaders });
+      const { data: auth, error: authError } = await supabase.auth.getUser(token);
+      if (authError || !auth.user) return new Response("Unauthorized", { status: 401, headers: corsHeaders });
+      const caller = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: `Bearer ${token}` } } });
+      const { data: isAdmin, error: roleError } = await caller.rpc("has_role", { _user_id: auth.user.id, _role: "admin" });
+      if (roleError || !isAdmin) return new Response("Forbidden", { status: 403, headers: corsHeaders });
+      const { orderId } = await req.json();
+      if (typeof orderId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(orderId)) return new Response("Invalid order", { status: 400, headers: corsHeaders });
+      const { data: order, error } = await supabase.from("orders").select("stripe_session_id").eq("id", orderId).maybeSingle();
+      if (error || !order?.stripe_session_id) throw new Error("Order has no Stripe session");
+      const session = await createStripeClient(env).checkout.sessions.retrieve(order.stripe_session_id);
+      if (session.metadata?.order_id !== orderId || session.metadata?.product_type !== "shop_order" || session.livemode !== (env === "live")) throw new Error("Stripe session does not match order");
+      if (!paymentIsSettled(session)) return new Response("Payment not settled", { status: 409, headers: corsHeaders });
+      await handleShopOrderCompleted(session, env);
+      return new Response(JSON.stringify({ reconciled: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
     const event = await verifyWebhook(req, env);
     console.log("Webhook event:", event.type, "env:", env);
 
-    if (event.type === "checkout.session.completed") {
+    if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
       const session = event.data.object;
+      if (!paymentIsSettled(session)) return new Response(JSON.stringify({ received: true, pending: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
       const productType = (session.metadata || {}).product_type;
       if (productType === "shop_order") {
         await handleShopOrderCompleted(session, env);
@@ -44,11 +69,11 @@ serve(async (req) => {
 
     return new Response(JSON.stringify({ received: true }), {
       status: 200,
-      headers: { "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
     console.error("Webhook error:", (err as Error).message);
-    return new Response((err as Error).message, { status: 400 });
+    return new Response("Payment processing failed", { status: 500, headers: corsHeaders });
   }
 });
 
@@ -58,11 +83,12 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   // Idempotency — skip if already recorded
   const { data: existing } = await supabase
     .from("orders")
-    .select("id")
+    .select("id,status")
     .eq("stripe_session_id", sessionId)
     .maybeSingle();
   if (existing) {
-    await sendOrderDocuments(supabase, existing.id, undefined, "paid").catch((e) => console.error("order documents email failed", e));
+    if (!["paid", "in_production", "shipped", "delivered"].includes(existing.status)) return;
+    await sendOrderDocuments(supabase, existing.id, undefined, "paid");
     console.log("Order already exists for session:", sessionId);
     return;
   }
@@ -70,8 +96,9 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   // Fetch full session with line items + customer details from Stripe
   const stripe = createStripeClient(env);
   const fullSession = await stripe.checkout.sessions.retrieve(sessionId, {
-    expand: ["line_items", "line_items.data.price", "customer_details"],
+    expand: ["line_items", "line_items.data.price"],
   });
+  if (!paymentIsSettled(fullSession)) return;
 
   const md = (fullSession.metadata || {}) as Record<string, string>;
   const lineItem = fullSession.line_items?.data?.[0];
@@ -81,7 +108,7 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   const subtotalCents = fullSession.amount_subtotal || totalCents;
 
   const cd = fullSession.customer_details;
-  const shipping = (fullSession as any).shipping_details || (fullSession as any).shipping;
+  const shipping = checkoutShipping(fullSession);
   const shippingAddr = shipping?.address || cd?.address;
 
   // Insert order
@@ -146,38 +173,9 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
 
   if (itemErr) throw new Error(`Failed to insert order item: ${itemErr.message}`);
 
-  await sendOrderDocuments(supabase, order.id, undefined, "paid").catch((e) => console.error("order documents email failed", e));
+  await sendOrderDocuments(supabase, order.id, undefined, "paid");
   console.log("Order created:", order.order_number, "id:", order.id);
 
-  // Send confirmation emails (non-blocking — log errors but don't fail webhook)
-  try {
-    await sendOrderEmails({
-      orderNumber: order.order_number,
-      customerEmail: order.customer_email,
-      customerName: order.customer_name,
-      currency: order.currency,
-      totalCents: order.total_cents,
-      subtotalCents: order.subtotal_cents,
-      shippingCents: order.shipping_cents,
-      taxCents: order.tax_cents,
-      shippingAddress: order.shipping_address,
-      shippingCity: order.shipping_city,
-      shippingPostalCode: order.shipping_postal_code,
-      shippingCountry: order.shipping_country,
-      productName,
-      shape: md.shape,
-      widthMm,
-      heightMm,
-      chocolateType: md.chocolate_type,
-      quantity,
-      unitPriceCents,
-      logoUrl: md.logo_url,
-      customText: md.custom_text,
-      notes: md.notes,
-    });
-  } catch (emailErr) {
-    console.error("Email send failed (non-fatal):", (emailErr as Error).message);
-  }
 }
 
 async function handleShopOrderCompleted(session: any, env: StripeEnv) {
@@ -185,22 +183,21 @@ async function handleShopOrderCompleted(session: any, env: StripeEnv) {
   const md = (session.metadata || {}) as Record<string, string>;
   const orderId = md.order_id;
   if (!orderId) {
-    console.error("shop_order missing order_id metadata");
-    return;
+    throw new Error("shop_order missing order_id metadata");
   }
 
   // Idempotency
   const { data: existing } = await supabase
     .from("orders")
-    .select("id, status, customer_email, customer_name, customer_phone, subtotal_cents, shipping_cents, shipping_address, shipping_city, shipping_postal_code, shipping_country, notes")
+    .select("id, status, stripe_session_id, customer_email, customer_name, customer_phone, subtotal_cents, shipping_cents, shipping_address, shipping_city, shipping_postal_code, shipping_country, notes")
     .eq("id", orderId)
     .maybeSingle();
   if (!existing) {
-    console.error("Order not found:", orderId);
-    return;
+    throw new Error("Order not found");
   }
-  if (existing.status === "paid") {
-    await sendOrderDocuments(supabase, orderId, undefined, "paid").catch((e) => console.error("order documents email failed", e));
+  if (existing.stripe_session_id && existing.stripe_session_id !== sessionId) throw new Error("Stripe session does not match saved order");
+  if (["paid", "in_production", "shipped", "delivered"].includes(existing.status)) {
+    await sendOrderDocuments(supabase, orderId, undefined, "paid");
     console.log("Order already paid:", orderId);
     return;
   }
@@ -208,11 +205,10 @@ async function handleShopOrderCompleted(session: any, env: StripeEnv) {
 
   // Fetch full session for shipping/customer details + totals
   const stripe = createStripeClient(env);
-  const fullSession = await stripe.checkout.sessions.retrieve(sessionId, {
-    expand: ["customer_details", "shipping_details"],
-  });
+  const fullSession = await stripe.checkout.sessions.retrieve(sessionId);
+  if (!paymentIsSettled(fullSession)) return;
   const cd = fullSession.customer_details;
-  const shipping = (fullSession as any).shipping_details || (fullSession as any).shipping;
+  const shipping = checkoutShipping(fullSession);
   const savedPaymentDetails = shopPaymentDetails(existing, shipping?.address, cd?.address);
 
   // Update only a pending order; settled records retain their saved purchase details.
@@ -254,21 +250,8 @@ async function handleShopOrderCompleted(session: any, env: StripeEnv) {
     console.error("Affiliate referral failed:", (e as Error).message);
   }
 
-  // Load items for confirmation email
-  const { data: items } = await supabase
-    .from("order_items")
-    .select("product_name, quantity, unit_price_cents, total_price_cents")
-    .eq("order_id", order.id);
-
-  await sendOrderDocuments(supabase, order.id, undefined, "paid").catch((e) => console.error("order documents email failed", e));
+  await sendOrderDocuments(supabase, order.id, undefined, "paid");
   console.log("Shop order paid:", order.order_number);
-
-  // Email (reuse existing helper format — simplified for shop orders)
-  try {
-    await sendShopOrderEmail(order, items || []);
-  } catch (e) {
-    console.error("Shop order email failed:", (e as Error).message);
-  }
 }
 
 async function createAffiliateReferral(order: any) {
@@ -308,160 +291,3 @@ async function createAffiliateReferral(order: any) {
   console.log(`Affiliate referral created: ${commission} cents for affiliate ${aff.id}`);
 }
 
-async function sendShopOrderEmail(order: any, items: any[]) {
-  const resendApiKey = Deno.env.get("RESEND_API_KEY");
-  if (!resendApiKey) return;
-  const fromEmail = Deno.env.get("RESEND_FROM_EMAIL") ?? "Luxury Chocolate <onboarding@resend.dev>";
-
-  const itemsHtml = items.map((i) => `
-    <tr>
-      <td style="padding:8px 0;border-bottom:1px solid #eee;">${escapeHtml(i.product_name)} × ${i.quantity}</td>
-      <td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;">${formatPrice(i.total_price_cents, order.currency)}</td>
-    </tr>
-  `).join("");
-
-  const html = `
-    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#222;">
-      <h1 style="color:#c4a35a;margin:0 0 8px;">Paldies par pasūtījumu!</h1>
-      <p style="margin:0 0 16px;color:#666;">Pasūtījums Nr. <strong>${escapeHtml(order.order_number)}</strong></p>
-      <table style="width:100%;border-collapse:collapse;margin:16px 0;">${itemsHtml}</table>
-      <p style="text-align:right;font-weight:700;font-size:16px;">Kopā: ${formatPrice(order.total_cents, order.currency)}</p>
-      ${order.shipping_address ? `<p style="margin:16px 0;color:#666;font-size:14px;"><strong>Piegādes adrese:</strong><br>${escapeHtml(order.shipping_address)}${order.shipping_city ? `, ${escapeHtml(order.shipping_city)}` : ""}${order.shipping_postal_code ? `, ${escapeHtml(order.shipping_postal_code)}` : ""}${order.shipping_country ? `, ${escapeHtml(order.shipping_country)}` : ""}</p>` : ""}
-      ${order.notes ? `<p style="white-space:pre-wrap;">${escapeHtml(order.notes)}</p>` : ""}
-      <p style="margin:24px 0 0;color:#999;font-size:12px;">Luxury Chocolate</p>
-    </div>
-  `;
-
-  const send = async (to: string[], subject: string) => {
-    await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendApiKey}` },
-      body: JSON.stringify({ from: fromEmail, to, subject, html }),
-    });
-  };
-
-  if (order.customer_email) {
-    await send([order.customer_email], `Pasūtījuma apstiprinājums ${order.order_number} — Luxury Chocolate`);
-  }
-  await send(["ilze.eisaka@gmail.com", "info@luxurychocolate.lv"], `Jauns veikala pasūtījums ${order.order_number}`);
-}
-
-const escapeHtml = (v: unknown) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-
-const formatPrice = (cents: number, currency: string) =>
-  new Intl.NumberFormat("lv-LV", { style: "currency", currency }).format(cents / 100);
-
-interface OrderEmailData {
-  orderNumber: string;
-  customerEmail: string;
-  customerName: string | null;
-  currency: string;
-  totalCents: number;
-  subtotalCents: number;
-  shippingCents: number;
-  taxCents: number;
-  shippingAddress: string | null;
-  shippingCity: string | null;
-  shippingPostalCode: string | null;
-  shippingCountry: string | null;
-  productName: string;
-  shape?: string;
-  widthMm: number | null;
-  heightMm: number | null;
-  chocolateType?: string;
-  quantity: number;
-  unitPriceCents: number;
-  logoUrl?: string;
-  customText?: string;
-  notes?: string;
-}
-
-async function sendOrderEmails(d: OrderEmailData) {
-  const resendApiKey = Deno.env.get("RESEND_API_KEY");
-  if (!resendApiKey) {
-    console.warn("RESEND_API_KEY not set — skipping emails");
-    return;
-  }
-  const fromEmail = Deno.env.get("RESEND_FROM_EMAIL") ?? "Luxury Chocolate <onboarding@resend.dev>";
-
-  const itemHtml = `
-    <table style="width:100%;border-collapse:collapse;margin:16px 0;">
-      <tr><td style="padding:6px 0;color:#666;">Produkts:</td><td style="padding:6px 0;font-weight:600;">${escapeHtml(d.productName)}</td></tr>
-      ${d.shape ? `<tr><td style="padding:6px 0;color:#666;">Forma:</td><td style="padding:6px 0;">${escapeHtml(d.shape)}</td></tr>` : ""}
-      ${d.widthMm && d.heightMm ? `<tr><td style="padding:6px 0;color:#666;">Izmērs:</td><td style="padding:6px 0;">${d.widthMm}×${d.heightMm} mm</td></tr>` : ""}
-      ${d.chocolateType ? `<tr><td style="padding:6px 0;color:#666;">Šokolāde:</td><td style="padding:6px 0;">${escapeHtml(d.chocolateType)}</td></tr>` : ""}
-      ${d.customText ? `<tr><td style="padding:6px 0;color:#666;">Teksts:</td><td style="padding:6px 0;">"${escapeHtml(d.customText)}"</td></tr>` : ""}
-      <tr><td style="padding:6px 0;color:#666;">Daudzums:</td><td style="padding:6px 0;">${d.quantity} × ${formatPrice(d.unitPriceCents, d.currency)}</td></tr>
-    </table>
-  `;
-
-  const totalsHtml = `
-    <table style="width:100%;border-collapse:collapse;border-top:1px solid #eee;padding-top:12px;margin-top:12px;">
-      <tr><td style="padding:4px 0;color:#666;">Starpsumma:</td><td style="padding:4px 0;text-align:right;">${formatPrice(d.subtotalCents, d.currency)}</td></tr>
-      ${d.shippingCents > 0 ? `<tr><td style="padding:4px 0;color:#666;">Piegāde:</td><td style="padding:4px 0;text-align:right;">${formatPrice(d.shippingCents, d.currency)}</td></tr>` : ""}
-      ${d.taxCents > 0 ? `<tr><td style="padding:4px 0;color:#666;">PVN:</td><td style="padding:4px 0;text-align:right;">${formatPrice(d.taxCents, d.currency)}</td></tr>` : ""}
-      <tr><td style="padding:8px 0 0;font-weight:700;font-size:16px;">Kopā:</td><td style="padding:8px 0 0;text-align:right;font-weight:700;font-size:16px;">${formatPrice(d.totalCents, d.currency)}</td></tr>
-    </table>
-  `;
-
-  const shippingHtml = d.shippingAddress
-    ? `<p style="margin:16px 0 0;color:#666;font-size:14px;"><strong>Piegādes adrese:</strong><br>${escapeHtml(d.shippingAddress)}${d.shippingCity ? `, ${escapeHtml(d.shippingCity)}` : ""}${d.shippingPostalCode ? `, ${escapeHtml(d.shippingPostalCode)}` : ""}${d.shippingCountry ? `, ${escapeHtml(d.shippingCountry)}` : ""}</p>`
-    : "";
-
-  // Customer confirmation
-  const customerHtml = `
-    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#222;">
-      <h1 style="color:#c4a35a;margin:0 0 8px;">Paldies par pasūtījumu!</h1>
-      <p style="margin:0 0 16px;color:#666;">Pasūtījums Nr. <strong style="color:#222;">${escapeHtml(d.orderNumber)}</strong></p>
-      <p>Sveiki${d.customerName ? `, ${escapeHtml(d.customerName)}` : ""}!</p>
-      <p>Mēs esam saņēmuši Jūsu pasūtījumu un apmaksu. Sāksim ražošanu tuvākajā laikā un sazināsimies par piegādes detaļām.</p>
-      ${itemHtml}
-      ${totalsHtml}
-      ${shippingHtml}
-      <p style="margin:24px 0 0;color:#666;font-size:14px;">Ja Jums ir jautājumi, atbildiet uz šo e-pastu vai rakstiet uz info@luxurychocolate.lv.</p>
-      <p style="margin:24px 0 0;color:#999;font-size:12px;">Luxury Chocolate — ekskluzīvas korporatīvās šokolādes ar logo</p>
-    </div>
-  `;
-
-  // Admin notification
-  const adminHtml = `
-    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#222;">
-      <h2 style="color:#c4a35a;margin:0 0 8px;">Jauns apmaksāts pasūtījums</h2>
-      <p style="margin:0 0 16px;color:#666;">Nr. <strong style="color:#222;">${escapeHtml(d.orderNumber)}</strong></p>
-      <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
-        <tr><td style="padding:4px 0;color:#666;">Klients:</td><td style="padding:4px 0;">${escapeHtml(d.customerName || "—")}</td></tr>
-        <tr><td style="padding:4px 0;color:#666;">E-pasts:</td><td style="padding:4px 0;"><a href="mailto:${escapeHtml(d.customerEmail)}">${escapeHtml(d.customerEmail)}</a></td></tr>
-      </table>
-      ${itemHtml}
-      ${totalsHtml}
-      ${shippingHtml}
-      ${d.logoUrl ? `<p style="margin:16px 0 0;"><strong>Logo fails:</strong><br><a href="${escapeHtml(d.logoUrl)}">${escapeHtml(d.logoUrl)}</a></p><p><img src="${escapeHtml(d.logoUrl)}" alt="Klienta logo" style="max-width:300px;max-height:200px;border:1px solid #eee;padding:8px;background:#fff;" /></p>` : ""}
-      ${d.notes ? `<p style="margin:16px 0 0;"><strong>Klienta piezīmes:</strong><br>${escapeHtml(d.notes)}</p>` : ""}
-    </div>
-  `;
-
-  const send = async (to: string[], subject: string, html: string, replyTo?: string) => {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendApiKey}` },
-      body: JSON.stringify({ from: fromEmail, to, subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
-    });
-    const data = await r.json();
-    if (!r.ok) console.error(`Email to ${to.join(",")} failed:`, JSON.stringify(data));
-    else console.log(`Email sent to ${to.join(",")}`);
-    return r.ok;
-  };
-
-  // Send to customer
-  if (d.customerEmail) {
-    await send([d.customerEmail], `Pasūtījuma apstiprinājums ${d.orderNumber} — Luxury Chocolate`, customerHtml);
-  }
-  // Send to admin
-  await send(["ilze.eisaka@gmail.com", "info@luxurychocolate.lv"], `Jauns pasūtījums ${d.orderNumber}`, adminHtml, d.customerEmail || undefined);
-}

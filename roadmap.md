@@ -1,3 +1,7 @@
+# Pasūtījumu paziņojumu labojums
+- [x] Izlabot Stripe apstiprināšanu un paziņojumus abiem administratora e-pastiem ar drošu atkārtošanu; izvietots, 17 testi izturēti, drošības pārbaude bez kritiskām kļūdām.
+- [x] Vendijas 45 € pasūtījums atjaunots no Stripe apstiprinātās apmaksas; abi administratora un klienta e-pasti nosūtīti. Pagaidu pārbaudes kontā pārbaudīts apmaksātais administratora skats, neatļauta atjaunošana un deduplicēts atkārtojums.
+
 # Darbi
 - [x] Sagatavot 16 Splendid vizualizācijas 1,2 × 2,8 cm taisnstūra formā pēc pievienotā CDR parauga.
 - [x] Pievienot tās papildus esošajām apaļā Splendid produkta bildēm un pārbaudīt galeriju.
